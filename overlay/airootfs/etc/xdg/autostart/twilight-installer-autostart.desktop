@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Twilight OS Setup Assistant
+Comment=Launch Twilight OS Installer on live boot
+Exec=/usr/local/bin/twilight-live-welcome
+Icon=twilight-installer
+Hidden=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

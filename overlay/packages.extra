@@ -1,7 +1,7 @@
 # ==============================================================================
 # Twilight OS Extra Packages
 # Keep this list LEAN — the live ISO must stay strictly under 2 GB.
-# Packages like Firefox, Flatpak, Kate, LibreOffice, Steam, and GPU drivers
+# Packages like Firefox, Flatpak, LibreOffice, Steam, and GPU drivers
 # are installed onto the target system via the Twilight Setup Assistant.
 # ==============================================================================
 
@@ -12,7 +12,9 @@ plasma-nm
 plasma-pa
 kscreen
 sddm
+sddm-kcm
 systemsettings
+kinfocenter
 polkit-kde-agent
 konsole
 dolphin
@@ -23,27 +25,34 @@ python-pyqt6
 dialog
 archinstall
 
-# Typography & CJK/Unicode Font
+# Typography & Unicode Font
 noto-fonts
 
 # Themes, Styles & Icons
 breeze
 breeze-icons
 breeze-gtk
+kde-gtk-config
 
 # Wayland Support & XDG Portals
 qt6-wayland
 xdg-desktop-portal
 xdg-desktop-portal-kde
 
-# Disk Management & Filesystems
+# Disk Management, Boot & Filesystems
 partitionmanager
 dosfstools
 e2fsprogs
 ntfs-3g
+os-prober
+zram-generator
 
-# Graphics — Mesa provides universal Wayland/Gallium display support
+# Graphics & Fallback VM/BIOS Display Support
 mesa
+xf86-video-vesa
+xf86-video-fbdev
+xf86-video-qxl
+spice-vdagent
 
 # Audio Backend & PipeWire
 pipewire

@@ -1,0 +1,7 @@
+// Allow wheel users (liveuser) in the live session to perform privileged actions
+// such as partitioning disks and managing network connections without password prompts.
+polkit.addRule(function(action, subject) {
+    if (subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

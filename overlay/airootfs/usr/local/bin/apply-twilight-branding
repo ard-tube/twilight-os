@@ -1,15 +1,27 @@
 #!/usr/bin/env bash
-# Apply Twilight OS branding to root filesystem
+# Apply Twilight OS branding safely without overwriting pacman-owned wallpaper dirs
 set -e
 
 BRANDING_DIR="/usr/share/twilight/branding"
 
 if [[ -d "$BRANDING_DIR" ]]; then
-    [[ -f "$BRANDING_DIR/os-release" ]] && cp "$BRANDING_DIR/os-release" /etc/os-release
-    [[ -f "$BRANDING_DIR/os-release" ]] && cp "$BRANDING_DIR/os-release" /usr/lib/os-release
+    if [[ -f "$BRANDING_DIR/os-release" ]]; then
+        rm -f /etc/os-release
+        cp "$BRANDING_DIR/os-release" /usr/lib/os-release
+        ln -sf ../usr/lib/os-release /etc/os-release
+    fi
     [[ -f "$BRANDING_DIR/lsb-release" ]] && cp "$BRANDING_DIR/lsb-release" /etc/lsb-release
-    [[ -f "$BRANDING_DIR/issue" ]] && cp "$BRANDING_DIR/issue" /etc/issue
-    [[ -f "$BRANDING_DIR/issue" ]] && cp "$BRANDING_DIR/issue" /etc/issue.net
+
+    if [[ -f "$BRANDING_DIR/issue" ]]; then
+        if [[ -d /run/archiso || -f /etc/twilight-live || -f /etc/sddm.conf.d/autologin.conf ]]; then
+            cp "$BRANDING_DIR/issue" /etc/issue
+            cp "$BRANDING_DIR/issue" /etc/issue.net
+        else
+            printf 'Twilight OS (\\l)\n\n' > /etc/issue
+            printf 'Twilight OS\n' > /etc/issue.net
+        fi
+    fi
+
     if [[ -f "$BRANDING_DIR/bashrc" ]]; then
         cp "$BRANDING_DIR/bashrc" /etc/skel/.bashrc
         if [[ -d /home/liveuser ]]; then
@@ -19,20 +31,7 @@ if [[ -d "$BRANDING_DIR" ]]; then
     fi
 fi
 
-# Ensure Twilight Horizon is the default system-wide wallpaper in KDE Plasma
-if [[ -d /usr/share/wallpapers/Twilight ]]; then
-    mkdir -p /usr/share/wallpapers
-    # Replace default Breeze / Next wallpaper packages with symlinks to Twilight
-    for wp in /usr/share/wallpapers/Next /usr/share/wallpapers/Breeze; do
-        rm -rf "$wp"
-        ln -sf /usr/share/wallpapers/Twilight "$wp"
-    done
+# Refresh icon cache if available so custom Twilight logos render immediately
+if command -v gtk-update-icon-cache >/dev/null 2>&1 && [[ -d /usr/share/icons/hicolor ]]; then
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
 fi
-
-# Update KDE Plasma look-and-feel wallpaper defaults
-for def in /usr/share/plasma/plasmoids/org.kde.plasma.desktop/contents/defaults \
-           /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/defaults; do
-    if [[ -f "$def" ]]; then
-        sed -i 's/^defaultWallpaperTheme=.*/defaultWallpaperTheme=Twilight/' "$def" 2>/dev/null || true
-    fi
-done

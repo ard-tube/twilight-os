@@ -6,15 +6,22 @@
 # ==============================================================================
 set -euo pipefail
 
-# Force CLI if flag is passed
-if [[ "${1:-}" == "--cli" || "${1:-}" == "-c" ]]; then
-    shift
-    TERMINAL=$(command -v konsole || command -v xterm || true)
-    if [[ -n "$TERMINAL" ]]; then
-        exec "$TERMINAL" -e sudo /usr/local/bin/twilight-installer-cli "$@"
+launch_cli() {
+    local term=""
+    term=$(command -v konsole || command -v xterm || true)
+    if [[ -n "$term" && ( -n "${WAYLAND_DISPLAY:-}" || -n "${DISPLAY:-}" ) && -t 0 ]]; then
+        exec sudo /usr/local/bin/twilight-installer-cli "$@"
+    elif [[ -n "$term" && ( -n "${WAYLAND_DISPLAY:-}" || -n "${DISPLAY:-}" ) ]]; then
+        exec "$term" -e sudo /usr/local/bin/twilight-installer-cli "$@"
     else
         exec sudo /usr/local/bin/twilight-installer-cli "$@"
     fi
+}
+
+# Force CLI if flag is passed
+if [[ "${1:-}" == "--cli" || "${1:-}" == "-c" ]]; then
+    shift
+    launch_cli "$@"
 fi
 
 # Ensure Wayland and X11 display environment is preserved
@@ -22,17 +29,24 @@ export QT_QPA_PLATFORM="wayland;xcb"
 export XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-KDE}"
 export QT_WAYLAND_DISABLE_WINDOWDECORATION="0"
 
-# If graphical session is active, launch GUI directly as the current user
+# If graphical session is active, launch GUI as the desktop user (not root under Wayland)
 if [[ -n "${WAYLAND_DISPLAY:-}" || -n "${DISPLAY:-}" ]]; then
-    if /usr/local/bin/twilight-installer-gui "$@"; then
+    if [[ $EUID -eq 0 && -n "${SUDO_USER:-}" && "${SUDO_USER}" != "root" ]]; then
+        TARGET_UID=$(id -u "$SUDO_USER")
+        if sudo -u "$SUDO_USER" \
+            XDG_RUNTIME_DIR="/run/user/${TARGET_UID}" \
+            WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" \
+            DISPLAY="${DISPLAY:-}" \
+            DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/${TARGET_UID}/bus}" \
+            QT_QPA_PLATFORM="wayland;xcb" \
+            XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-KDE}" \
+            /usr/local/bin/twilight-installer-gui "$@"; then
+            exit 0
+        fi
+    elif /usr/local/bin/twilight-installer-gui "$@"; then
         exit 0
     fi
 fi
 
-# Fallback: Launch CLI in a visible terminal emulator window
-TERMINAL=$(command -v konsole || command -v xterm || true)
-if [[ -n "$TERMINAL" ]]; then
-    exec "$TERMINAL" -e sudo /usr/local/bin/twilight-installer-cli "$@"
-else
-    exec sudo /usr/local/bin/twilight-installer-cli "$@"
-fi
+# Fallback: Launch CLI
+launch_cli "$@"

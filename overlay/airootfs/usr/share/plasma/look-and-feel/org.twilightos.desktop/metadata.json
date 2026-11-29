@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "info@twilightos.org",
+                "Name": "Twilight OS"
+            }
+        ],
+        "Description": "Twilight OS dark desktop theme with Twilight Horizon wallpaper",
+        "Id": "org.twilightos.desktop",
+        "License": "GPLv3",
+        "Name": "Twilight OS"
+    }
+}

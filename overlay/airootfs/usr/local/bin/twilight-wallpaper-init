@@ -1,20 +1,37 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Twilight OS — Desktop Wallpaper Initializer
-# Enforces Twilight Horizon wallpaper across all active KDE Plasma 6 screens.
+# Safely enforces the Twilight Horizon wallpaper once per user on first login
+# after KDE Plasma Shell registers on DBus, without breaking default panels.
 # ==============================================================================
-set -e
 
 WALLPAPER="/usr/share/wallpapers/Twilight/contents/images/twilight.png"
+STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/twilight-wallpaper-applied"
 
 [[ -f "$WALLPAPER" ]] || exit 0
+[[ ! -f "$STAMP" ]] || exit 0
+command -v plasma-apply-wallpaperimage >/dev/null 2>&1 || exit 0
 
-# Wait for KDE Plasma Shell to be ready on DBus
-for i in {1..30}; do
-    if pgrep -x plasmashell >/dev/null 2>&1; then
-        sleep 1
-        if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
-            plasma-apply-wallpaperimage "$WALLPAPER" >/dev/null 2>&1 && exit 0
+# Wait for org.kde.plasmashell to register on the session DBus
+for _ in {1..30}; do
+    if command -v gdbus >/dev/null 2>&1; then
+        if gdbus call --session \
+            --dest org.kde.plasmashell \
+            --object-path /PlasmaShell \
+            --method org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1; then
+            sleep 1
+            if plasma-apply-wallpaperimage "$WALLPAPER" >/dev/null 2>&1; then
+                mkdir -p "$(dirname "$STAMP")"
+                touch "$STAMP"
+                exit 0
+            fi
+        fi
+    elif pgrep -x plasmashell >/dev/null 2>&1; then
+        sleep 2
+        if plasma-apply-wallpaperimage "$WALLPAPER" >/dev/null 2>&1; then
+            mkdir -p "$(dirname "$STAMP")"
+            touch "$STAMP"
+            exit 0
         fi
     fi
     sleep 1

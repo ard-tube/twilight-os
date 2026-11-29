@@ -1,0 +1,9 @@
+[KDE]
+LookAndFeelPackage=org.twilightos.desktop
+widgetStyle=Breeze
+
+[General]
+ColorScheme=BreezeDark
+
+[Icons]
+Theme=breeze-dark

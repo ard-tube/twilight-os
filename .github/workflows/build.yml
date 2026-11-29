@@ -24,44 +24,119 @@ jobs:
           cp -r /usr/share/archiso/configs/releng profile
 
           # 1. Enable multilib repository in pacman.conf
-          sed -i "/\[multilib\]/,/Include/"'s/^#//' profile/pacman.conf
+          sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' profile/pacman.conf
 
-          # 2. Branding: Rename ISO & bootloader entries
+          # 2. Clean releng package list & append Twilight OS packages
+          sed -i 's/^virtualbox-guest-utils-nox$/virtualbox-guest-utils/' profile/packages.x86_64
+          sed -i '/^cloud-init$/d' profile/packages.x86_64
+          cat overlay/packages.extra >> profile/packages.x86_64
+
+          # 3. Branding: Rename ISO & configure XZ SquashFS compression (< 2 GB)
           sed -i 's/^iso_name=.*/iso_name="twilight-os"/' profile/profiledef.sh
           sed -i "s/^iso_label=.*/iso_label=\"TWILIGHT_\$(date +%Y%m)\"/" profile/profiledef.sh
           sed -i 's/^iso_publisher=.*/iso_publisher="Twilight OS <https:\/\/github.com\/ard-tube\/twilight-os>"/' profile/profiledef.sh
           sed -i 's/^iso_application=.*/iso_application="Twilight OS Live Environment"/' profile/profiledef.sh
-
-          # 3. Aggressive SquashFS compression to stay strictly under 2 GB
           sed -i "s/airootfs_image_tool_options=.*/airootfs_image_tool_options=('-comp' 'xz' '-Xbcj' 'x86' '-b' '1M' '-Xdict-size' '1M')/" profile/profiledef.sh
 
-          find profile/efiboot profile/syslinux -type f -exec sed -i 's/Arch Linux install medium/Twilight OS/g' {} + 2>/dev/null || true
-          find profile/efiboot profile/syslinux -type f -exec sed -i 's/Arch Linux/Twilight OS/g' {} + 2>/dev/null || true
+          # 4. Brand bootloaders (systemd-boot, syslinux, grub/loopback) and add Safe Graphics
+          find profile/efiboot profile/syslinux profile/grub -type f -exec sed -i 's/Arch Linux install medium/Twilight OS/g' {} + 2>/dev/null || true
+          find profile/efiboot profile/syslinux profile/grub -type f -exec sed -i 's/Arch Linux/Twilight OS/g' {} + 2>/dev/null || true
 
-          # 4. Add extra packages
-          cat overlay/packages.extra >> profile/packages.x86_64
+          if [[ -f profile/efiboot/loader/loader.conf ]]; then
+            sed -i 's/^timeout .*/timeout 5/' profile/efiboot/loader/loader.conf
+            sed -i '/^beep /d' profile/efiboot/loader/loader.conf
+          fi
+          if [[ -f profile/efiboot/loader/entries/01-archiso-linux.conf ]]; then
+            cp profile/efiboot/loader/entries/01-archiso-linux.conf profile/efiboot/loader/entries/01a-twilight-safe-graphics.conf
+            sed -i 's/^title .*/title    Twilight OS (%ARCH%, UEFI) - Safe Graphics/' profile/efiboot/loader/entries/01a-twilight-safe-graphics.conf
+            sed -i 's/^sort-key .*/sort-key 01a/' profile/efiboot/loader/entries/01a-twilight-safe-graphics.conf
+            sed -i '/^options / s/$/ console=ttyS0,115200 console=tty0 nomodeset/' profile/efiboot/loader/entries/01a-twilight-safe-graphics.conf
+            sed -i '/^options / s/$/ console=ttyS0,115200 console=tty0 quiet loglevel=3 systemd.show_status=auto/' profile/efiboot/loader/entries/01-archiso-linux.conf
+          fi
 
-          # 5. Copy our overlay files (configs, wallpapers, branding, installers)
+          if [[ -f profile/syslinux/archiso_sys.cfg ]]; then
+            sed -i 's/^TIMEOUT .*/TIMEOUT 50/' profile/syslinux/archiso_sys.cfg
+          fi
+          if [[ -f profile/syslinux/archiso_sys-linux.cfg ]]; then
+            sed -i '/^APPEND .*archisosearchuuid=/ { /accessibility=on/! s/$/ console=ttyS0,115200 console=tty0 quiet loglevel=3 systemd.show_status=auto/; }' profile/syslinux/archiso_sys-linux.cfg
+            cat >> profile/syslinux/archiso_sys-linux.cfg << 'SYSLINUX_EOF'
+
+          LABEL archsafe
+          TEXT HELP
+          Boot Twilight OS on BIOS using basic Safe Graphics (nomodeset).
+          Use this option if your display shows a black screen.
+          ENDTEXT
+          MENU LABEL Twilight OS (%ARCH%, BIOS) - Safe Graphics
+          LINUX /%INSTALL_DIR%/boot/%ARCH%/vmlinuz-linux
+          INITRD /%INSTALL_DIR%/boot/%ARCH%/initramfs-linux.img
+          APPEND archisobasedir=%INSTALL_DIR% archisosearchuuid=%ARCHISO_UUID% console=ttyS0,115200 console=tty0 nomodeset %KERNEL_PARAMS%
+          SYSLINUX_EOF
+          fi
+
+          for gcfg in profile/grub/grub.cfg profile/grub/loopback.cfg; do
+            if [[ -f "$gcfg" ]]; then
+              sed -i 's/^timeout=.*/timeout=5/' "$gcfg"
+              if grep -q 'img_loop=' "$gcfg"; then
+                cat >> "$gcfg" << 'GRUB_LOOP_EOF'
+
+          menuentry "Twilight OS (%ARCH%, ${archiso_platform}) - Safe Graphics" --class gnu-linux --class os --id 'twilight-safe' {
+              set gfxpayload=keep
+              linux /%INSTALL_DIR%/boot/%ARCH%/vmlinuz-linux archisobasedir=%INSTALL_DIR% img_dev=UUID=${archiso_img_dev_uuid} img_loop="${iso_path}" nomodeset %KERNEL_PARAMS%
+              initrd /%INSTALL_DIR%/boot/%ARCH%/initramfs-linux.img
+          }
+          GRUB_LOOP_EOF
+              else
+                cat >> "$gcfg" << 'GRUB_EOF'
+
+          menuentry "Twilight OS (%ARCH%, ${archiso_platform}) - Safe Graphics" --class gnu-linux --class os --id 'twilight-safe' {
+              set gfxpayload=keep
+              linux /%INSTALL_DIR%/boot/%ARCH%/vmlinuz-linux archisobasedir=%INSTALL_DIR% archisosearchuuid=%ARCHISO_UUID% nomodeset %KERNEL_PARAMS%
+              initrd /%INSTALL_DIR%/boot/%ARCH%/initramfs-linux.img
+          }
+          GRUB_EOF
+              fi
+            fi
+          done
+
+          # 5. Strip conflicting releng tty1 autologin, systemd-networkd, iwd, and cloud-init
+          rm -rf profile/airootfs/etc/systemd/system/getty@tty1.service.d
+          rm -rf profile/airootfs/etc/systemd/system/cloud-init.target.wants
+          rm -rf profile/airootfs/etc/systemd/network
+          rm -f profile/airootfs/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
+          rm -f profile/airootfs/etc/systemd/system/multi-user.target.wants/iwd.service
+          rm -f profile/airootfs/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service
+          rm -f profile/airootfs/etc/systemd/system/sockets.target.wants/systemd-networkd.socket
+          rm -f profile/airootfs/etc/systemd/system/dbus-org.freedesktop.network1.service
+          rm -f profile/airootfs/root/.zlogin profile/airootfs/root/.automated_script.sh
+
+          cat > profile/airootfs/etc/motd << 'MOTD_EOF'
+          Welcome to Twilight OS Live Environment!
+          Run 'twilight-installer' (or 'twilight-installer --cli') to install Twilight OS.
+          MOTD_EOF
+
+          # 6. Copy overlay files (configs, wallpapers, LookAndFeel, branding, installers)
           cp -r overlay/airootfs/. profile/airootfs/
+          find profile/airootfs -name '.DS_Store' -delete
           chmod +x profile/airootfs/usr/local/bin/* 2>/dev/null || true
+          chmod +x profile/airootfs/usr/local/lib/twilight/* 2>/dev/null || true
           chmod +x profile/airootfs/root/customize_airootfs.sh 2>/dev/null || true
 
-          # 6. Sudoers: NOPASSWD for wheel and liveuser
-          mkdir -p profile/airootfs/etc/sudoers.d
-          echo 'liveuser ALL=(ALL:ALL) NOPASSWD: ALL' > profile/airootfs/etc/sudoers.d/liveuser
-          echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' >> profile/airootfs/etc/sudoers.d/liveuser
-          chmod 0440 profile/airootfs/etc/sudoers.d/liveuser
+          # 7. Register explicit file permissions in profiledef.sh
+          cat >> profile/profiledef.sh << 'PERM_EOF'
+          file_permissions["/etc/sudoers.d/liveuser"]="0:0:440"
+          file_permissions["/etc/polkit-1/rules.d/49-twilight-live.rules"]="0:0:644"
+          file_permissions["/usr/local/bin/twilight-installer"]="0:0:755"
+          file_permissions["/usr/local/bin/twilight-installer-gui"]="0:0:755"
+          file_permissions["/usr/local/bin/twilight-installer-cli"]="0:0:755"
+          file_permissions["/usr/local/bin/twilight-finalize-install"]="0:0:755"
+          file_permissions["/usr/local/bin/twilight-wallpaper-init"]="0:0:755"
+          file_permissions["/usr/local/bin/twilight-live-welcome"]="0:0:755"
+          file_permissions["/usr/local/bin/apply-twilight-branding"]="0:0:755"
+          file_permissions["/usr/local/lib/twilight/installer_core.py"]="0:0:755"
+          file_permissions["/root/customize_airootfs.sh"]="0:0:755"
+          PERM_EOF
 
-          # 7. Copy /etc/skel to /home/liveuser and set ownership
-          mkdir -p profile/airootfs/home/liveuser
-          cp -r profile/airootfs/etc/skel/. profile/airootfs/home/liveuser/
-          chown -R 1000:1000 profile/airootfs/home/liveuser
-          chmod +x profile/airootfs/home/liveuser/Desktop/*.desktop 2>/dev/null || true
-
-          # 8. Register permissions in profiledef.sh
-          sed -i '/^file_permissions=(/a\  ["/etc/sudoers.d/liveuser"]="0:0:0440"\n  ["/home/liveuser"]="1000:1000:750"\n  ["/home/liveuser/Desktop/twilight-installer.desktop"]="1000:1000:755"\n  ["/usr/local/bin/twilight-installer"]="0:0:755"\n  ["/usr/local/bin/twilight-installer-gui"]="0:0:755"\n  ["/usr/local/bin/twilight-installer-cli"]="0:0:755"\n  ["/usr/local/bin/twilight-finalize-install"]="0:0:755"\n  ["/usr/local/bin/twilight-wallpaper-init"]="0:0:755"\n  ["/usr/local/bin/apply-twilight-branding"]="0:0:755"\n  ["/root/customize_airootfs.sh"]="0:0:755"' profile/profiledef.sh
-
-          # 9. Services: SDDM & NetworkManager
+          # 8. Services: SDDM & NetworkManager
           mkdir -p profile/airootfs/etc/systemd/system/multi-user.target.wants
           ln -sf /usr/lib/systemd/system/sddm.service profile/airootfs/etc/systemd/system/display-manager.service
           ln -sf /usr/lib/systemd/system/graphical.target profile/airootfs/etc/systemd/system/default.target
@@ -79,7 +154,8 @@ jobs:
           if [[ -z "$REF_NAME" || "$REF_NAME" == "main" ]]; then
             REF_NAME="v1.2"
           fi
-          TARGET_ISO="out/twilight-os-${REF_NAME}-x86.iso"
+          SAFE_REF="${REF_NAME//\//-}"
+          TARGET_ISO="out/twilight-os-${SAFE_REF}-x86.iso"
           if [ "$RAW_ISO" != "$TARGET_ISO" ]; then
             mv "$RAW_ISO" "$TARGET_ISO"
           fi
@@ -113,9 +189,9 @@ jobs:
             **Download the single `.iso` file below and flash it to a USB drive.**
 
             ### Features
-            - **Desktop**: KDE Plasma 6 on Wayland
-            - **Graphics**: Universal open-source GPU drivers (NVIDIA/AMD/Intel proprietary drivers available in the installer)
-            - **Installers**: Dual Qt6 GUI Installer (`twilight-installer-gui`) + Terminal TUI (`twilight-installer-cli`)
+            - **Desktop**: KDE Plasma 6 on Wayland (Breeze Dark + Twilight Horizon)
+            - **Graphics**: Universal open-source GPU drivers (NVIDIA/AMD/Intel drivers selectable in the installer) + Safe Graphics boot option
+            - **Installers**: Unified Qt6 GUI Installer (`twilight-installer-gui`) + Terminal Installer (`twilight-installer-cli`)
             - **Software Suites**: 50 curated essential applications (selectable during installation)
             - **Live User**: `liveuser` (passwordless sudo enabled)
             - **Artwork**: 5K Twilight Horizon by xyproto (CC0 1.0 Universal)

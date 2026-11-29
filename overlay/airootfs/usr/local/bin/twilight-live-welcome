@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Launch the Twilight OS Setup Assistant automatically once in a live ISO session.
+
+STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/twilight-welcome-shown"
+
+# Only auto-launch on live media as liveuser
+[[ "$(id -un 2>/dev/null || true)" == "liveuser" ]] || exit 0
+[[ -d /run/archiso || -f /etc/twilight-live ]] || exit 0
+[[ ! -f "$STAMP" ]] || exit 0
+
+mkdir -p "$(dirname "$STAMP")"
+touch "$STAMP"
+
+# Wait briefly for the desktop shell to settle
+sleep 2
+
+exec /usr/local/bin/twilight-installer

@@ -1,3 +1,7 @@
+[Daemon]
+Autolock=false
+LockOnResume=false
+
 [Greeter]
 WallpaperPlugin=org.kde.image
 

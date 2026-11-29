@@ -9,7 +9,8 @@ const APP_DATA = {
         { name: "Evince", pkg: "evince", desc: "Fast, minimal document and PDF viewer" },
         { name: "Ghostwriter", pkg: "ghostwriter", desc: "Distraction-free Markdown text editor" },
         { name: "Calibre", pkg: "calibre", desc: "Complete e-book library manager and reader" },
-        { name: "gImageReader", pkg: "gimagereader-qt5", desc: "Graphical OCR tool for text extraction" },
+        { name: "gImageReader", pkg: "gimagereader-qt", desc: "Graphical OCR tool for text extraction" },
+        { name: "Kate", pkg: "kate", desc: "Advanced KDE text editor with syntax highlighting" },
         { name: "Joplin", pkg: "joplin (Flatpak)", desc: "Encrypted note taking and to-do application" }
     ],
     media: [
@@ -22,6 +23,7 @@ const APP_DATA = {
         { name: "Audacity", pkg: "audacity", desc: "Audio editor and waveform recorder" },
         { name: "Blender 3D", pkg: "blender", desc: "3D modeling, rigging, simulation, and rendering" },
         { name: "Inkscape", pkg: "inkscape", desc: "Professional vector graphics editor (SVG)" },
+        { name: "Gwenview", pkg: "gwenview", desc: "Fast and easy-to-use KDE image viewer" },
         { name: "Spotify", pkg: "spotify (Flatpak)", desc: "Music streaming desktop player" }
     ],
     gaming: [
@@ -53,6 +55,7 @@ const APP_DATA = {
         { name: "btop", pkg: "btop", desc: "Modern, aesthetic terminal resource monitor" },
         { name: "htop", pkg: "htop", desc: "Classic interactive process viewer and killer" },
         { name: "Fastfetch", pkg: "fastfetch", desc: "Instantaneous Neofetch replacement with Twilight logo" },
+        { name: "Spectacle", pkg: "spectacle", desc: "Native KDE Plasma screenshot and screen capture utility" },
         { name: "Flameshot", pkg: "flameshot", desc: "Powerful screenshot and screen annotation tool" },
         { name: "Baobab", pkg: "baobab", desc: "Visual disk usage analyzer" },
         { name: "BleachBit", pkg: "bleachbit", desc: "Frees disk space and guards system privacy" }

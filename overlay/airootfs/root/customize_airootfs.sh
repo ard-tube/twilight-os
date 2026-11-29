@@ -5,6 +5,9 @@
 # ==============================================================================
 set -e
 
+# Mark live environment for boot-time detection
+touch /etc/twilight-live
+
 # 1. Unlock root password for live environment
 passwd -d root 2>/dev/null || true
 
@@ -21,23 +24,32 @@ done
 passwd -d liveuser 2>/dev/null || true
 
 # 3. Ensure liveuser home and desktop permissions
-if [[ -d /home/liveuser ]]; then
-    cp -r /etc/skel/. /home/liveuser/ 2>/dev/null || true
-    chown -R 1000:1000 /home/liveuser
-    chmod 750 /home/liveuser
-    chmod +x /home/liveuser/Desktop/*.desktop 2>/dev/null || true
-fi
+mkdir -p /home/liveuser
+cp -a /etc/skel/. /home/liveuser/ 2>/dev/null || true
+chown -R 1000:1000 /home/liveuser
+chmod 750 /home/liveuser
+chmod 755 /home/liveuser/Desktop/*.desktop 2>/dev/null || true
 
-# 4. Enable SDDM display manager & NetworkManager
-systemctl enable sddm.service NetworkManager.service 2>/dev/null || true
+# 4. Configure ZRAM compressed swap for low-RAM live boots & VMs
+mkdir -p /etc/systemd
+cat > /etc/systemd/zram-generator.conf << 'EOF'
+[zram0]
+zram-size = min(ram / 2, 4096)
+compression-algorithm = zstd
+EOF
+
+# 5. Ensure systemd services are cleanly enabled (avoiding systemd-networkd/iwd clashes)
+systemctl disable systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service iwd.service 2>/dev/null || true
+systemctl enable --force sddm.service NetworkManager.service systemd-timesyncd.service 2>/dev/null || true
+systemctl enable qemu-guest-agent.service spice-vdagentd.service 2>/dev/null || true
 systemctl set-default graphical.target 2>/dev/null || true
 
-# 5. Run branding script
+# 6. Run branding script
 if [[ -x /usr/local/bin/apply-twilight-branding ]]; then
     /usr/local/bin/apply-twilight-branding
 fi
 
-# 6. Clean up caches and docs to reduce live SquashFS size
+# 7. Clean up caches and docs to reduce live SquashFS size
 rm -rf /var/cache/pacman/pkg/* 2>/dev/null || true
 rm -rf /usr/share/doc/* 2>/dev/null || true
 rm -rf /usr/share/man/* 2>/dev/null || true

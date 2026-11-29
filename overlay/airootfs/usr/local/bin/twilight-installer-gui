@@ -1,183 +1,35 @@
 #!/usr/bin/env python3
 """
 Twilight OS Setup Assistant (GUI Installer)
-Native Qt6 graphical installer for Twilight OS.
-
-This installer provides a complete guided installation experience:
-  1. Welcome + System Info
-  2. Locale & Timezone
-  3. Disk / Partitioning
-  4. User Account Setup
-  5. Software Suite Selection (50 curated apps)
-  6. GPU Drivers & Extras
-  7. Review & Install
-
-The user's choices are written to a twilight-install.conf file and passed
-to a post-install script that applies them on the target system.
+Native Qt6 graphical installer for Twilight OS backed by installer_core.py.
 """
 
-import sys
-import os
-import re
+import html
 import json
-import subprocess
+import os
 import shutil
+import subprocess
+import sys
 import textwrap
 from pathlib import Path
-from PyQt6.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-    QLabel, QPushButton, QTabWidget, QCheckBox, QGroupBox, QGridLayout,
-    QLineEdit, QComboBox, QMessageBox, QProgressBar, QScrollArea, QFrame,
-    QTextEdit
-)
-# pyrefly: ignore[missing-import]
+
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
-# pyrefly: ignore[missing-import]
 from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import (
+    QApplication, QCheckBox, QComboBox, QFrame, QGridLayout, QGroupBox,
+    QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QProgressBar,
+    QPushButton, QRadioButton, QScrollArea, QTabWidget, QTextEdit, QVBoxLayout,
+    QWidget, QButtonGroup
+)
 
+CORE_DIR = "/usr/local/lib/twilight"
+ALT_CORE_DIR = str(Path(__file__).resolve().parent.parent / "lib" / "twilight")
+for p in (CORE_DIR, ALT_CORE_DIR):
+    if os.path.isdir(p) and p not in sys.path:
+        sys.path.insert(0, p)
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Constants
-# ──────────────────────────────────────────────────────────────────────────────
+import installer_core as core
 
-VERSION = "1.2.0"
-INSTALL_CONF = "/tmp/twilight-install.conf"
-POST_INSTALL_SCRIPT = "/usr/local/bin/twilight-finalize-install"
-
-# Valid Linux username pattern
-USERNAME_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
-# Valid hostname pattern (RFC 1123)
-HOSTNAME_RE = re.compile(r"^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$")
-
-# Common timezones grouped by region
-TIMEZONES = {
-    "Africa": ["Africa/Cairo", "Africa/Johannesburg", "Africa/Lagos", "Africa/Nairobi"],
-    "America": [
-        "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles",
-        "America/Toronto", "America/Sao_Paulo", "America/Mexico_City", "America/Argentina/Buenos_Aires",
-    ],
-    "Asia": [
-        "Asia/Istanbul", "Asia/Dubai", "Asia/Kolkata", "Asia/Shanghai",
-        "Asia/Tokyo", "Asia/Seoul", "Asia/Singapore", "Asia/Bangkok",
-        "Asia/Riyadh", "Asia/Tehran", "Asia/Jerusalem",
-    ],
-    "Australia": ["Australia/Sydney", "Australia/Melbourne", "Australia/Perth"],
-    "Europe": [
-        "Europe/London", "Europe/Berlin", "Europe/Paris", "Europe/Rome",
-        "Europe/Madrid", "Europe/Amsterdam", "Europe/Moscow", "Europe/Warsaw",
-        "Europe/Stockholm", "Europe/Helsinki", "Europe/Athens", "Europe/Bucharest",
-    ],
-    "Pacific": ["Pacific/Auckland", "Pacific/Fiji", "Pacific/Honolulu"],
-    "UTC": ["UTC"],
-}
-
-# Common locales
-LOCALES = [
-    ("en_US.UTF-8", "English (United States)"),
-    ("en_GB.UTF-8", "English (United Kingdom)"),
-    ("de_DE.UTF-8", "Deutsch (Germany)"),
-    ("fr_FR.UTF-8", "Français (France)"),
-    ("es_ES.UTF-8", "Español (Spain)"),
-    ("it_IT.UTF-8", "Italiano (Italy)"),
-    ("pt_BR.UTF-8", "Português (Brazil)"),
-    ("nl_NL.UTF-8", "Nederlands (Netherlands)"),
-    ("pl_PL.UTF-8", "Polski (Poland)"),
-    ("ru_RU.UTF-8", "Русский (Russia)"),
-    ("tr_TR.UTF-8", "Türkçe (Turkey)"),
-    ("ar_SA.UTF-8", "العربية (Saudi Arabia)"),
-    ("ja_JP.UTF-8", "日本語 (Japan)"),
-    ("ko_KR.UTF-8", "한국어 (Korea)"),
-    ("zh_CN.UTF-8", "简体中文 (China)"),
-]
-
-# Keyboard layouts
-KEYBOARD_LAYOUTS = [
-    ("us", "US English"),
-    ("gb", "UK English"),
-    ("de", "German"),
-    ("fr", "French"),
-    ("es", "Spanish"),
-    ("it", "Italian"),
-    ("pt", "Portuguese"),
-    ("br", "Brazilian Portuguese"),
-    ("nl", "Dutch"),
-    ("pl", "Polish"),
-    ("ru", "Russian"),
-    ("tr", "Turkish"),
-    ("ar", "Arabic"),
-    ("jp", "Japanese"),
-    ("kr", "Korean"),
-]
-
-# Curated Application Packages
-SOFTWARE_CATEGORIES = {
-    "📝 Office & Productivity": [
-        ("libreoffice-fresh", "LibreOffice Fresh Office Suite", True),
-        ("obsidian", "Obsidian Markdown Knowledge Base", True),
-        ("okular", "Okular Universal Document Viewer", True),
-        ("evince", "Evince Lightweight Document Viewer", False),
-        ("code", "Visual Studio Code (OSS build)", True),
-        ("thunderbird", "Thunderbird Mail & Calendar Client", False),
-        ("ghostwriter", "Ghostwriter Distraction-free Markdown Editor", False),
-        ("calibre", "Calibre E-Book Library Manager", False),
-        ("gimagereader-qt5", "gImageReader OCR Client", False),
-    ],
-    "🎨 Media & Entertainment": [
-        ("vlc", "VLC Media Player", True),
-        ("mpv", "MPV Minimal High-Performance Player", True),
-        ("obs-studio", "OBS Studio Screen Recorder & Streaming", False),
-        ("audacity", "Audacity Multi-track Audio Editor", False),
-        ("kdenlive", "Kdenlive Advanced Video Editor", False),
-        ("gimp", "GIMP Advanced Image Editor", True),
-        ("krita", "Krita Digital Painting Studio", False),
-        ("blender", "Blender 3D Modeling & Animation", False),
-        ("inkscape", "Inkscape Vector Graphics Editor", False),
-    ],
-    "🎮 Gaming & Performance": [
-        ("steam", "Steam Gaming Platform (multilib)", True),
-        ("lutris", "Lutris Open Gaming Platform", True),
-        ("mangohud", "MangoHud Vulkan/OpenGL Overlay", True),
-        ("gamemode", "Feral GameMode Performance Optimizer", True),
-        ("discord", "Discord Voice & Chat Messenger", True),
-        ("retroarch", "RetroArch Multi-system Emulator", False),
-        ("protontricks", "Protontricks WINE Management Tool", False),
-        ("goverlay", "GOverlay GUI for MangoHud & vkBasalt", False),
-        ("wine", "WINE Compatibility Layer", True),
-    ],
-    "🌐 Web & Communication": [
-        ("firefox", "Mozilla Firefox Privacy Browser", True),
-        ("chromium", "Chromium Open-Source Browser", False),
-        ("qbittorrent", "qBittorrent BitTorrent Client", True),
-        ("telegram-desktop", "Telegram Desktop Messenger", True),
-        ("signal-desktop", "Signal Private Messenger", False),
-        ("element-desktop", "Element Matrix Chat Client", False),
-        ("filezilla", "FileZilla FTP/SFTP Client", False),
-        ("uget", "uGet Download Manager", False),
-    ],
-    "🛠️ System Utilities": [
-        ("timeshift", "Timeshift System Backup & Restore", True),
-        ("gparted", "GParted Partition Manager", True),
-        ("partitionmanager", "KDE Partition Manager", True),
-        ("btop", "btop Resource Monitor", True),
-        ("htop", "htop Interactive Process Viewer", True),
-        ("fastfetch", "Fastfetch System Info", True),
-        ("flameshot", "Flameshot Screenshot Tool", True),
-        ("baobab", "Disk Usage Analyzer (Baobab)", False),
-        ("bleachbit", "BleachBit System Cleaner", False),
-    ],
-}
-
-# GPU driver packages
-DRIVER_PACKAGES = {
-    "nvidia": ["nvidia-open", "nvidia-utils", "nvidia-settings", "nvidia-prime"],
-    "amd": ["mesa", "vulkan-radeon", "xf86-video-amdgpu", "libva-mesa-driver"],
-    "intel": ["vulkan-intel", "intel-media-driver"],
-}
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Stylesheet (Catppuccin Mocha theme)
-# ──────────────────────────────────────────────────────────────────────────────
 
 TWILIGHT_STYLESHEET = """
 QMainWindow {
@@ -192,13 +44,13 @@ QTabWidget::pane {
     border: 1px solid #313244;
     background-color: #1e1e2e;
     border-radius: 8px;
-    padding: 12px;
+    padding: 10px;
 }
 QTabBar::tab {
     background: #181825;
     color: #a6adc8;
-    padding: 10px 16px;
-    margin-right: 3px;
+    padding: 8px 13px;
+    margin-right: 2px;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
     border: 1px solid #313244;
@@ -216,8 +68,8 @@ QTabBar::tab:hover:!selected {
 QGroupBox {
     border: 1px solid #45475a;
     border-radius: 8px;
-    margin-top: 14px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
     font-weight: bold;
     color: #cba6f7;
 }
@@ -231,10 +83,10 @@ QPushButton {
     color: #11111b;
     border: none;
     border-radius: 6px;
-    padding: 10px 22px;
+    padding: 8px 18px;
     font-weight: bold;
     font-size: 13px;
-    min-width: 80px;
+    min-width: 76px;
 }
 QPushButton:hover {
     background-color: #b4befe;
@@ -250,21 +102,11 @@ QPushButton#installBtn {
     background-color: #cba6f7;
     color: #11111b;
     font-size: 15px;
-    padding: 14px 32px;
-    min-width: 200px;
+    padding: 12px 28px;
+    min-width: 210px;
 }
 QPushButton#installBtn:hover {
     background-color: #f5c2e7;
-}
-QPushButton#installBtn:pressed {
-    background-color: #f5e0dc;
-}
-QPushButton#dangerBtn {
-    background-color: #f38ba8;
-    color: #11111b;
-}
-QPushButton#dangerBtn:hover {
-    background-color: #eba0ac;
 }
 QPushButton#secondaryBtn {
     background-color: #313244;
@@ -278,7 +120,7 @@ QLineEdit, QComboBox {
     background-color: #181825;
     border: 1px solid #45475a;
     border-radius: 6px;
-    padding: 8px 12px;
+    padding: 7px 10px;
     color: #cdd6f4;
     selection-background-color: #cba6f7;
     selection-color: #11111b;
@@ -286,13 +128,9 @@ QLineEdit, QComboBox {
 QLineEdit:focus, QComboBox:focus {
     border: 1px solid #cba6f7;
 }
-QLineEdit:disabled {
+QLineEdit:disabled, QComboBox:disabled {
     background-color: #11111b;
     color: #6c7086;
-}
-QComboBox::drop-down {
-    border: none;
-    padding-right: 8px;
 }
 QComboBox QAbstractItemView {
     background-color: #1e1e2e;
@@ -300,23 +138,31 @@ QComboBox QAbstractItemView {
     selection-background-color: #313244;
     color: #cdd6f4;
 }
-QCheckBox {
+QCheckBox, QRadioButton {
     spacing: 8px;
     color: #cdd6f4;
 }
 QCheckBox::indicator {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     border-radius: 4px;
-    border: 1px solid #45475a;
+    border: 1px solid #6c7086;
     background: #181825;
 }
 QCheckBox::indicator:checked {
     background: #cba6f7;
-    border: 1px solid #cba6f7;
+    border: 2px solid #f5c2e7;
 }
-QCheckBox::indicator:hover {
-    border: 1px solid #89b4fa;
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    border: 1px solid #6c7086;
+    background: #181825;
+}
+QRadioButton::indicator:checked {
+    background: #cba6f7;
+    border: 3px solid #1e1e2e;
 }
 QProgressBar {
     border: 1px solid #45475a;
@@ -324,7 +170,7 @@ QProgressBar {
     text-align: center;
     background-color: #181825;
     color: #cdd6f4;
-    min-height: 24px;
+    min-height: 22px;
 }
 QProgressBar::chunk {
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
@@ -335,22 +181,6 @@ QScrollArea {
     border: none;
     background: transparent;
 }
-QScrollBar:vertical {
-    background: #181825;
-    width: 10px;
-    border-radius: 5px;
-}
-QScrollBar::handle:vertical {
-    background: #45475a;
-    border-radius: 5px;
-    min-height: 30px;
-}
-QScrollBar::handle:vertical:hover {
-    background: #585b70;
-}
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-    height: 0;
-}
 QTextEdit {
     background-color: #11111b;
     border: 1px solid #313244;
@@ -360,30 +190,22 @@ QTextEdit {
     font-family: "Noto Sans Mono", "Cascadia Code", monospace;
     font-size: 12px;
 }
-QLabel#errorLabel {
-    color: #f38ba8;
-    font-weight: bold;
-}
-QLabel#successLabel {
-    color: #a6e3a1;
-    font-weight: bold;
-}
-QLabel#infoLabel {
-    color: #89b4fa;
-}
 """
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Worker Thread for Installation
-# ──────────────────────────────────────────────────────────────────────────────
+class NetworkCheckWorker(QThread):
+    result = pyqtSignal(bool, str)
+
+    def run(self):
+        ok, msg = core.check_network()
+        self.result.emit(ok, msg)
+
 
 class InstallWorker(QThread):
-    """Background thread that runs the installation process."""
-    progress = pyqtSignal(str)       # status message
-    log_output = pyqtSignal(str)     # terminal output line
-    finished_ok = pyqtSignal()       # installation succeeded
-    finished_err = pyqtSignal(str)   # installation failed with error
+    progress = pyqtSignal(int, str)
+    log_output = pyqtSignal(str)
+    finished_ok = pyqtSignal()
+    finished_err = pyqtSignal(str)
 
     def __init__(self, config: dict, parent=None):
         super().__init__(parent)
@@ -391,165 +213,99 @@ class InstallWorker(QThread):
 
     def run(self):
         try:
-            # Step 1: Write config to disk
-            self.progress.emit("Writing installation configuration...")
-            conf_path = Path(INSTALL_CONF)
-            conf_path.write_text(json.dumps(self.config, indent=2), encoding="utf-8")
+            core_path = str(Path(core.__file__).resolve())
+            if os.geteuid() == 0:
+                cmd = [sys.executable, core_path, "--apply"]
+            elif shutil.which("sudo"):
+                cmd = ["sudo", "-n", sys.executable, core_path, "--apply"]
+            elif shutil.which("pkexec"):
+                cmd = ["pkexec", sys.executable, core_path, "--apply"]
+            else:
+                self.finished_err.emit("Neither sudo nor pkexec is available for installation.")
+                return
 
-            # Step 2: Launch archinstall with the user config
-            self.progress.emit("Starting archinstall guided installer...")
-            self.log_output.emit("═" * 60)
-            self.log_output.emit("  Twilight OS Installation")
-            self.log_output.emit("═" * 60)
-            self.log_output.emit(f"Target disk: {self.config.get('disk', 'N/A')}")
-            self.log_output.emit(f"Username: {self.config.get('username', 'N/A')}")
-            self.log_output.emit(f"Hostname: {self.config.get('hostname', 'N/A')}")
-            self.log_output.emit(f"Locale: {self.config.get('locale', 'N/A')}")
-            self.log_output.emit(f"Timezone: {self.config.get('timezone', 'N/A')}")
-            self.log_output.emit(f"Packages: {len(self.config.get('packages', []))} selected")
-            self.log_output.emit(f"Drivers: {', '.join(self.config.get('drivers', [])) or 'None'}")
-            self.log_output.emit("")
-            self.log_output.emit("Launching archinstall...")
-            self.log_output.emit("Follow the prompts in the terminal window.")
-            self.log_output.emit("")
+            proc = subprocess.Popen(
+                cmd,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                bufsize=1,
+            )
+            assert proc.stdin is not None and proc.stdout is not None
+            proc.stdin.write(json.dumps(self.config))
+            proc.stdin.close()
 
-            # Write the post-install script that will be run inside the chroot
-            post_script = self._generate_post_install_script()
-            post_path = Path("/tmp/twilight-post-install.sh")
-            post_path.write_text(post_script, encoding="utf-8")
-            post_path.chmod(0o755)
+            last_error = ""
+            for raw_line in proc.stdout:
+                line = raw_line.rstrip("\r\n")
+                if not line:
+                    continue
+                try:
+                    evt = json.loads(line)
+                    etype = evt.get("type")
+                    if etype == "progress":
+                        self.progress.emit(int(evt.get("pct", 0)), str(evt.get("msg", "")))
+                    elif etype == "log":
+                        self.log_output.emit(str(evt.get("line", "")))
+                    elif etype == "error":
+                        last_error = str(evt.get("error", "Unknown error"))
+                        self.log_output.emit(f"ERROR: {last_error}")
+                    else:
+                        self.log_output.emit(line)
+                except json.JSONDecodeError:
+                    self.log_output.emit(line)
 
-            self.progress.emit("Installation configuration saved. Launching archinstall...")
-            self.finished_ok.emit()
+            rc = proc.wait()
+            if rc == 0:
+                self.finished_ok.emit()
+            else:
+                self.finished_err.emit(last_error or f"Installer backend exited with code {rc}")
+        except Exception as exc:
+            self.finished_err.emit(str(exc))
 
-        except Exception as e:
-            self.finished_err.emit(str(e))
-
-    def _generate_post_install_script(self) -> str:
-        """Generate a bash script that applies Twilight OS customizations
-        after archinstall completes."""
-        packages = self.config.get("packages", [])
-        drivers = self.config.get("drivers", [])
-        driver_pkgs = []
-        for d in drivers:
-            driver_pkgs.extend(DRIVER_PACKAGES.get(d, []))
-        all_pkgs = packages + driver_pkgs
-        pkg_str = " ".join(all_pkgs) if all_pkgs else ""
-
-        locale = self.config.get("locale", "en_US.UTF-8")
-        timezone = self.config.get("timezone", "UTC")
-        hostname = self.config.get("hostname", "twilight-pc")
-        keyboard = self.config.get("keyboard", "us")
-        enable_flatpak = self.config.get("flatpak", True)
-
-        script = textwrap.dedent(f"""\
-            #!/usr/bin/env bash
-            # Twilight OS Post-Install Script
-            # Auto-generated by Twilight OS Setup Assistant v{VERSION}
-            set -euo pipefail
-
-            echo "════════════════════════════════════════════════════"
-            echo "  Twilight OS Post-Installation Setup"
-            echo "════════════════════════════════════════════════════"
-            echo ""
-
-            # Locale
-            echo "→ Setting locale to {locale}..."
-            sed -i 's/^#\\?{locale}/{locale}/' /etc/locale.gen 2>/dev/null || true
-            echo "LANG={locale}" > /etc/locale.conf
-            locale-gen
-
-            # Timezone
-            echo "→ Setting timezone to {timezone}..."
-            ln -sf /usr/share/zoneinfo/{timezone} /etc/localtime
-            hwclock --systohc
-
-            # Hostname
-            echo "→ Setting hostname to {hostname}..."
-            echo "{hostname}" > /etc/hostname
-            cat > /etc/hosts << 'HOSTS'
-            127.0.0.1   localhost
-            ::1         localhost
-            127.0.1.1   {hostname}.localdomain {hostname}
-            HOSTS
-
-            # Keyboard
-            echo "→ Setting keyboard layout to {keyboard}..."
-            echo "KEYMAP={keyboard}" > /etc/vconsole.conf
-
-            # Install selected packages
-            if [ -n "{pkg_str}" ]; then
-                echo ""
-                echo "→ Installing {len(all_pkgs)} selected packages..."
-                pacman -S --noconfirm --needed {pkg_str} || echo "Warning: Some packages may have failed to install."
-            fi
-
-            # Flatpak
-            {"" if not enable_flatpak else '''
-            echo ""
-            echo "→ Enabling Flatpak & Flathub..."
-            pacman -S --noconfirm --needed flatpak || true
-            flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
-            '''}
-
-            # Apply Twilight OS branding
-            if [[ -x /usr/local/bin/apply-twilight-branding ]]; then
-                echo ""
-                echo "→ Applying Twilight OS branding..."
-                /usr/local/bin/apply-twilight-branding
-            fi
-
-            echo ""
-            echo "════════════════════════════════════════════════════"
-            echo "  ✅ Twilight OS post-install setup complete!"
-            echo "════════════════════════════════════════════════════"
-            echo ""
-        """)
-        return script
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Main Window
-# ──────────────────────────────────────────────────────────────────────────────
 
 class InstallerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle(f"Twilight OS Setup Assistant v{VERSION}")
-        self.resize(900, 720)
-        self.setMinimumSize(700, 550)
+        self.setWindowTitle(f"Twilight OS Setup Assistant v{core.VERSION}")
+        self.resize(860, 640)
+        self.setMinimumSize(680, 500)
         self.setStyleSheet(TWILIGHT_STYLESHEET)
 
-        self.checkboxes = {}
-        self.worker = None
+        self.checkboxes: dict[str, QCheckBox] = {}
+        self.username_edited_manually = False
+        self.worker: InstallWorker | None = None
+        self.net_worker: NetworkCheckWorker | None = None
 
-        central_widget = QWidget()
-        self.setCentralWidget(central_widget)
-        main_layout = QVBoxLayout(central_widget)
-        main_layout.setContentsMargins(16, 12, 16, 12)
+        central = QWidget()
+        self.setCentralWidget(central)
+        main_layout = QVBoxLayout(central)
+        main_layout.setContentsMargins(14, 10, 14, 10)
         main_layout.setSpacing(8)
 
-        # ── Header ──
+        # Header
         header = QFrame()
         header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(4, 0, 4, 8)
+        header_layout.setContentsMargins(4, 0, 4, 4)
 
-        title_label = QLabel("🌌 Twilight OS Setup Assistant")
-        title_font = QFont()
-        title_font.setPointSize(18)
-        title_font.setBold(True)
-        title_label.setFont(title_font)
-        title_label.setStyleSheet("color: #cba6f7;")
-        header_layout.addWidget(title_label)
+        title = QLabel("🌌 Twilight OS Setup Assistant")
+        tf = QFont()
+        tf.setPointSize(17)
+        tf.setBold(True)
+        title.setFont(tf)
+        title.setStyleSheet("color: #cba6f7;")
+        header_layout.addWidget(title)
 
-        version_label = QLabel(f"v{VERSION} • KDE Plasma 6 • Rolling Release")
-        version_label.setStyleSheet("color: #89b4fa; font-style: italic; font-size: 12px;")
-        version_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        header_layout.addWidget(version_label)
-
+        arch_str = "x86_64" if core.is_x86() else "ARM64"
+        boot_mode = "UEFI" if core.is_uefi() else "BIOS"
+        ver = QLabel(f"v{core.VERSION} • {arch_str} ({boot_mode}) • KDE Plasma 6")
+        ver.setStyleSheet("color: #89b4fa; font-style: italic; font-size: 12px;")
+        ver.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        header_layout.addWidget(ver)
         main_layout.addWidget(header)
 
-        # ── Tabs ──
+        # Tabs
         self.tabs = QTabWidget()
         self.tabs.currentChanged.connect(self._on_tab_changed)
         main_layout.addWidget(self.tabs)
@@ -562,34 +318,31 @@ class InstallerWindow(QMainWindow):
         self._setup_drivers_tab()
         self._setup_install_tab()
 
-        # ── Bottom Navigation ──
-        nav_layout = QHBoxLayout()
-        nav_layout.setContentsMargins(0, 8, 0, 0)
-
+        # Navigation
+        nav = QHBoxLayout()
         self.btn_back = QPushButton("◀ Back")
         self.btn_back.setObjectName("secondaryBtn")
         self.btn_back.clicked.connect(self._prev_tab)
-        nav_layout.addWidget(self.btn_back)
+        nav.addWidget(self.btn_back)
 
-        nav_layout.addStretch()
-
+        nav.addStretch()
         self.nav_status = QLabel("")
-        self.nav_status.setStyleSheet("color: #585b70; font-size: 12px;")
-        nav_layout.addWidget(self.nav_status)
-
-        nav_layout.addStretch()
+        self.nav_status.setStyleSheet("color: #a6adc8; font-size: 12px;")
+        nav.addWidget(self.nav_status)
+        nav.addStretch()
 
         self.btn_next = QPushButton("Next ▶")
         self.btn_next.clicked.connect(self._next_tab)
-        nav_layout.addWidget(self.btn_next)
+        nav.addWidget(self.btn_next)
+        main_layout.addLayout(nav)
 
-        main_layout.addLayout(nav_layout)
         self._update_nav()
+        self._refresh_network_status()
 
-    # ── Navigation ──────────────────────────────────────────────────────────
-
-    def _on_tab_changed(self, _index):
+    def _on_tab_changed(self, idx: int):
         self._update_nav()
+        if idx == self.tabs.count() - 1:
+            self._update_summary()
 
     def _update_nav(self):
         idx = self.tabs.currentIndex()
@@ -609,186 +362,260 @@ class InstallerWindow(QMainWindow):
     def _setup_welcome_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
-        layout.setSpacing(14)
+        layout.setSpacing(10)
 
         intro = QLabel(
             "<h2 style='color: #cba6f7;'>Welcome to Twilight OS!</h2>"
-            "<p style='font-size: 14px;'>Twilight OS is a modern, daily-driver operating system "
-            "powered by <b>Arch Linux</b> and the <b>KDE Plasma 6</b> desktop on Wayland.</p>"
-            "<p style='font-size: 14px;'>This Setup Assistant will guide you through:</p>"
-            "<ul style='font-size: 14px;'>"
-            "<li>Locale, timezone & keyboard configuration</li>"
-            "<li>Disk selection & partitioning</li>"
-            "<li>User account creation</li>"
-            "<li>Software suite selection (50 curated apps)</li>"
-            "<li>GPU driver installation</li>"
-            "</ul>"
+            "<p>Twilight OS is an Arch Linux distribution featuring <b>KDE Plasma 6 (Wayland)</b>, "
+            "universal GPU acceleration, and curated software suites.</p>"
+            "<p>This installer configures your region, storage, account, drivers, and apps "
+            "automatically in one clean step.</p>"
         )
         intro.setWordWrap(True)
         layout.addWidget(intro)
 
-        info_box = QGroupBox("Live Environment Info")
-        info_layout = QGridLayout(info_box)
-        info_layout.setSpacing(8)
-
+        info_box = QGroupBox("System & Boot Environment")
+        info_grid = QGridLayout(info_box)
         try:
             kernel = os.uname().release
-        except (AttributeError, OSError):
+        except OSError:
             kernel = "unknown"
 
-        info_items = [
+        items = [
+            ("Architecture", core.get_arch()),
+            ("Firmware Mode", "UEFI" if core.is_uefi() else "Legacy BIOS"),
             ("Kernel", f"Linux {kernel}"),
             ("Desktop", "KDE Plasma 6 (Wayland)"),
-            ("Live User", "liveuser (passwordless sudo)"),
-            ("Installer", f"v{VERSION}"),
         ]
-        for row, (key, val) in enumerate(info_items):
-            info_layout.addWidget(QLabel(f"<b>{key}:</b>"), row, 0)
-            info_layout.addWidget(QLabel(val), row, 1)
-
+        for row, (k, v) in enumerate(items):
+            info_grid.addWidget(QLabel(f"<b>{k}:</b>"), row, 0)
+            info_grid.addWidget(QLabel(v), row, 1)
         layout.addWidget(info_box)
+
+        net_box = QGroupBox("Internet Connection (Required for Installation)")
+        net_layout = QHBoxLayout(net_box)
+        self.net_status_lbl = QLabel("Checking network connection...")
+        self.net_status_lbl.setWordWrap(True)
+        net_layout.addWidget(self.net_status_lbl, 1)
+
+        btn_net_refresh = QPushButton("🔄 Re-check")
+        btn_net_refresh.setObjectName("secondaryBtn")
+        btn_net_refresh.clicked.connect(self._refresh_network_status)
+        net_layout.addWidget(btn_net_refresh)
+
+        btn_net_settings = QPushButton("📶 Network Settings")
+        btn_net_settings.setObjectName("secondaryBtn")
+        btn_net_settings.clicked.connect(self._open_network_settings)
+        net_layout.addWidget(btn_net_settings)
+        layout.addWidget(net_box)
+
         layout.addStretch()
         self.tabs.addTab(tab, "1. Welcome")
 
-    # ── Tab 2: Locale & Timezone ────────────────────────────────────────────
+    def _refresh_network_status(self):
+        self.net_status_lbl.setStyleSheet("color: #f9e2af;")
+        self.net_status_lbl.setText("⏳ Checking connection to Arch repositories...")
+        self.net_worker = NetworkCheckWorker()
+        self.net_worker.result.connect(self._on_network_result)
+        self.net_worker.start()
+
+    def _on_network_result(self, ok: bool, msg: str):
+        if ok:
+            self.net_status_lbl.setStyleSheet("color: #a6e3a1; font-weight: bold;")
+            self.net_status_lbl.setText(f"✓ {msg}")
+        else:
+            self.net_status_lbl.setStyleSheet("color: #f38ba8; font-weight: bold;")
+            self.net_status_lbl.setText(f"✗ {msg} — Connect to Ethernet or Wi-Fi before installing.")
+
+    def _open_network_settings(self):
+        for cmd in (
+            ["kcmshell6", "kcm_networkmanagement"],
+            ["systemsettings", "kcm_networkmanagement"],
+            ["nm-connection-editor"],
+        ):
+            if shutil.which(cmd[0]):
+                subprocess.Popen(cmd)
+                return
+        QMessageBox.information(
+            self, "Network Settings",
+            "Click the Network icon in the bottom-right system tray to connect to Wi-Fi or Ethernet."
+        )
+
+    # ── Tab 2: Locale & Keyboard ────────────────────────────────────────────
 
     def _setup_locale_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
-        layout.setSpacing(12)
-
-        layout.addWidget(QLabel("<h3>Locale, Timezone & Keyboard</h3>"))
+        layout.setSpacing(10)
+        layout.addWidget(QLabel("<h3>Region, Timezone & Keyboard</h3>"))
 
         grid = QGridLayout()
-        grid.setSpacing(12)
+        grid.setSpacing(10)
 
-        # Locale
         grid.addWidget(QLabel("System Locale:"), 0, 0)
         self.combo_locale = QComboBox()
-        for code, name in LOCALES:
+        for code, name in core.LOCALES:
             self.combo_locale.addItem(f"{name}  [{code}]", code)
-        self.combo_locale.setCurrentIndex(0)
         grid.addWidget(self.combo_locale, 0, 1)
 
-        # Timezone
         grid.addWidget(QLabel("Timezone:"), 1, 0)
         self.combo_timezone = QComboBox()
-        for region, zones in TIMEZONES.items():
+        for _region, zones in core.TIMEZONES.items():
             for tz in zones:
                 self.combo_timezone.addItem(tz, tz)
-        # Try to auto-detect timezone
-        self._autodetect_timezone()
+        detected_tz = core.detect_timezone()
+        idx = self.combo_timezone.findData(detected_tz)
+        if idx >= 0:
+            self.combo_timezone.setCurrentIndex(idx)
         grid.addWidget(self.combo_timezone, 1, 1)
 
-        # Keyboard layout
         grid.addWidget(QLabel("Keyboard Layout:"), 2, 0)
         self.combo_keyboard = QComboBox()
-        for code, name in KEYBOARD_LAYOUTS:
+        for code, name in core.KEYBOARD_LAYOUTS:
             self.combo_keyboard.addItem(f"{name}  [{code}]", code)
-        self.combo_keyboard.setCurrentIndex(0)
         grid.addWidget(self.combo_keyboard, 2, 1)
 
+        grid.addWidget(QLabel("Test Typing:"), 3, 0)
+        test_box = QLineEdit()
+        test_box.setPlaceholderText("Type here to verify your keyboard layout...")
+        grid.addWidget(test_box, 3, 1)
+
         layout.addLayout(grid)
-
-        hint = QLabel(
-            "<p style='color: #a6adc8; font-size: 12px;'>"
-            "💡 The installer will auto-detect your timezone when possible. "
-            "You can override it manually above.</p>"
-        )
-        hint.setWordWrap(True)
-        layout.addWidget(hint)
-
         layout.addStretch()
-        self.tabs.addTab(tab, "2. Locale")
+        self.tabs.addTab(tab, "2. Region")
 
-    def _autodetect_timezone(self):
-        """Try to detect the current timezone."""
-        try:
-            tz_link = os.readlink("/etc/localtime")
-            if "/zoneinfo/" in tz_link:
-                tz = tz_link.split("/zoneinfo/", 1)[1]
-                idx = self.combo_timezone.findData(tz)
-                if idx >= 0:
-                    self.combo_timezone.setCurrentIndex(idx)
-                    return
-        except (OSError, IndexError):
-            pass
-
-    # ── Tab 3: Disk ─────────────────────────────────────────────────────────
+    # ── Tab 3: Storage ──────────────────────────────────────────────────────
 
     def _setup_disk_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
+        layout.setSpacing(8)
+        layout.addWidget(QLabel("<h3>Storage & Partitioning</h3>"))
 
-        layout.addWidget(QLabel(
-            "<h3>Storage & Partitioning</h3>"
-            "<p>Select the target drive for Twilight OS installation:</p>"
-        ))
+        mode_box = QGroupBox("Partitioning Method")
+        mode_layout = QVBoxLayout(mode_box)
+        self.mode_group = QButtonGroup(self)
+        self.radio_erase = QRadioButton("Erase entire disk & install automatically (Recommended)")
+        self.radio_custom = QRadioButton("Manual / Custom partitions (Dual-Boot or existing partitions)")
+        self.radio_erase.setChecked(True)
+        self.mode_group.addButton(self.radio_erase)
+        self.mode_group.addButton(self.radio_custom)
+        self.radio_erase.toggled.connect(self._toggle_partition_mode)
+        mode_layout.addWidget(self.radio_erase)
+        mode_layout.addWidget(self.radio_custom)
+        layout.addWidget(mode_box)
 
+        # Erase mode panel
+        self.erase_panel = QGroupBox("Target Drive & Filesystem")
+        erase_grid = QGridLayout(self.erase_panel)
+        erase_grid.addWidget(QLabel("Target Disk:"), 0, 0)
         self.disk_combo = QComboBox()
-        self._populate_disks()
-        layout.addWidget(self.disk_combo)
+        self.disk_combo.currentIndexChanged.connect(self._update_disk_details)
+        erase_grid.addWidget(self.disk_combo, 0, 1)
+
+        erase_grid.addWidget(QLabel("Filesystem:"), 1, 0)
+        self.fs_combo = QComboBox()
+        self.fs_combo.addItem("ext4  (Fast, Standard & Reliable)", "ext4")
+        self.fs_combo.addItem("btrfs (Snapshots with @ / @home subvolumes)", "btrfs")
+        erase_grid.addWidget(self.fs_combo, 1, 1)
+        layout.addWidget(self.erase_panel)
+
+        # Custom partition panel
+        self.custom_panel = QGroupBox("Manual Partition Assignment")
+        custom_grid = QGridLayout(self.custom_panel)
+        custom_grid.addWidget(QLabel("Root (/) Partition:"), 0, 0)
+        self.root_part_combo = QComboBox()
+        custom_grid.addWidget(self.root_part_combo, 0, 1)
+        self.chk_format_root = QCheckBox("Format Root")
+        self.chk_format_root.setChecked(True)
+        custom_grid.addWidget(self.chk_format_root, 0, 2)
+
+        custom_grid.addWidget(QLabel("Filesystem:"), 1, 0)
+        self.custom_fs_combo = QComboBox()
+        self.custom_fs_combo.addItem("ext4", "ext4")
+        self.custom_fs_combo.addItem("btrfs", "btrfs")
+        custom_grid.addWidget(self.custom_fs_combo, 1, 1)
+
+        self.efi_row_lbl = QLabel("EFI (/boot/efi) Partition:")
+        self.efi_part_combo = QComboBox()
+        self.chk_format_efi = QCheckBox("Format EFI (unchecked keeps dual-boot)")
+        self.chk_format_efi.setChecked(False)
+        if core.is_uefi():
+            custom_grid.addWidget(self.efi_row_lbl, 2, 0)
+            custom_grid.addWidget(self.efi_part_combo, 2, 1)
+            custom_grid.addWidget(self.chk_format_efi, 2, 2)
+        self.custom_panel.setVisible(False)
+        layout.addWidget(self.custom_panel)
 
         btn_row = QHBoxLayout()
-        btn_refresh = QPushButton("🔄 Refresh")
+        btn_refresh = QPushButton("🔄 Refresh Drives")
         btn_refresh.setObjectName("secondaryBtn")
         btn_refresh.clicked.connect(self._populate_disks)
         btn_row.addWidget(btn_refresh)
 
-        btn_partitioner = QPushButton("🔧 Partition Manager")
-        btn_partitioner.setObjectName("secondaryBtn")
-        btn_partitioner.clicked.connect(self._launch_partitioner)
-        btn_row.addWidget(btn_partitioner)
-
+        btn_part = QPushButton("🔧 Open KDE Partition Manager")
+        btn_part.setObjectName("secondaryBtn")
+        btn_part.clicked.connect(self._launch_partitioner)
+        btn_row.addWidget(btn_part)
         btn_row.addStretch()
         layout.addLayout(btn_row)
 
-        # Disk details
         self.disk_details = QLabel("")
         self.disk_details.setWordWrap(True)
-        self.disk_details.setStyleSheet("color: #a6adc8; font-size: 12px; padding: 8px;")
+        self.disk_details.setStyleSheet("color: #a6adc8; font-size: 12px;")
         layout.addWidget(self.disk_details)
-        self.disk_combo.currentIndexChanged.connect(self._update_disk_details)
 
-        warn = QLabel(
-            "<p style='color: #f38ba8;'>"
-            "⚠️ <b>Warning:</b> The selected drive will be completely erased during installation. "
-            "Make sure you have backed up all important data!</p>"
-        )
-        warn.setWordWrap(True)
-        layout.addWidget(warn)
+        self.boot_disk_note = QLabel("")
+        self.boot_disk_note.setStyleSheet("color: #89b4fa; font-size: 11px;")
+        layout.addWidget(self.boot_disk_note)
 
+        self._populate_disks()
         layout.addStretch()
         self.tabs.addTab(tab, "3. Storage")
 
+    def _toggle_partition_mode(self):
+        erase = self.radio_erase.isChecked()
+        self.erase_panel.setVisible(erase)
+        self.custom_panel.setVisible(not erase)
+
     def _populate_disks(self):
         self.disk_combo.clear()
-        try:
-            output = subprocess.check_output(
-                ["lsblk", "-d", "-n", "-o", "NAME,SIZE,MODEL,TYPE"],
-                text=True, timeout=10, stderr=subprocess.DEVNULL
-            )
-            found = False
-            for line in output.strip().split("\n"):
-                if not line.strip():
-                    continue
-                parts = line.split()
-                name = parts[0]
-                if parts[-1] != "disk":
-                    continue
-                if name.startswith(("loop", "airoot", "sr", "ram", "zram")):
-                    continue
-                size = parts[1] if len(parts) > 1 else "?"
-                model = " ".join(parts[2:-1]) if len(parts) > 3 else "Unknown"
-                self.disk_combo.addItem(
-                    f"/dev/{name}  •  {size}  •  {model}",
-                    f"/dev/{name}"
-                )
-                found = True
-            if not found:
-                self.disk_combo.addItem("(No drives detected)", "")
-        except Exception:
-            self.disk_combo.addItem("(Error detecting drives)", "")
+        self.root_part_combo.clear()
+        self.efi_part_combo.clear()
+
+        disks = core.list_disks()
+        boot_hidden = []
+        avail = 0
+        for d in disks:
+            if d["is_boot_disk"]:
+                boot_hidden.append(d["path"])
+                continue
+            tran = f" [{d['tran']}]" if d["tran"] else ""
+            self.disk_combo.addItem(f"{d['path']}  •  {d['size_human']}  •  {d['model']}{tran}", d["path"])
+            avail += 1
+        if avail == 0:
+            self.disk_combo.addItem("(No installable drives detected)", "")
+
+        parts = core.list_partitions()
+        if parts:
+            for p in parts:
+                lbl = f"{p['path']}  •  {p['size_human']}  •  {p['fstype'] or 'unformatted'}  {p['label']}"
+                self.root_part_combo.addItem(lbl.strip(), p["path"])
+                if p["fstype"].lower() in ("vfat", "fat32", "fat16") or "efi" in p["parttype"].lower():
+                    self.efi_part_combo.addItem(lbl.strip(), p["path"])
+        if self.root_part_combo.count() == 0:
+            self.root_part_combo.addItem("(No partitions found)", "")
+        if self.efi_part_combo.count() == 0:
+            for p in parts:
+                self.efi_part_combo.addItem(f"{p['path']}  •  {p['size_human']} ({p['fstype'] or 'raw'})", p["path"])
+        if self.efi_part_combo.count() == 0:
+            self.efi_part_combo.addItem("(No EFI partition found)", "")
+
+        if boot_hidden:
+            self.boot_disk_note.setText(f"🛡️ Live boot medium {', '.join(boot_hidden)} is hidden to prevent accidental data loss.")
+        else:
+            self.boot_disk_note.setText("")
+
         self._update_disk_details()
 
     def _update_disk_details(self):
@@ -797,125 +624,155 @@ class InstallerWindow(QMainWindow):
             self.disk_details.setText("")
             return
         try:
-            output = subprocess.check_output(
-                ["lsblk", "-n", "-o", "NAME,SIZE,FSTYPE,MOUNTPOINT", disk],
-                text=True, timeout=10, stderr=subprocess.DEVNULL
-            )
-            self.disk_details.setText(f"<pre>{output.strip()}</pre>")
+            out = subprocess.check_output(
+                ["lsblk", "-n", "-o", "NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT", disk],
+                text=True, timeout=10, stderr=subprocess.DEVNULL,
+            ).strip()
+            self.disk_details.setText(f"<pre>{html.escape(out)}</pre>")
         except Exception:
             self.disk_details.setText("")
 
     def _launch_partitioner(self):
-        for tool in ["partitionmanager", "gparted"]:
+        for tool in ("partitionmanager", "gparted"):
             if shutil.which(tool):
-                try:
-                    subprocess.Popen(["sudo", tool])
-                except Exception as e:
-                    QMessageBox.warning(self, "Error", f"Failed to launch {tool}: {e}")
+                subprocess.Popen([tool])
                 return
-        QMessageBox.warning(
-            self, "Partition Manager",
-            "No partition manager found.\n\n"
-            "Both 'partitionmanager' and 'gparted' are missing.\n"
-            "Use 'sudo cfdisk /dev/sdX' in a terminal instead."
-        )
+        QMessageBox.warning(self, "Partition Manager", "Neither KDE Partition Manager nor GParted was found.")
 
-    # ── Tab 4: User Account ─────────────────────────────────────────────────
+    # ── Tab 4: User ─────────────────────────────────────────────────────────
 
     def _setup_user_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
-
-        layout.addWidget(QLabel("<h3>User & Machine Configuration</h3>"))
+        layout.addWidget(QLabel("<h3>User Account & Machine Identity</h3>"))
 
         grid = QGridLayout()
-        grid.setSpacing(12)
+        grid.setSpacing(9)
         grid.setColumnStretch(1, 1)
 
-        # Full name
         grid.addWidget(QLabel("Full Name:"), 0, 0)
         self.input_realname = QLineEdit()
         self.input_realname.setPlaceholderText("e.g. Arda")
+        self.input_realname.textChanged.connect(self._suggest_username)
         grid.addWidget(self.input_realname, 0, 1)
 
-        # Username
         grid.addWidget(QLabel("Username:"), 1, 0)
         self.input_username = QLineEdit()
-        self.input_username.setPlaceholderText("lowercase letters, numbers, dash, underscore")
+        self.input_username.setPlaceholderText("lowercase letters, numbers, '-' or '_'")
         self.input_username.setMaxLength(32)
+        self.input_username.textEdited.connect(lambda: setattr(self, "username_edited_manually", True))
+        self.input_username.textChanged.connect(self._validate_username_live)
         grid.addWidget(self.input_username, 1, 1)
 
         self.username_hint = QLabel("")
         self.username_hint.setStyleSheet("font-size: 11px;")
         grid.addWidget(self.username_hint, 2, 1)
-        self.input_username.textChanged.connect(self._validate_username_live)
 
-        # Hostname
         grid.addWidget(QLabel("Hostname:"), 3, 0)
-        self.input_hostname = QLineEdit()
-        self.input_hostname.setPlaceholderText("e.g. twilight-pc")
+        self.input_hostname = QLineEdit("twilight-pc")
         self.input_hostname.setMaxLength(63)
+        self.input_hostname.textChanged.connect(self._validate_hostname_live)
         grid.addWidget(self.input_hostname, 3, 1)
 
-        # Password
-        grid.addWidget(QLabel("Password:"), 4, 0)
+        self.hostname_hint = QLabel("")
+        self.hostname_hint.setStyleSheet("font-size: 11px;")
+        grid.addWidget(self.hostname_hint, 4, 1)
+
+        grid.addWidget(QLabel("Password:"), 5, 0)
         self.input_password = QLineEdit()
         self.input_password.setEchoMode(QLineEdit.EchoMode.Password)
-        self.input_password.setPlaceholderText("Enter a strong password")
-        grid.addWidget(self.input_password, 4, 1)
+        self.input_password.setPlaceholderText("At least 4 characters")
+        self.input_password.textChanged.connect(self._validate_password_live)
+        grid.addWidget(self.input_password, 5, 1)
 
-        # Confirm
-        grid.addWidget(QLabel("Confirm Password:"), 5, 0)
+        grid.addWidget(QLabel("Confirm Password:"), 6, 0)
         self.input_password_confirm = QLineEdit()
         self.input_password_confirm.setEchoMode(QLineEdit.EchoMode.Password)
-        self.input_password_confirm.setPlaceholderText("Re-enter your password")
-        grid.addWidget(self.input_password_confirm, 5, 1)
+        self.input_password_confirm.setPlaceholderText("Re-enter password")
+        self.input_password_confirm.textChanged.connect(self._validate_password_live)
+        grid.addWidget(self.input_password_confirm, 6, 1)
 
         self.password_hint = QLabel("")
         self.password_hint.setStyleSheet("font-size: 11px;")
-        grid.addWidget(self.password_hint, 6, 1)
-        self.input_password_confirm.textChanged.connect(self._validate_password_live)
-        self.input_password.textChanged.connect(self._validate_password_live)
+        grid.addWidget(self.password_hint, 7, 1)
 
-        # Sudo
-        self.chk_wheel = QCheckBox("Grant sudo / administrator rights (wheel group)")
+        self.chk_wheel = QCheckBox("Administrator privileges (sudo / wheel group)")
         self.chk_wheel.setChecked(True)
-        grid.addWidget(self.chk_wheel, 7, 1)
+        grid.addWidget(self.chk_wheel, 8, 1)
 
-        # Root password
         self.chk_root_same = QCheckBox("Use same password for root account")
         self.chk_root_same.setChecked(True)
-        grid.addWidget(self.chk_root_same, 8, 1)
+        self.chk_root_same.toggled.connect(self._toggle_root_pw_fields)
+        grid.addWidget(self.chk_root_same, 9, 1)
+
+        self.lbl_root_pw = QLabel("Root Password:")
+        self.input_root_password = QLineEdit()
+        self.input_root_password.setEchoMode(QLineEdit.EchoMode.Password)
+        self.lbl_root_pw2 = QLabel("Confirm Root Password:")
+        self.input_root_password_confirm = QLineEdit()
+        self.input_root_password_confirm.setEchoMode(QLineEdit.EchoMode.Password)
+        grid.addWidget(self.lbl_root_pw, 10, 0)
+        grid.addWidget(self.input_root_password, 10, 1)
+        grid.addWidget(self.lbl_root_pw2, 11, 0)
+        grid.addWidget(self.input_root_password_confirm, 11, 1)
+        self._toggle_root_pw_fields(True)
 
         layout.addLayout(grid)
         layout.addStretch()
         self.tabs.addTab(tab, "4. User")
 
-    def _validate_username_live(self, text):
+    def _toggle_root_pw_fields(self, same: bool):
+        for w in (self.lbl_root_pw, self.input_root_password, self.lbl_root_pw2, self.input_root_password_confirm):
+            w.setVisible(not same)
+
+    def _suggest_username(self, text: str):
+        if self.username_edited_manually:
+            return
+        slug = "".join(
+            c for c in text.strip().lower().replace(" ", "_")
+            if ("a" <= c <= "z") or ("0" <= c <= "9") or c in "_-"
+        )
+        if slug and not (("a" <= slug[0] <= "z") or slug[0] == "_"):
+            slug = "u_" + slug
+        self.input_username.setText(slug[:32])
+
+    def _validate_username_live(self, text: str):
         text = text.strip()
         if not text:
             self.username_hint.setText("")
-            return
-        if USERNAME_RE.match(text):
+        elif text in ("root", "liveuser"):
+            self.username_hint.setStyleSheet("color: #f38ba8; font-size: 11px;")
+            self.username_hint.setText(f"✗ '{text}' is reserved")
+        elif core.USERNAME_RE.match(text):
             self.username_hint.setStyleSheet("color: #a6e3a1; font-size: 11px;")
             self.username_hint.setText("✓ Valid username")
         else:
             self.username_hint.setStyleSheet("color: #f38ba8; font-size: 11px;")
             self.username_hint.setText("✗ Must start with letter/underscore, only a-z 0-9 _ -")
 
+    def _validate_hostname_live(self, text: str):
+        text = text.strip()
+        if not text:
+            self.hostname_hint.setText("")
+        elif core.HOSTNAME_RE.match(text):
+            self.hostname_hint.setStyleSheet("color: #a6e3a1; font-size: 11px;")
+            self.hostname_hint.setText("✓ Valid hostname")
+        else:
+            self.hostname_hint.setStyleSheet("color: #f38ba8; font-size: 11px;")
+            self.hostname_hint.setText("✗ Only letters, digits, and internal hyphens")
+
     def _validate_password_live(self):
         pw = self.input_password.text()
-        confirm = self.input_password_confirm.text()
-        if not pw and not confirm:
+        c = self.input_password_confirm.text()
+        if not pw and not c:
             self.password_hint.setText("")
-            return
-        if pw and len(pw) < 4:
+        elif len(pw) < 4:
             self.password_hint.setStyleSheet("color: #fab387; font-size: 11px;")
-            self.password_hint.setText("⚠ Password is very short")
-        elif pw and confirm and pw != confirm:
+            self.password_hint.setText("⚠ Password must be at least 4 characters")
+        elif c and pw != c:
             self.password_hint.setStyleSheet("color: #f38ba8; font-size: 11px;")
             self.password_hint.setText("✗ Passwords do not match")
-        elif pw and confirm and pw == confirm:
+        elif c and pw == c:
             self.password_hint.setStyleSheet("color: #a6e3a1; font-size: 11px;")
             self.password_hint.setText("✓ Passwords match")
         else:
@@ -927,240 +784,182 @@ class InstallerWindow(QMainWindow):
         tab = QWidget()
         layout = QVBoxLayout(tab)
 
-        header_row = QHBoxLayout()
-        header_row.addWidget(QLabel(
-            "<h3>Curated Software Suite</h3>"
-        ))
-        header_row.addStretch()
-
+        top = QHBoxLayout()
+        top.addWidget(QLabel("<h3>Curated 50 Application Suites</h3>"))
+        top.addStretch()
         self.pkg_count_label = QLabel("")
         self.pkg_count_label.setStyleSheet("color: #89b4fa; font-size: 12px;")
-        header_row.addWidget(self.pkg_count_label)
-        layout.addLayout(header_row)
+        top.addWidget(self.pkg_count_label)
+        layout.addLayout(top)
 
-        layout.addWidget(QLabel(
-            "<p>Select the applications to install after base system setup:</p>"
-        ))
+        search_row = QHBoxLayout()
+        self.search_input = QLineEdit()
+        self.search_input.setPlaceholderText("🔍 Search applications...")
+        self.search_input.textChanged.connect(self._filter_software)
+        search_row.addWidget(self.search_input)
+        btn_def = QPushButton("Recommended")
+        btn_def.setObjectName("secondaryBtn")
+        btn_def.clicked.connect(self._reset_software_defaults)
+        search_row.addWidget(btn_def)
+        layout.addLayout(search_row)
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        scroll_content = QWidget()
-        scroll_layout = QVBoxLayout(scroll_content)
-        scroll_layout.setSpacing(4)
+        content = QWidget()
+        scroll_layout = QVBoxLayout(content)
+        scroll_layout.setSpacing(6)
 
-        for category, apps in SOFTWARE_CATEGORIES.items():
+        self._pkg_defaults: dict[str, bool] = {}
+        self._pkg_boxes: list[tuple[QGroupBox, list[QCheckBox]]] = []
+
+        for category, apps in core.SOFTWARE_CATEGORIES.items():
             box = QGroupBox(category)
-            box_layout = QVBoxLayout(box)
-            box_layout.setSpacing(4)
-
+            bl = QVBoxLayout(box)
+            bl.setSpacing(4)
             chk_list = []
-            for pkg, name, default in apps:
-                chk = QCheckBox(f"{name}  ({pkg})")
-                chk.setChecked(default)
+            for pkg, name, default, kind in apps:
+                tag = " [Flatpak]" if kind == "flatpak" else (" [multilib]" if kind == "multilib" else "")
+                chk = QCheckBox(f"{name}  ({pkg}){tag}")
+                if not core.is_x86() and kind == "multilib":
+                    chk.setChecked(False)
+                    chk.setEnabled(False)
+                    self._pkg_defaults[pkg] = False
+                else:
+                    chk.setChecked(default)
+                    self._pkg_defaults[pkg] = default
                 chk.stateChanged.connect(self._update_pkg_count)
-                box_layout.addWidget(chk)
+                bl.addWidget(chk)
                 self.checkboxes[pkg] = chk
                 chk_list.append(chk)
 
-            btn_row = QHBoxLayout()
+            row = QHBoxLayout()
             b_all = QPushButton("Select All")
             b_all.setObjectName("secondaryBtn")
             b_none = QPushButton("Clear")
             b_none.setObjectName("secondaryBtn")
-            b_all.clicked.connect(lambda _, cl=chk_list: [c.setChecked(True) for c in cl])
-            b_none.clicked.connect(lambda _, cl=chk_list: [c.setChecked(False) for c in cl])
-            btn_row.addWidget(b_all)
-            btn_row.addWidget(b_none)
-            btn_row.addStretch()
-            box_layout.addLayout(btn_row)
-
+            b_all.clicked.connect(lambda _, cl=chk_list: [c.setChecked(True) for c in cl if c.isEnabled()])
+            b_none.clicked.connect(lambda _, cl=chk_list: [c.setChecked(False) for c in cl if c.isEnabled()])
+            row.addWidget(b_all)
+            row.addWidget(b_none)
+            row.addStretch()
+            bl.addLayout(row)
             scroll_layout.addWidget(box)
+            self._pkg_boxes.append((box, chk_list))
 
-        scroll.setWidget(scroll_content)
+        scroll.setWidget(content)
         layout.addWidget(scroll)
         self._update_pkg_count()
         self.tabs.addTab(tab, "5. Software")
 
+    def _filter_software(self, query: str):
+        q = query.strip().lower()
+        for box, chks in self._pkg_boxes:
+            any_visible = False
+            for chk in chks:
+                vis = (not q) or (q in chk.text().lower())
+                chk.setVisible(vis)
+                if vis:
+                    any_visible = True
+            box.setVisible(any_visible)
+
+    def _reset_software_defaults(self):
+        for pkg, chk in self.checkboxes.items():
+            if chk.isEnabled():
+                chk.setChecked(self._pkg_defaults.get(pkg, False))
+
     def _update_pkg_count(self):
         count = sum(1 for chk in self.checkboxes.values() if chk.isChecked())
-        self.pkg_count_label.setText(f"{count} packages selected")
+        self.pkg_count_label.setText(f"{count} selected")
 
     # ── Tab 6: Drivers ──────────────────────────────────────────────────────
 
     def _setup_drivers_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
+        layout.addWidget(QLabel("<h3>Graphics Drivers & System Extras</h3>"))
 
-        layout.addWidget(QLabel(
-            "<h3>Graphics Drivers & Extras</h3>"
-            "<p>Select GPU drivers to install on the target system:</p>"
-        ))
-
-        # Auto-detect GPU
-        gpu_info = self._detect_gpu()
+        gpus = core.detect_gpus()
+        gpu_info = " | ".join(gpus)
         if gpu_info:
-            detect_label = QLabel(f"<p style='color: #a6e3a1;'>🔍 Detected GPU: <b>{gpu_info}</b></p>")
-            detect_label.setWordWrap(True)
-            layout.addWidget(detect_label)
+            lbl = QLabel(f"<p style='color: #a6e3a1;'>🔍 Detected GPU: <b>{html.escape(gpu_info)}</b></p>")
+            lbl.setWordWrap(True)
+            layout.addWidget(lbl)
 
-        driver_box = QGroupBox("GPU Drivers")
-        driver_layout = QVBoxLayout(driver_box)
+        drv_box = QGroupBox("GPU Drivers")
+        dl = QVBoxLayout(drv_box)
 
-        self.chk_nvidia = QCheckBox(
-            "NVIDIA Open Driver  (nvidia-open, nvidia-utils, nvidia-settings, nvidia-prime)"
-        )
-        self.chk_nvidia.setChecked("nvidia" in gpu_info.lower() if gpu_info else False)
-        driver_layout.addWidget(self.chk_nvidia)
+        self.chk_nvidia = QCheckBox("NVIDIA Open Driver (nvidia-open, nvidia-utils, nvidia-settings, nvidia-prime)")
+        self.chk_nvidia.setChecked(core.is_x86() and ("nvidia" in gpu_info.lower() if gpu_info else False))
+        self.chk_nvidia.setEnabled(core.is_x86())
+        dl.addWidget(self.chk_nvidia)
 
-        self.chk_amd = QCheckBox(
-            "AMD Radeon  (mesa, vulkan-radeon, xf86-video-amdgpu, libva-mesa-driver)"
-        )
-        self.chk_amd.setChecked("amd" in gpu_info.lower() if gpu_info else True)
-        driver_layout.addWidget(self.chk_amd)
+        self.chk_amd = QCheckBox("AMD Radeon (mesa, vulkan-radeon, xf86-video-amdgpu)")
+        self.chk_amd.setChecked("amd" in gpu_info.lower() or "ati" in gpu_info.lower() if gpu_info else True)
+        dl.addWidget(self.chk_amd)
 
-        self.chk_intel = QCheckBox(
-            "Intel Graphics  (vulkan-intel, intel-media-driver)"
-        )
-        self.chk_intel.setChecked("intel" in gpu_info.lower() if gpu_info else True)
-        driver_layout.addWidget(self.chk_intel)
+        self.chk_intel = QCheckBox("Intel Graphics (mesa, vulkan-intel, intel-media-driver)")
+        self.chk_intel.setChecked(core.is_x86() and ("intel" in gpu_info.lower() if gpu_info else True))
+        self.chk_intel.setEnabled(core.is_x86())
+        dl.addWidget(self.chk_intel)
+        layout.addWidget(drv_box)
 
-        layout.addWidget(driver_box)
-
-        extras_box = QGroupBox("Extras")
-        extras_layout = QVBoxLayout(extras_box)
-
-        self.chk_flatpak = QCheckBox("Enable Flatpak & Flathub  (for Spotify, Heroic, Joplin)")
+        ex_box = QGroupBox("Software Repositories")
+        el = QVBoxLayout(ex_box)
+        self.chk_flatpak = QCheckBox("Enable Flatpak & Flathub (Spotify, Heroic, Joplin)")
         self.chk_flatpak.setChecked(True)
-        extras_layout.addWidget(self.chk_flatpak)
+        el.addWidget(self.chk_flatpak)
 
-        self.chk_multilib = QCheckBox("Enable multilib repository  (32-bit compatibility, required for Steam/Wine)")
-        self.chk_multilib.setChecked(True)
-        extras_layout.addWidget(self.chk_multilib)
-
-        layout.addWidget(extras_box)
-
-        note = QLabel(
-            "<p style='color: #a6adc8; font-style: italic; font-size: 12px;'>"
-            "💡 If unsure about your GPU, keep AMD & Intel checked — they use open-source "
-            "drivers and work universally. Check NVIDIA only if you have an NVIDIA card.</p>"
-        )
-        note.setWordWrap(True)
-        layout.addWidget(note)
+        self.chk_multilib = QCheckBox("Enable multilib repository (32-bit support, required for Steam/Wine)")
+        self.chk_multilib.setChecked(core.is_x86())
+        self.chk_multilib.setEnabled(core.is_x86())
+        self.chk_multilib.toggled.connect(self._on_multilib_toggled)
+        el.addWidget(self.chk_multilib)
+        layout.addWidget(ex_box)
 
         layout.addStretch()
         self.tabs.addTab(tab, "6. Drivers")
 
-    def _detect_gpu(self) -> str:
-        """Try to detect GPU hardware."""
-        try:
-            output = subprocess.check_output(
-                ["lspci", "-nn"], text=True, timeout=10, stderr=subprocess.DEVNULL
-            )
-            gpus = []
-            for line in output.split("\n"):
-                if "VGA" in line or "3D" in line or "Display" in line:
-                    # Extract the description part
-                    parts = line.split(": ", 1)
-                    if len(parts) > 1:
-                        gpus.append(parts[1].strip())
-            return " | ".join(gpus) if gpus else ""
-        except Exception:
-            return ""
+    def _on_multilib_toggled(self, checked: bool):
+        for pkg in core.MULTILIB_PKGS:
+            if pkg in self.checkboxes:
+                self.checkboxes[pkg].setEnabled(checked)
+                if not checked:
+                    self.checkboxes[pkg].setChecked(False)
 
     # ── Tab 7: Install ──────────────────────────────────────────────────────
 
     def _setup_install_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
+        layout.addWidget(QLabel("<h2 style='color: #cba6f7;'>Review & Install</h2>"))
 
-        layout.addWidget(QLabel(
-            "<h2 style='color: #cba6f7;'>Review & Install</h2>"
-            "<p>Review your choices below, then click Install to begin.</p>"
-        ))
-
-        # Summary text area
         self.summary_text = QTextEdit()
         self.summary_text.setReadOnly(True)
-        self.summary_text.setMaximumHeight(220)
-        layout.addWidget(self.summary_text)
+        layout.addWidget(self.summary_text, 1)
 
-        btn_refresh_summary = QPushButton("🔄 Refresh Summary")
-        btn_refresh_summary.setObjectName("secondaryBtn")
-        btn_refresh_summary.clicked.connect(self._update_summary)
-        layout.addWidget(btn_refresh_summary)
-
-        # Progress
         self.progress = QProgressBar()
+        self.progress.setRange(0, 100)
         self.progress.setValue(0)
         self.progress.setVisible(False)
         layout.addWidget(self.progress)
 
-        self.status_lbl = QLabel("")
-        self.status_lbl.setStyleSheet("color: #a6adc8; font-style: italic;")
+        self.status_lbl = QLabel("Review your selections above, then click Install Twilight OS.")
+        self.status_lbl.setStyleSheet("color: #a6adc8;")
         self.status_lbl.setWordWrap(True)
         layout.addWidget(self.status_lbl)
 
-        layout.addStretch()
-
         btn_row = QHBoxLayout()
         btn_row.addStretch()
-
         self.btn_install = QPushButton("🚀 Install Twilight OS")
         self.btn_install.setObjectName("installBtn")
         self.btn_install.clicked.connect(self._start_installation)
         btn_row.addWidget(self.btn_install)
-
         btn_row.addStretch()
         layout.addLayout(btn_row)
 
-        layout.addStretch()
         self.tabs.addTab(tab, "7. Install")
 
-        # Populate summary on first view
-        self.tabs.currentChanged.connect(
-            lambda i: self._update_summary() if i == self.tabs.count() - 1 else None
-        )
-
-    def _update_summary(self):
-        """Build a human-readable summary of all installation choices."""
-        selected_pkgs = [pkg for pkg, chk in self.checkboxes.items() if chk.isChecked()]
-        drivers = []
-        if self.chk_nvidia.isChecked():
-            drivers.append("NVIDIA")
-        if self.chk_amd.isChecked():
-            drivers.append("AMD")
-        if self.chk_intel.isChecked():
-            drivers.append("Intel")
-
-        summary = textwrap.dedent(f"""\
-            ╔══════════════════════════════════════════════════╗
-            ║         Twilight OS Installation Summary         ║
-            ╚══════════════════════════════════════════════════╝
-
-            Locale:     {self.combo_locale.currentData() or 'en_US.UTF-8'}
-            Timezone:   {self.combo_timezone.currentData() or 'UTC'}
-            Keyboard:   {self.combo_keyboard.currentData() or 'us'}
-
-            Target:     {self.disk_combo.currentData() or '(none selected)'}
-
-            Full Name:  {self.input_realname.text().strip() or '(not set)'}
-            Username:   {self.input_username.text().strip() or '(not set)'}
-            Hostname:   {self.input_hostname.text().strip() or '(not set)'}
-            Sudo:       {'Yes' if self.chk_wheel.isChecked() else 'No'}
-
-            Packages:   {len(selected_pkgs)} selected
-            Drivers:    {', '.join(drivers) or 'None'}
-            Flatpak:    {'Yes' if self.chk_flatpak.isChecked() else 'No'}
-            Multilib:   {'Yes' if self.chk_multilib.isChecked() else 'No'}
-
-            ─────────────────────────────────────────────────
-            Selected Packages:
-            {chr(10).join(f'  • {p}' for p in selected_pkgs) or '  (none)'}
-        """)
-        self.summary_text.setText(summary)
-
     def _build_config(self) -> dict:
-        """Collect all user choices into a config dict."""
         selected_pkgs = [pkg for pkg, chk in self.checkboxes.items() if chk.isChecked()]
         drivers = []
         if self.chk_nvidia.isChecked():
@@ -1170,177 +969,146 @@ class InstallerWindow(QMainWindow):
         if self.chk_intel.isChecked():
             drivers.append("intel")
 
+        erase = self.radio_erase.isChecked()
         return {
-            "version": VERSION,
+            "version": core.VERSION,
             "locale": self.combo_locale.currentData() or "en_US.UTF-8",
             "timezone": self.combo_timezone.currentData() or "UTC",
             "keyboard": self.combo_keyboard.currentData() or "us",
+            "partition_mode": "erase" if erase else "custom",
             "disk": self.disk_combo.currentData() or "",
+            "filesystem": (self.fs_combo.currentData() if erase else self.custom_fs_combo.currentData()) or "ext4",
+            "root_part": self.root_part_combo.currentData() or "",
+            "efi_part": self.efi_part_combo.currentData() if core.is_uefi() else "",
+            "format_root": self.chk_format_root.isChecked(),
+            "format_efi": self.chk_format_efi.isChecked(),
             "realname": self.input_realname.text().strip(),
             "username": self.input_username.text().strip(),
             "hostname": self.input_hostname.text().strip(),
             "password": self.input_password.text(),
+            "password_confirm": self.input_password_confirm.text(),
             "sudo": self.chk_wheel.isChecked(),
             "root_same_password": self.chk_root_same.isChecked(),
+            "root_password": self.input_root_password.text(),
+            "root_password_confirm": self.input_root_password_confirm.text(),
             "packages": selected_pkgs,
             "drivers": drivers,
             "flatpak": self.chk_flatpak.isChecked(),
             "multilib": self.chk_multilib.isChecked(),
         }
 
-    def _validate_all(self) -> list:
-        """Full validation of all user inputs."""
-        errors = []
-
-        # Username
-        username = self.input_username.text().strip()
-        if not username:
-            errors.append("Username is required.")
-        elif not USERNAME_RE.match(username):
-            errors.append("Username must start with a letter or underscore, "
-                          "and contain only lowercase a-z, 0-9, dash, or underscore.")
-
-        # Hostname
-        hostname = self.input_hostname.text().strip()
-        if not hostname:
-            errors.append("Hostname is required.")
-        elif not HOSTNAME_RE.match(hostname):
-            errors.append("Hostname must be 1-63 characters, letters/numbers/hyphens only, "
-                          "cannot start or end with a hyphen.")
-
-        # Password
-        pw = self.input_password.text()
-        confirm = self.input_password_confirm.text()
-        if not pw:
-            errors.append("Password is required.")
-        elif len(pw) < 4:
-            errors.append("Password must be at least 4 characters.")
-        elif pw != confirm:
-            errors.append("Passwords do not match.")
-
-        # Disk
-        disk = self.disk_combo.currentData()
-        if not disk:
-            errors.append("No target disk selected.")
-
-        return errors
+    def _update_summary(self):
+        if self.worker and self.worker.isRunning():
+            return
+        cfg = self._build_config()
+        target_desc = (
+            f"Erase {cfg['disk']} ({cfg['filesystem']})"
+            if cfg["partition_mode"] == "erase"
+            else f"Manual root={cfg['root_part']} ({cfg['filesystem']})"
+        )
+        summary = textwrap.dedent(f"""\
+            Twilight OS v{core.VERSION} Installation Summary
+            ──────────────────────────────────────────────────
+            Firmware / Arch : {"UEFI" if core.is_uefi() else "BIOS"} / {core.get_arch()}
+            Locale / Zone   : {cfg['locale']} / {cfg['timezone']}
+            Keyboard        : {cfg['keyboard']}
+            Storage         : {target_desc}
+            User / Host     : {cfg['username'] or '(unset)'} @ {cfg['hostname'] or '(unset)'}
+            GPU Drivers     : {', '.join(d.upper() for d in cfg['drivers']) or 'Mesa default'}
+            Flatpak / 32bit : {'Yes' if cfg['flatpak'] else 'No'} / {'Yes' if cfg['multilib'] else 'No'}
+            Apps Selected   : {len(cfg['packages'])}
+        """)
+        self.summary_text.setPlainText(summary)
 
     def _start_installation(self):
-        errors = self._validate_all()
+        cfg = self._build_config()
+        errors = core.validate_config(cfg)
         if errors:
             QMessageBox.warning(
-                self, "Cannot Proceed",
-                "Please fix the following issues before installing:\n\n• "
-                + "\n• ".join(errors)
+                self, "Please Fix Input Errors",
+                "Cannot start installation yet:\n\n• " + "\n• ".join(errors),
             )
             return
 
-        config = self._build_config()
-
-        reply = QMessageBox.warning(
-            self,
-            "⚠️ Confirm Installation",
-            f"You are about to install Twilight OS.\n\n"
-            f"Target Disk: {config['disk']}\n"
-            f"Username: {config['username']}\n"
-            f"Hostname: {config['hostname']}\n"
-            f"Packages: {len(config['packages'])} apps + "
-            f"{', '.join(d.upper() for d in config['drivers']) or 'no'} drivers\n\n"
-            "⚠️ ALL DATA ON THE TARGET DISK WILL BE PERMANENTLY ERASED.\n\n"
-            "Are you absolutely sure you want to continue?",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No
+        target_warn = (
+            f"ALL DATA ON {cfg['disk']} WILL BE PERMANENTLY ERASED."
+            if cfg["partition_mode"] == "erase"
+            else f"Selected root partition {cfg['root_part']} will be modified"
+                 + (" and formatted." if cfg["format_root"] else ".")
         )
-
+        reply = QMessageBox.warning(
+            self, "Confirm Installation",
+            f"Install Twilight OS onto your computer?\n\n"
+            f"Target: {cfg['disk'] or cfg['root_part']} ({cfg['filesystem']})\n"
+            f"User: {cfg['username']}@{cfg['hostname']}\n"
+            f"Apps: {len(cfg['packages'])} selected\n\n"
+            f"⚠️ {target_warn}",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
         if reply != QMessageBox.StandardButton.Yes:
             return
 
-        # Disable UI during installation
         self.btn_install.setEnabled(False)
-        self.btn_next.setEnabled(False)
         self.btn_back.setEnabled(False)
-        self.progress.setVisible(True)
-        self.progress.setRange(0, 0)  # Pulsing
-        self.status_lbl.setText("Preparing installation...")
+        self.btn_next.setEnabled(False)
+        for i in range(self.tabs.count() - 1):
+            self.tabs.setTabEnabled(i, False)
 
-        # Start worker thread
-        self.worker = InstallWorker(config)
+        self.progress.setVisible(True)
+        self.progress.setValue(1)
+        self.summary_text.clear()
+        self.status_lbl.setStyleSheet("color: #89b4fa;")
+        self.status_lbl.setText("Starting installation...")
+
+        self.worker = InstallWorker(cfg)
         self.worker.progress.connect(self._on_install_progress)
         self.worker.log_output.connect(self._on_install_log)
         self.worker.finished_ok.connect(self._on_install_success)
         self.worker.finished_err.connect(self._on_install_error)
         self.worker.start()
 
-    def _on_install_progress(self, msg):
+    def _on_install_progress(self, pct: int, msg: str):
+        self.progress.setValue(pct)
         self.status_lbl.setText(msg)
 
-    def _on_install_log(self, line):
+    def _on_install_log(self, line: str):
         self.summary_text.append(line)
 
     def _on_install_success(self):
-        self.progress.setRange(0, 100)
         self.progress.setValue(100)
-        self.status_lbl.setText("Configuration saved! Launching archinstall...")
-
-        # Launch archinstall in a terminal emulator
-        terminal = shutil.which("konsole") or shutil.which("xterm")
-        config = self._build_config()
-        target_disk = config.get("disk", "")
-        finalize_bin = "/usr/local/bin/twilight-finalize-install"
-
-        if terminal:
-            install_cmd = (
-                "echo '╔════════════════════════════════════════════════════════════╗'; "
-                "echo '║           🌌 Twilight OS Guided Installation               ║'; "
-                "echo '╚════════════════════════════════════════════════════════════╝'; echo ''; "
-                "echo 'Step 1/2: Running Arch Linux guided installer (archinstall)...'; echo ''; "
-                "if sudo archinstall; then "
-                "  echo ''; echo 'Step 2/2: Finalizing Twilight OS customizations...'; "
-                f"  if [ -x {finalize_bin} ]; then "
-                f"    sudo {finalize_bin} '{target_disk}'; "
-                "  fi; "
-                "  echo ''; echo '════════════════════════════════════════════════════'; "
-                "  echo '  🎉 Twilight OS installation is complete!'; "
-                "  echo '  You can now close this window and restart your PC.'; "
-                "  echo '════════════════════════════════════════════════════'; "
-                "else "
-                "  echo ''; echo '⚠️ archinstall was interrupted or exited with an error.'; "
-                "fi; "
-                "echo 'Press Enter to exit...'; read"
-            )
-            try:
-                subprocess.Popen([terminal, "-e", "bash", "-c", install_cmd])
-                self.status_lbl.setText(
-                    "✅ Installer terminal launched. Follow the on-screen prompts.\n"
-                    "Twilight OS branding, desktop settings, and all selected packages\n"
-                    "will be automatically finalized upon completion."
-                )
-            except Exception as e:
-                self._on_install_error(f"Failed to launch terminal: {e}")
-        else:
-            self._on_install_error("No terminal emulator (konsole or xterm) found.")
-
-    def _on_install_error(self, error):
-        self.progress.setVisible(False)
-        self.btn_install.setEnabled(True)
-        self.btn_next.setEnabled(True)
+        self.status_lbl.setStyleSheet("color: #a6e3a1; font-weight: bold;")
+        self.status_lbl.setText("✅ Twilight OS has been installed successfully!")
+        for i in range(self.tabs.count() - 1):
+            self.tabs.setTabEnabled(i, True)
         self.btn_back.setEnabled(True)
-        self.status_lbl.setStyleSheet("color: #f38ba8; font-style: italic;")
-        self.status_lbl.setText(f"❌ Error: {error}")
-        QMessageBox.critical(self, "Installation Error", f"An error occurred:\n\n{error}")
 
+        ans = QMessageBox.question(
+            self, "Installation Complete 🎉",
+            "Twilight OS is installed and ready to boot!\n\n"
+            "Remove the installation USB/ISO and reboot now?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
+        )
+        if ans == QMessageBox.StandardButton.Yes:
+            subprocess.Popen(["systemctl", "reboot"])
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Entry Point
-# ──────────────────────────────────────────────────────────────────────────────
+    def _on_install_error(self, error: str):
+        for i in range(self.tabs.count() - 1):
+            self.tabs.setTabEnabled(i, True)
+        self.btn_install.setEnabled(True)
+        self.btn_back.setEnabled(True)
+        self.status_lbl.setStyleSheet("color: #f38ba8; font-weight: bold;")
+        self.status_lbl.setText(f"❌ Installation failed: {error}")
+        QMessageBox.critical(self, "Installation Failed", f"Installation encountered an error:\n\n{error}")
+
 
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName("Twilight OS Setup Assistant")
-    app.setApplicationVersion(VERSION)
-
-    window = InstallerWindow()
-    window.show()
+    app.setApplicationVersion(core.VERSION)
+    win = InstallerWindow()
+    win.show()
     sys.exit(app.exec())
 
 
