@@ -333,7 +333,7 @@ grub-mkstandalone \
     "boot/grub/grub.cfg=$WORK_DIR/iso-grub-early.cfg"
 
 truncate -s 40M "$EFI_IMG"
-mkfs.vfat -F32 -n "TWILIGHT_EFI" "$EFI_IMG"
+mkfs.vfat -F32 -n "TWILIGHTEFI" "$EFI_IMG"
 mcopy -s -i "$EFI_IMG" "$ISO_DIR/EFI" ::/
 cp "$EFI_IMG" "$ISO_DIR/boot/grub/efi.img"
 
