@@ -123,7 +123,9 @@ jobs:
 
           # 7. Register explicit file permissions in profiledef.sh
           cat >> profile/profiledef.sh << 'PERM_EOF'
+          file_permissions["/etc/sudoers.d"]="0:0:750"
           file_permissions["/etc/sudoers.d/liveuser"]="0:0:440"
+          file_permissions["/etc/polkit-1/rules.d"]="0:102:750"
           file_permissions["/etc/polkit-1/rules.d/49-twilight-live.rules"]="0:0:644"
           file_permissions["/usr/local/bin/twilight-installer"]="0:0:755"
           file_permissions["/usr/local/bin/twilight-installer-gui"]="0:0:755"

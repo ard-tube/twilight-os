@@ -679,6 +679,8 @@ def _deploy_target_branding(username: str, keyboard: str, log_cb: Callable[[str]
         ("/usr/share/twilight", MOUNT_ROOT / "usr/share/twilight", True),
         ("/usr/share/sddm/themes/breeze/theme.conf.user",
          MOUNT_ROOT / "usr/share/sddm/themes/breeze/theme.conf.user", False),
+        ("/etc/systemd/system-preset/00-twilight.preset",
+         MOUNT_ROOT / "etc/systemd/system-preset/00-twilight.preset", False),
         ("/etc/sddm.conf.d/10-twilight.conf", MOUNT_ROOT / "etc/sddm.conf.d/10-twilight.conf", False),
         ("/etc/xdg/kdeglobals", MOUNT_ROOT / "etc/xdg/kdeglobals", False),
         ("/etc/xdg/kscreenlockerrc", MOUNT_ROOT / "etc/xdg/kscreenlockerrc", False),
@@ -993,21 +995,21 @@ def run_installation(
 
         if is_uefi():
             efi_target = "x86_64-efi" if is_x86() else "arm64-efi"
-            _run([
+            rc_nvram = _run([
                 "arch-chroot", str(MOUNT_ROOT), "grub-install",
                 f"--target={efi_target}",
                 "--efi-directory=/boot/efi",
                 "--bootloader-id=Twilight OS",
                 "--recheck",
-            ], emit_log)
-            # Also install fallback EFI path so VMs / strict UEFI firmwares always find it
+            ], emit_log, check=False)
+            # Always also install fallback EFI path so VMs / strict UEFI firmwares always find it
             _run([
                 "arch-chroot", str(MOUNT_ROOT), "grub-install",
                 f"--target={efi_target}",
                 "--efi-directory=/boot/efi",
                 "--removable",
                 "--recheck",
-            ], emit_log, check=False)
+            ], emit_log, check=(rc_nvram != 0))
         else:
             if not disk:
                 raise RuntimeError("Target disk unknown for BIOS GRUB installation.")
@@ -1020,12 +1022,40 @@ def run_installation(
 
         _run(["arch-chroot", str(MOUNT_ROOT), "grub-mkconfig", "-o", "/boot/grub/grub.cfg"], emit_log)
 
-        if not (MOUNT_ROOT / "boot/grub/grub.cfg").is_file():
+        grub_cfg = MOUNT_ROOT / "boot/grub/grub.cfg"
+        if not grub_cfg.is_file():
             raise RuntimeError("GRUB configuration file was not generated!")
+
+        # Fallback safeguard on ARM64 if upstream 10_linux skips /boot/Image
+        if not is_x86() and "menuentry " not in grub_cfg.read_text(encoding="utf-8", errors="ignore"):
+            emit_log("No menuentry detected in ARM64 grub.cfg; generating /boot/Image fallback menuentry.")
+            root_uuid = subprocess.check_output(
+                ["findmnt", "-no", "UUID", str(MOUNT_ROOT)], text=True, stderr=subprocess.DEVNULL
+            ).strip()
+            root_arg = f"UUID={root_uuid}" if root_uuid else subprocess.check_output(
+                ["findmnt", "-no", "SOURCE", str(MOUNT_ROOT)], text=True
+            ).split("[", 1)[0].strip()
+            subvol_opt = " rootflags=subvol=@" if cfg.get("filesystem") == "btrfs" else ""
+            grub_cfg.write_text(
+                'set default="0"\n'
+                'set timeout=5\n\n'
+                'menuentry "Twilight OS (ARM64 - KDE Plasma 6)" {\n'
+                f'    linux /boot/Image root={root_arg}{subvol_opt} rw quiet loglevel=3\n'
+                '    initrd /boot/initramfs-linux.img\n'
+                '}\n',
+                encoding="utf-8",
+            )
 
         emit_progress(95, "Applying Twilight OS branding, desktop presets, and services...")
         _deploy_target_branding(username, kb, emit_log)
 
+        _run(
+            ["arch-chroot", str(MOUNT_ROOT), "systemctl", "disable",
+             "systemd-networkd.service", "systemd-networkd.socket", "systemd-networkd-wait-online.service",
+             "plasma-login-manager.service"],
+            emit_log,
+            check=False,
+        )
         _run(
             ["arch-chroot", str(MOUNT_ROOT), "systemctl", "enable", "--force",
              "sddm.service", "NetworkManager.service", "systemd-timesyncd.service"],

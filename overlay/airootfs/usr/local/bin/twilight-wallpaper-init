@@ -12,8 +12,8 @@ STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/twilight-wallpaper-applied"
 [[ ! -f "$STAMP" ]] || exit 0
 command -v plasma-apply-wallpaperimage >/dev/null 2>&1 || exit 0
 
-# Wait for org.kde.plasmashell to register on the session DBus
-for _ in {1..30}; do
+# Wait up to 90s for org.kde.plasmashell to register on the session DBus
+for _ in {1..90}; do
     if command -v gdbus >/dev/null 2>&1; then
         if gdbus call --session \
             --dest org.kde.plasmashell \

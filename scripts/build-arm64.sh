@@ -137,6 +137,12 @@ PKGS=(
     efibootmgr
     dosfstools
     e2fsprogs
+    btrfs-progs
+    parted
+    gptfdisk
+    arch-install-scripts
+    pciutils
+    pv
     ntfs-3g
     os-prober
     zram-generator
@@ -249,11 +255,11 @@ rm -rf "$ROOTFS"/usr/share/man/* 2>/dev/null || true
 # Build separate live initramfs with archiso hook for the bootable ISO
 KVER=$(basename "$(find "$ROOTFS/usr/lib/modules" -mindepth 1 -maxdepth 1 -type d | head -n 1)")
 cat > "$ROOTFS/etc/mkinitcpio-archiso.conf" << 'EOF'
-HOOKS=(base udev modconf kms memdisk archiso archiso_loop_mnt block filesystems keyboard)
+HOOKS=(base udev modconf kms archiso archiso_loop_mnt block filesystems keyboard)
 COMPRESSION="xz"
 EOF
 if [[ -n "$KVER" ]]; then
-    run_in_chroot mkinitcpio -k "$KVER" -c /etc/mkinitcpio-archiso.conf -g /boot/initramfs-live.img || true
+    run_in_chroot mkinitcpio -k "$KVER" -c /etc/mkinitcpio-archiso.conf -g /boot/initramfs-live.img
 fi
 
 unmount_chroot
@@ -308,8 +314,14 @@ menuentry "Twilight OS v1.2 (ARM64 Safe Graphics)" {
 EOF
 
 cat > "$WORK_DIR/iso-grub-early.cfg" << 'EOF'
-search --no-floppy --file --set=root /arch/aarch64/airootfs.sfs
-configfile /boot/grub/grub.cfg
+if search --no-floppy --file --set=iso_root /arch/aarch64/airootfs.sfs; then
+    set root=$iso_root
+    set prefix=($iso_root)/boot/grub
+    configfile ($iso_root)/boot/grub/grub.cfg
+else
+    echo "Twilight OS live medium (/arch/aarch64/airootfs.sfs) not found."
+    ls
+fi
 EOF
 
 log_info "Generating standalone GRUB EFI binary (BOOTAA64.EFI)..."
@@ -320,23 +332,28 @@ grub-mkstandalone \
     --fonts="" \
     "boot/grub/grub.cfg=$WORK_DIR/iso-grub-early.cfg"
 
-truncate -s 64M "$EFI_IMG"
-mkfs.vfat -F32 "$EFI_IMG"
+truncate -s 40M "$EFI_IMG"
+mkfs.vfat -F32 -n "TWILIGHT_EFI" "$EFI_IMG"
 mcopy -s -i "$EFI_IMG" "$ISO_DIR/EFI" ::/
+cp "$EFI_IMG" "$ISO_DIR/boot/grub/efi.img"
 
 ISO_FILE="$OUT_DIR/twilight-os-${VERSION}-arm.iso"
 log_info "Creating ISO image: $ISO_FILE..."
 xorriso -as mkisofs \
     -iso-level 3 \
+    -full-iso9660-filenames \
     -r -V "TWILIGHT_ARM" \
     -J -joliet-long \
-    -partition_cyl_align all \
-    -append_partition 2 0xef "$EFI_IMG" \
-    -eltorito-alt-boot \
-    -e '--interval:appended_partition_2:all::' \
+    -partition_offset 16 \
+    -append_partition 2 C12A7328-F81F-11D2-BA4B-00A0C93EC93B "$EFI_IMG" \
+    -appended_part_as_gpt \
+    -c boot/grub/boot.cat \
+    -e boot/grub/efi.img \
     -no-emul-boot \
     -o "$ISO_FILE" \
     "$ISO_DIR"
+
+xorriso -indev "$ISO_FILE" -report_el_torito plain -report_system_area plain || true
 
 log_success "Bootable ARM64 ISO created: $ISO_FILE"
 
