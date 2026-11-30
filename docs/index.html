@@ -3,49 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twilight OS — Modern Arch Linux with KDE Plasma 6</title>
+    <title>Twilight OS v1.3 — Rolling Arch Linux with KDE Plasma 6</title>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Twilight OS is an elegant, high-performance Arch Linux based operating system featuring KDE Plasma 6, universal GPU drivers, dual GUI/CLI installers, and 50 curated desktop apps.">
-    <meta name="keywords" content="Twilight OS, Arch Linux, KDE Plasma 6, Linux Distro, Gaming Linux, Wayland, NVIDIA Drivers, Calamares, Archiso, Arda">
+    <meta name="description" content="Twilight OS is a modern Arch Linux distribution featuring KDE Plasma 6 (Wayland), unified Qt6 GUI and terminal CLI installers, ZRAM, Btrfs/ext4, UEFI & Legacy BIOS support, and native x86_64 + ARM64 builds.">
+    <meta name="keywords" content="Twilight OS, Arch Linux, KDE Plasma 6, Wayland, ARM64, x86_64, UTM, QEMU, Btrfs, ZRAM">
     <meta name="author" content="Arda">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ard-tube.github.io/twilight-os/">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ard-tube.github.io/twilight-os/">
-    <meta property="og:title" content="Twilight OS — Modern Arch Linux with KDE Plasma 6">
-    <meta property="og:description" content="Experience bleeding-edge performance with refined elegance. KDE Plasma 6 on Wayland, universal NVIDIA & AMD drivers, and 50 essential applications out-of-the-box.">
+    <meta property="og:title" content="Twilight OS v1.3 — Rolling Arch Linux with KDE Plasma 6">
+    <meta property="og:description" content="Bleeding-edge Arch core with KDE Plasma 6 Wayland, dual GUI & CLI installers, and native x86_64 + ARM64 images under 2 GiB.">
     <meta property="og:image" content="https://raw.githubusercontent.com/ard-tube/twilight-os/main/docs/assets/wallpaper.png">
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://ard-tube.github.io/twilight-os/">
-    <meta name="twitter:title" content="Twilight OS — Modern Arch Linux with KDE Plasma 6">
-    <meta name="twitter:description" content="Experience bleeding-edge performance with refined elegance. KDE Plasma 6 on Wayland with universal graphics drivers.">
+    <meta name="twitter:title" content="Twilight OS v1.3 — Rolling Arch Linux with KDE Plasma 6">
+    <meta name="twitter:description" content="Bleeding-edge Arch core with KDE Plasma 6 Wayland, dual GUI & CLI installers, and native x86_64 + ARM64 images under 2 GiB.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/ard-tube/twilight-os/main/docs/assets/wallpaper.png">
 
-    <!-- Schema.org SoftwareApplication Structured Data for Google Search -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Twilight OS",
-      "operatingSystem": "Linux (Arch Linux based)",
+      "softwareVersion": "1.3",
+      "operatingSystem": "Linux (Arch Linux based — x86_64 & ARM64)",
       "applicationCategory": "OperatingSystem",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "An elegant, high-performance Arch Linux distribution with KDE Plasma 6 desktop and universal GPU support.",
+      "description": "Rolling Arch Linux desktop OS with KDE Plasma 6 on Wayland, unified GUI/CLI installers, ZRAM, Btrfs/ext4, and x86_64 + ARM64 builds.",
       "author": {
         "@type": "Person",
         "name": "Arda",
         "url": "https://github.com/ard-tube"
       },
-      "downloadUrl": "https://github.com/ard-tube/twilight-os/releases"
+      "downloadUrl": "https://github.com/ard-tube/twilight-os/releases/tag/v1.3"
     }
     </script>
 
@@ -54,304 +51,449 @@
 </head>
 <body>
 
-    <!-- Header Navigation -->
     <header class="navbar">
-        <div class="nav-container">
-            <a href="#" class="brand">
-                <span class="brand-icon">🌌</span>
-                <span class="brand-name">Twilight <span class="highlight">OS</span></span>
+        <div class="container nav-container">
+            <a href="#top" class="brand">
+                <span class="brand-icon" aria-hidden="true">🌌</span>
+                <span class="brand-name">Twilight <span class="accent-text">OS</span></span>
+                <span class="nav-version">v1.3</span>
             </a>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
-            <nav class="nav-links" id="navLinks">
-                <a href="#features" class="nav-item">Features</a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+                <a href="#features" class="nav-item">Highlights</a>
                 <a href="#applications" class="nav-item">50 Apps</a>
-                <a href="#vm-guide" class="nav-item">VM Guide</a>
-                <a href="#showcase" class="nav-item">Showcase</a>
-                <a href="#status" class="nav-item">Live Status</a>
-                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener" class="github-link nav-item">
-                    <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                    GitHub
+                <a href="#requirements" class="nav-item">Specs</a>
+                <a href="#downloads" class="nav-item">Checksums</a>
+                <a href="#install-guide" class="nav-item">Install Guide</a>
+                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener" class="nav-item github-link">
+                    <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
                 </a>
-                <a href="#download" class="btn-nav nav-item">Download ISO</a>
+                <a href="#downloads" class="btn-nav nav-item">Download v1.3</a>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="container hero-content">
-            <div class="badge-pill">✨ Twilight OS v1.2 Stable • KDE Plasma 6 (Wayland)</div>
-            <h1 class="hero-title">Bleeding-Edge Power.<br><span class="gradient-text">Refined Simplicity.</span></h1>
-            <p class="hero-subtitle">
-                An Arch Linux based operating system tuned for speed, creators, and gamers.
-                Packed with universal GPU drivers, dual GUI & CLI installers, and 50 curated essential apps out-of-the-box.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#download" class="btn btn-primary" id="heroDownloadBtn">
-                    <span class="btn-icon">⬇</span>
-                    <span>Download Twilight OS v1.2</span>
-                </a>
-                <a href="https://github.com/ard-tube/twilight-os" target="_blank" class="btn btn-secondary">
-                    View on GitHub
-                </a>
-            </div>
-
-            <!-- Live Status Ribbon -->
-            <div class="status-ribbon" id="status">
-                <div class="status-item">
-                    <span class="status-dot online"></span>
-                    <span class="status-label">Release:</span>
-                    <span class="status-val status-success" id="releaseStatus">v1.2 Stable Released ✓</span>
-                </div>
-                <div class="status-divider"></div>
-                <div class="status-item">
-                    <span class="status-label">ISO Build:</span>
-                    <span class="status-val status-success" id="ciStatus">✓ Passing (ISO Ready)</span>
-                </div>
-                <div class="status-divider"></div>
-                <div class="status-item">
-                    <span class="status-label">Latest Tag:</span>
-                    <span class="status-val" id="releaseTag">v1.2 (Stable)</span>
-                </div>
-                <div class="status-divider"></div>
-                <div class="status-item">
-                    <span class="status-label">Download Size:</span>
-                    <span class="status-val" id="isoSize">1.95 GB (Single ISO)</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Wallpaper Showcase -->
-    <section class="showcase-section" id="showcase">
-        <div class="container">
-            <div class="showcase-card">
-                <img src="assets/wallpaper.png" alt="Twilight OS 5K Wallpaper" class="showcase-img">
-                <div class="showcase-overlay">
-                    <span class="showcase-tag">Native 5K Artwork • CC0 Public Domain</span>
-                    <h3>Official Twilight Horizon Theme</h3>
-                    <p>Included as the default wallpaper for the desktop, KDE lock screen, and SDDM login greeter.</p>
-                    <p class="showcase-credit" style="font-size: 12px; color: #a6adc8; margin-top: 6px;">
-                        Base artwork created by <strong>xyproto</strong> (Alexander F. Rødseth, Arch Linux Maintainer) • Licensed under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" style="color: #cba6f7; text-decoration: underline;">Creative Commons CC0 1.0 Universal (Public Domain)</a>.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Key Features -->
-    <section class="features-section" id="features">
-        <div class="container">
-            <div class="section-header">
-                <h2>Designed for High Performance</h2>
-                <p>Everything you love about Arch Linux, configured for maximum productivity from the first boot.</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
-                    <h3>KDE Plasma 6 (Wayland)</h3>
-                    <p>Modern fractional scaling, HDR readiness, fluid animations, and gesture support powered by KWin.</p>
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="container hero-inner">
+                <div class="hero-eyebrow">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>Release v1.3 Verified &bull; Arch Rolling Core &bull; KDE Plasma 6 Wayland</span>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Universal GPU Drivers</h3>
-                    <p>Pre-packaged with <code>nvidia-open</code>, userspace utilities, <code>vulkan-radeon</code>, and Intel media drivers.</p>
-                </div>
+                <h1 class="hero-title">
+                    Pure Arch Speed.<br>
+                    <span class="gradient-text">Built for Modern Hardware.</span>
+                </h1>
 
-                <div class="feature-card">
-                    <div class="feature-icon">🛠️</div>
-                    <h3>Dual Installers (GUI + CLI)</h3>
-                    <p>Our custom Qt6 graphical installer and lightweight terminal TUI installer make disk setup seamless.</p>
-                </div>
+                <p class="hero-subtitle">
+                    A focused rolling-release Linux distribution powered by KDE Plasma 6 on Wayland, unified Qt6 GUI &amp; terminal TUI installers, ZRAM compression, Btrfs/ext4 provisioning, and full <code>x86_64</code> &amp; <code>ARM64</code> parity under 2&nbsp;GiB.
+                </p>
 
-                <div class="feature-card">
-                    <div class="feature-icon">📦</div>
-                    <h3>50 Curated Applications</h3>
-                    <p>Choose from 5 organized software suites for office, media, gaming, web browsing, and system administration.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">🌌</div>
-                    <h3>Twilight OS Identity</h3>
-                    <p>Custom Night Horizon Fastfetch terminal art, unified branding in system settings, and passwordless sudo live session.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Rolling & Secure</h3>
-                    <p>Direct access to Arch Linux official repositories and Flatpak support for sandboxed proprietary software.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 50 Curated Applications Explorer -->
-    <section class="apps-section" id="applications">
-        <div class="container">
-            <div class="section-header">
-                <h2>The 50 Essential Applications</h2>
-                <p>Selected and configured for Twilight OS. Installable with a single click in the Twilight Setup Assistant.</p>
-            </div>
-
-            <div class="apps-tabs">
-                <button class="app-tab active" onclick="showCategory('office', this)">📝 Office &amp; Productivity</button>
-                <button class="app-tab" onclick="showCategory('media', this)">🎨 Media &amp; Creative</button>
-                <button class="app-tab" onclick="showCategory('gaming', this)">🎮 Gaming &amp; Performance</button>
-                <button class="app-tab" onclick="showCategory('web', this)">🌐 Web &amp; Messaging</button>
-                <button class="app-tab" onclick="showCategory('utilities', this)">🛠️ System Utilities</button>
-            </div>
-
-            <div class="apps-container" id="appsContainer">
-                <!-- Injected via JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Virtual Machine (VM) Support Guide -->
-    <section class="vm-section" id="vm-guide">
-        <div class="container">
-            <div class="section-header">
-                <h2>🖥️ Virtual Machine Support</h2>
-                <p>Run Twilight OS directly inside Windows or macOS without modifying your physical disk partitions.</p>
-            </div>
-
-            <div class="vm-grid">
-                <!-- Windows Card -->
-                <div class="vm-card">
-                    <div class="vm-card-header">
-                        <span class="vm-badge">Windows / Linux</span>
-                        <h3>Oracle VirtualBox & VMware</h3>
+                <!-- Architecture Switcher + Instant Download Panel -->
+                <div class="hero-download-panel">
+                    <div class="arch-switcher" role="tablist" aria-label="Select target architecture">
+                        <button class="arch-tab active" type="button" role="tab" aria-selected="true" data-arch="x86_64">
+                            <span class="arch-tab-icon" aria-hidden="true">🖥️</span>
+                            <span class="arch-tab-label">
+                                <strong>x86_64 PC &amp; VM</strong>
+                                <small>Intel / AMD &bull; UEFI &amp; Legacy BIOS</small>
+                            </span>
+                        </button>
+                        <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="arm64">
+                            <span class="arch-tab-icon" aria-hidden="true">🍏</span>
+                            <span class="arch-tab-label">
+                                <strong>ARM64 / Apple Silicon</strong>
+                                <small>M1–M4 UTM / QEMU &bull; AArch64 UEFI</small>
+                            </span>
+                        </button>
                     </div>
-                    <p class="vm-desc">Ideal for testing Twilight OS safely inside Windows 10/11 or Ubuntu.</p>
-                    <ul class="vm-specs">
-                        <li><strong>OS Type:</strong> Linux → Arch Linux (64-bit)</li>
-                        <li><strong>Base Memory:</strong> 4096 MB (4 GB) or more</li>
-                        <li><strong>Processors:</strong> 2 to 4 CPU Cores</li>
-                        <li><strong>Enable EFI:</strong> <span class="badge-accent">Required</span> System → Motherboard → Check <em>"Enable EFI"</em></li>
-                        <li><strong>Graphics:</strong> Display → 128 MB VRAM + Check <em>"Enable 3D Acceleration"</em></li>
-                        <li><strong>Virtual Disk:</strong> 25 GB+ (VDI / Dynamic)</li>
-                    </ul>
-                    <div class="vm-tip">
-                        💡 <strong>Tip:</strong> In VirtualBox, set Graphics Controller to <code>VMSVGA</code> for smooth KDE Plasma 6 Wayland rendering.
-                    </div>
-                </div>
 
-                <!-- macOS Card -->
-                <div class="vm-card">
-                    <div class="vm-card-header">
-                        <span class="vm-badge">Apple Silicon (M1/M2/M3/M4) &amp; Intel</span>
-                        <h3>UTM, VMware Fusion &amp; VirtualBox</h3>
-                    </div>
-                    <p class="vm-desc">Native ARM64 build for Apple Silicon Macs — buttery-smooth near-bare-metal performance.</p>
-                    <ul class="vm-specs">
-                        <li><strong>Apple Silicon (M-Series):</strong> Use <strong>UTM</strong> or <strong>VMware Fusion</strong> in <em>Virtualize</em> mode (ARM64)</li>
-                        <li><strong>Intel Macs:</strong> Use <strong>VirtualBox</strong> or <strong>VMware Fusion</strong> (x86_64)</li>
-                        <li><strong>Memory:</strong> 4096 MB (4 GB RAM allocated)</li>
-                        <li><strong>Cores:</strong> 2 to 4 vCPU cores (full native hypervisor speed)</li>
-                        <li><strong>Display:</strong> VirtIO-GPU or VMware SVGA (Wayland accelerated)</li>
-                        <li><strong>Formats:</strong> Bootable UEFI ISO (<code>twilight-os-v1.2-arm.iso</code>) or 1-click UTM disk (<code>.qcow2</code>)</li>
-                    </ul>
-                    <div class="vm-tip">
-                        🍎 <strong>Apple Silicon Tip:</strong> In <a href="https://mac.getutm.app/" target="_blank" rel="noopener">UTM</a>, click "+ Create VM", select <strong>Virtualize</strong> → <strong>Linux</strong>, and attach the ARM64 ISO or import the QCOW2 image.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download Section -->
-    <section class="download-section" id="download">
-        <div class="container">
-            <div class="download-card">
-                <h2>Get Twilight OS v1.2</h2>
-                <p>Choose your hardware architecture below. All downloads are official, single-file images under 2 GB — no multi-part splitting needed.</p>
-                
-                <div class="download-grid">
-                    <!-- PC Edition (x86) -->
-                    <div class="download-box">
-                        <div class="download-badge-row">
-                            <span class="version-badge">v1.2 Stable</span>
-                            <span class="arch-badge">x86_64 PC</span>
+                    <div class="hero-panel-body" id="heroPanelBody">
+                        <div class="hero-action-row">
+                            <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-x86.iso" class="btn btn-primary btn-hero-dl" id="heroPrimaryBtn">
+                                <span aria-hidden="true">⬇</span>
+                                <span id="heroPrimaryLabel">Download x86_64 ISO (1.69 GiB)</span>
+                            </a>
+                            <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener" class="btn btn-secondary" id="heroSecondaryBtn">
+                                Release v1.3 Notes
+                            </a>
                         </div>
-                        <div class="download-box-header">
-                            <h3>🖥️ PC Edition (x86)</h3>
+
+                        <div class="hero-checksum-bar">
+                            <div class="checksum-meta">
+                                <span class="meta-chip" id="heroFileChip"><code>twilight-os-v1.3-x86.iso</code></span>
+                                <span class="meta-chip" id="heroSizeChip">1,818,918,912 bytes (&lt; 2 GiB)</span>
+                            </div>
+                            <div class="hash-copy-row">
+                                <span class="hash-tag">SHA-256</span>
+                                <code class="hash-value" id="heroShaValue">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</code>
+                                <button type="button" class="btn-copy-inline" id="heroCopyShaBtn" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d">
+                                    Copy
+                                </button>
+                            </div>
                         </div>
-                        <p class="download-box-desc">Official bootable live ISO for standard Intel &amp; AMD 64-bit PCs, laptops, and custom builds.</p>
-                        <ul class="download-box-meta">
-                            <li>📦 <strong>File:</strong> <code>twilight-os-v1.2-x86.iso</code></li>
-                            <li>⚡ <strong>Size:</strong> 1.91 GB (Single ISO &lt; 2 GB)</li>
-                            <li>🌌 <strong>Desktop:</strong> KDE Plasma 6 Wayland + Mesa GPU</li>
-                            <li>🛠️ <strong>Installers:</strong> Dual Guided Qt6 GUI + Terminal CLI</li>
+                    </div>
+                </div>
+
+                <!-- Telemetry Strip -->
+                <div class="status-ribbon" id="status">
+                    <div class="status-item">
+                        <span class="status-dot online" aria-hidden="true"></span>
+                        <span class="status-label">Release</span>
+                        <span class="status-val status-success" id="releaseTag">v1.3 (Verified)</span>
+                    </div>
+                    <div class="status-divider" aria-hidden="true"></div>
+                    <div class="status-item">
+                        <span class="status-label">CI Builds</span>
+                        <span class="status-val status-success" id="ciStatus">✓ x86_64 &amp; ARM64 Passing</span>
+                    </div>
+                    <div class="status-divider" aria-hidden="true"></div>
+                    <div class="status-item">
+                        <span class="status-label">Single File</span>
+                        <span class="status-val" id="isoSize">All Assets &lt; 2 GiB</span>
+                    </div>
+                    <div class="status-divider" aria-hidden="true"></div>
+                    <div class="status-item">
+                        <span class="status-label">Installers</span>
+                        <span class="status-val">Qt6 GUI + TUI CLI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desktop & Terminal Showcase -->
+        <section class="showcase-section" id="showcase">
+            <div class="container showcase-grid">
+                <div class="showcase-media-card">
+                    <img src="assets/wallpaper.png" alt="Twilight OS Night Horizon 5K Wallpaper" class="showcase-img" loading="eager">
+                    <div class="showcase-caption">
+                        <span class="showcase-badge">5K Artwork &bull; CC0 Public Domain</span>
+                        <h3>Twilight Horizon Desktop &amp; Greeter Theme</h3>
+                        <p>
+                            Unified look across KDE Plasma 6 Wayland, lock screen, SDDM login greeter, and terminal banners.
+                            Artwork base by <strong>xyproto</strong> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="terminal-card" aria-label="Twilight OS Fastfetch Preview">
+                    <div class="terminal-topbar">
+                        <div class="term-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="term-title">liveuser@twilight-os &mdash; konsole</span>
+                    </div>
+                    <pre class="terminal-body"><code><span class="t-accent">          *             .</span>                 <span class="t-bold">liveuser@twilight-os</span>
+<span class="t-accent">               .---.           *</span>          --------------------
+<span class="t-accent">              /     \</span>                     <span class="t-key">OS</span>       Twilight OS x86_64 / aarch64
+<span class="t-accent">             |   /\  \     .</span>              <span class="t-key">Kernel</span>   Linux 7.3 (Rolling Arch)
+<span class="t-accent">             |  /  \  \</span>                   <span class="t-key">Desktop</span>  KDE Plasma 6 (Wayland)
+<span class="t-accent">              \ '._ \  \</span>                  <span class="t-key">Audio</span>    PipeWire + WirePlumber
+<span class="t-accent">               '--'  `--'</span>                 <span class="t-key">Memory</span>   ZRAM (zstd / lzo-rle)
+<span class="t-cyan">        ~~~~~~~~~~~~~~~~~~~~~~</span>            <span class="t-key">Network</span>  NetworkManager
+<span class="t-purple">             TWILIGHT OS</span>                  <span class="t-key">Install</span>  twilight-installer-gui | -cli</code></pre>
+                    <div class="terminal-footer">
+                        <span>Need terminal setup over serial or SSH?</span>
+                        <div class="term-cmd-chip">
+                            <code>sudo twilight-installer-cli</code>
+                            <button type="button" class="btn-copy-inline" data-copy="sudo twilight-installer-cli">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Highlights -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Architecture &amp; Engineering</span>
+                    <h2>Technical Highlights</h2>
+                    <p>Every layer from bootloader to desktop session is tuned for predictable booting, clean hardware bring-up, and reliable disk installs.</p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Arch Linux Rolling Core</h3>
+                        <p>Built on upstream Arch Linux (<code>x86_64</code>) and Arch Linux ARM (<code>aarch64</code>) with <code>ParallelDownloads = 4</code>, Pacman official repos, and Flatpak support.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>KDE Plasma 6 on Wayland</h3>
+                        <p>KWin Wayland session with SDDM greeter, PipeWire/WirePlumber low-latency audio, fractional scaling, and Twilight Horizon visual defaults.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🛠️</div>
+                        <h3>Unified GUI &amp; CLI Installer</h3>
+                        <p>Both the Qt6 wizard (<code>twilight-installer-gui</code>) and terminal setup assistant (<code>twilight-installer-cli</code>) share the verified <code>installer_core</code> engine with retry handling.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h3>ZRAM + Btrfs or ext4</h3>
+                        <p>Guided target partitioning supporting Btrfs subvolumes (<code>@</code>, <code>@home</code>, <code>@var_log</code>) or <code>ext4</code>, paired with automatic ZRAM swap (<code>zstd</code> / <code>lzo-rle</code>).</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>UEFI &amp; Legacy BIOS Support</h3>
+                        <p>Boots cleanly on modern GPT UEFI hardware (<code>systemd-boot</code> / <code>GRUB2</code>), Legacy MBR BIOS PCs (<code>Syslinux</code> + <code>GRUB2</code>), and includes Safe Graphics (<code>nomodeset</code>).</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🧬</div>
+                        <h3>x86_64 &amp; ARM64 Parity</h3>
+                        <p>Unified systemd service presets (<code>NetworkManager</code> active, no dual network daemon conflicts), Mesa &amp; <code>nvidia-open</code> (x86_64), plus native ARM64 Live ISO &amp; QCOW2.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 50 Curated Applications -->
+        <section class="apps-section" id="applications">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Optional Software Packs</span>
+                    <h2>50 Curated Applications</h2>
+                    <p>Select entire productivity, creative, gaming, web, or utility suites inside the installer. Cross-architecture package availability is pre-checked before installation.</p>
+                </div>
+
+                <div class="apps-controls">
+                    <div class="apps-tabs" role="tablist" aria-label="Application categories">
+                        <button class="app-tab active" type="button" data-category="office">📝 Office &amp; Dev</button>
+                        <button class="app-tab" type="button" data-category="media">🎨 Media &amp; Creative</button>
+                        <button class="app-tab" type="button" data-category="gaming">🎮 Gaming</button>
+                        <button class="app-tab" type="button" data-category="web">🌐 Web &amp; Chat</button>
+                        <button class="app-tab" type="button" data-category="utilities">🛠️ Utilities</button>
+                    </div>
+                    <div class="apps-search-wrap">
+                        <input type="search" id="appSearchInput" class="apps-search-input" placeholder="Filter 50 curated apps..." aria-label="Filter curated applications">
+                    </div>
+                </div>
+
+                <div class="apps-container" id="appsContainer">
+                    <!-- Populated by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- System Requirements -->
+        <section class="specs-section" id="requirements">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Hardware &amp; Virtualization</span>
+                    <h2>System Requirements</h2>
+                    <p>Lightweight enough for modest VMs and laptops, yet ready for modern workstations and Apple Silicon hypervisors.</p>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-header">
+                            <span class="spec-badge">Minimum Baseline</span>
+                            <h3>Live Session &amp; Light Usage</h3>
+                        </div>
+                        <ul class="spec-list">
+                            <li><span>Architecture</span><strong>64-bit x86_64 or ARM64 (aarch64)</strong></li>
+                            <li><span>CPU</span><strong>2 cores (2.0 GHz+)</strong></li>
+                            <li><span>Memory</span><strong>4 GiB RAM (plus ZRAM swap)</strong></li>
+                            <li><span>Storage</span><strong>20 GiB disk (4 GiB USB for live ISO)</strong></li>
+                            <li><span>Firmware</span><strong>UEFI 64-bit or x86_64 Legacy BIOS</strong></li>
+                            <li><span>Network</span><strong>Ethernet or Wi-Fi (needed for Pacstrap install)</strong></li>
                         </ul>
-                        <div class="download-box-actions">
-                            <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.2/twilight-os-v1.2-x86.iso" class="btn-download-primary">
-                                <span>⬇ Download x86 ISO (1.91 GB)</span>
-                            </a>
-                        </div>
                     </div>
 
-                    <!-- Apple Silicon & ARM Edition (arm) -->
-                    <div class="download-box">
-                        <div class="download-badge-row">
-                            <span class="version-badge">v1.2 Stable</span>
-                            <span class="arch-badge">ARM64 (Apple Silicon)</span>
+                    <div class="spec-card spec-card-accent">
+                        <div class="spec-header">
+                            <span class="spec-badge badge-recommended">Recommended</span>
+                            <h3>Daily Desktop &amp; Full Suites</h3>
                         </div>
-                        <div class="download-box-header">
-                            <h3>🍏 Apple Silicon Edition (arm)</h3>
-                        </div>
-                        <p class="download-box-desc">Native ARM64 release tuned for Apple Silicon Macs (M1/M2/M3/M4) in UTM, VMware Fusion, and VirtualBox.</p>
-                        <ul class="download-box-meta">
-                            <li>💿 <strong>Live ISO:</strong> <code>twilight-os-v1.2-arm.iso</code> (1.23 GB)</li>
-                            <li>💾 <strong>VM Disk:</strong> <code>twilight-os-v1.2-arm.qcow2</code> (1.62 GB)</li>
-                            <li>⚡ <strong>Performance:</strong> Near bare-metal hypervisor speed</li>
-                            <li>🚀 <strong>Easy Start:</strong> 1-click import into UTM or boot ISO</li>
+                        <ul class="spec-list">
+                            <li><span>Architecture</span><strong>x86_64 PC / Laptop or Apple Silicon VM</strong></li>
+                            <li><span>CPU</span><strong>4+ cores / vCPUs</strong></li>
+                            <li><span>Memory</span><strong>8 GiB+ RAM</strong></li>
+                            <li><span>Storage</span><strong>40 GiB+ NVMe / SSD (Btrfs or ext4)</strong></li>
+                            <li><span>Graphics</span><strong>AMD / Intel Mesa, NVIDIA (open kernel), or VirtIO-GPU</strong></li>
+                            <li><span>VM Display</span><strong>VirtIO-GPU or VMSVGA (3D acceleration on)</strong></li>
                         </ul>
-                        <div class="download-box-actions">
-                            <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.2/twilight-os-v1.2-arm.iso" class="btn-download-primary">
-                                <span>⬇ Download ARM ISO (1.23 GB)</span>
-                            </a>
-                            <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.2/twilight-os-v1.2-arm.qcow2" class="btn-download-secondary">
-                                <span>💾 Download UTM Disk (.qcow2 - 1.62 GB)</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="split-guide" style="max-width: 960px; margin: 0 auto;">
-                    <div class="split-guide-title">🚀 Fast &amp; Simple USB Flashing (PC / x86):</div>
-                    <p class="split-guide-desc">Flash the single ISO directly to a USB drive using Ventoy, Rufus, or <code>dd</code>:</p>
-                    <div class="cli-box split-cli">
-                        <span class="cli-comment"># Linux / macOS terminal:</span>
-                        <code>sudo dd bs=4M if=twilight-os-v1.2-x86.iso of=/dev/sdX status=progress oflag=sync</code>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <!-- Official Downloads & SHA-256 Checksums -->
+        <section class="download-section" id="downloads">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">GitHub Release v1.3</span>
+                    <h2>Download &amp; Verify Images</h2>
+                    <p>Every asset is a single file strictly under 2&nbsp;GiB and verified by SHA-256 digest directly against the published GitHub Release.</p>
+                </div>
+
+                <div class="download-matrix">
+                    <!-- x86_64 ISO -->
+                    <article class="dl-card">
+                        <div class="dl-card-top">
+                            <div class="dl-badges">
+                                <span class="version-badge">v1.3</span>
+                                <span class="arch-badge">x86_64</span>
+                            </div>
+                            <h3>PC Edition Live ISO</h3>
+                            <p>For Intel &amp; AMD PCs, laptops, VirtualBox, VMware, and x86_64 QEMU/KVM.</p>
+                        </div>
+
+                        <ul class="dl-meta">
+                            <li><strong>File:</strong> <code>twilight-os-v1.3-x86.iso</code></li>
+                            <li><strong>Size:</strong> 1.69 GiB (1,818,918,912 bytes)</li>
+                            <li><strong>Boot:</strong> UEFI (systemd-boot) &amp; Legacy BIOS (Syslinux)</li>
+                        </ul>
+
+                        <div class="dl-sha-box">
+                            <div class="dl-sha-head">
+                                <span>SHA-256</span>
+                                <button type="button" class="btn-copy-inline" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d">Copy Hash</button>
+                            </div>
+                            <code class="dl-sha-code">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</code>
+                        </div>
+
+                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-x86.iso" class="btn-download-primary">
+                            ⬇ Download x86_64 ISO (1.69 GiB)
+                        </a>
+                    </article>
+
+                    <!-- ARM64 Live ISO -->
+                    <article class="dl-card">
+                        <div class="dl-card-top">
+                            <div class="dl-badges">
+                                <span class="version-badge">v1.3</span>
+                                <span class="arch-badge arch-arm">ARM64 ISO</span>
+                            </div>
+                            <h3>ARM64 Bootable Live ISO</h3>
+                            <p>Bootable AArch64 UEFI SquashFS live image with full KDE Plasma 6 and installers.</p>
+                        </div>
+
+                        <ul class="dl-meta">
+                            <li><strong>File:</strong> <code>twilight-os-v1.3-arm.iso</code></li>
+                            <li><strong>Size:</strong> 1.46 GiB (1,570,199,552 bytes)</li>
+                            <li><strong>Boot:</strong> AArch64 UEFI GRUB2 (UTM, QEMU, Fusion)</li>
+                        </ul>
+
+                        <div class="dl-sha-box">
+                            <div class="dl-sha-head">
+                                <span>SHA-256</span>
+                                <button type="button" class="btn-copy-inline" data-copy="a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54">Copy Hash</button>
+                            </div>
+                            <code class="dl-sha-code">a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54</code>
+                        </div>
+
+                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.iso" class="btn-download-primary">
+                            ⬇ Download ARM64 ISO (1.46 GiB)
+                        </a>
+                    </article>
+
+                    <!-- ARM64 QCOW2 -->
+                    <article class="dl-card">
+                        <div class="dl-card-top">
+                            <div class="dl-badges">
+                                <span class="version-badge">v1.3</span>
+                                <span class="arch-badge arch-arm">ARM64 VM</span>
+                            </div>
+                            <h3>ARM64 Ready QCOW2 Disk</h3>
+                            <p>Pre-installed disk image for Apple Silicon UTM and QEMU &mdash; zero installation wait.</p>
+                        </div>
+
+                        <ul class="dl-meta">
+                            <li><strong>File:</strong> <code>twilight-os-v1.3-arm.qcow2</code></li>
+                            <li><strong>Size:</strong> 1.75 GiB (1,880,358,912 bytes)</li>
+                            <li><strong>Boot:</strong> AArch64 UEFI Direct Disk (VirtIO-GPU)</li>
+                        </ul>
+
+                        <div class="dl-sha-box">
+                            <div class="dl-sha-head">
+                                <span>SHA-256</span>
+                                <button type="button" class="btn-copy-inline" data-copy="bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a">Copy Hash</button>
+                            </div>
+                            <code class="dl-sha-code">bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a</code>
+                        </div>
+
+                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.qcow2" class="btn-download-secondary">
+                            💾 Download ARM64 QCOW2 (1.75 GiB)
+                        </a>
+                    </article>
+                </div>
+
+                <div class="verify-banner">
+                    <div class="verify-banner-info">
+                        <h4>Verify integrity with <code>SHA256SUMS.txt</code></h4>
+                        <p>Download the signed release manifest alongside any image and check your file locally before flashing or booting.</p>
+                    </div>
+                    <div class="verify-banner-actions">
+                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt" class="btn btn-secondary">
+                            Download SHA256SUMS.txt
+                        </a>
+                        <div class="term-cmd-chip">
+                            <code>shasum -a 256 -c SHA256SUMS.txt</code>
+                            <button type="button" class="btn-copy-inline" data-copy="shasum -a 256 -c SHA256SUMS.txt">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick-Start USB Flashing & VM Guides -->
+        <section class="guide-section" id="install-guide">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Quick-Start Guides</span>
+                    <h2>Flash USB Drives or Boot in a VM</h2>
+                    <p>Choose your platform below for copy-ready commands and tested firmware settings.</p>
+                </div>
+
+                <div class="guide-tabs" role="tablist" aria-label="Deployment method">
+                    <button class="guide-tab active" type="button" data-guide="dd">🐧 dd (Linux / macOS)</button>
+                    <button class="guide-tab" type="button" data-guide="ventoy">⚡ Ventoy</button>
+                    <button class="guide-tab" type="button" data-guide="rufus">🪟 Rufus (Windows)</button>
+                    <button class="guide-tab" type="button" data-guide="utm">🍏 UTM (Apple Silicon)</button>
+                    <button class="guide-tab" type="button" data-guide="qemu">🧰 QEMU CLI</button>
+                </div>
+
+                <div class="guide-panel" id="guidePanel">
+                    <!-- Rendered dynamically & hydrated via script.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-left">
-                <span class="brand-icon">🌌</span>
-                <span>Twilight OS — Crafted by <a href="https://github.com/ard-tube" target="_blank">Arda</a></span>
+                <span class="brand-icon" aria-hidden="true">🌌</span>
+                <span>Twilight OS v1.3 &mdash; Crafted by <a href="https://github.com/ard-tube" target="_blank" rel="noopener">Arda</a></span>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ard-tube/twilight-os">GitHub Repo</a>
-                <a href="https://github.com/ard-tube/twilight-os/issues">Issues</a>
-                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Wallpaper: xyproto (CC0)</a>
-                <a href="https://github.com/ard-tube/twilight-os/blob/main/LICENSE">License (GPL-3.0)</a>
+                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener">Repository</a>
+                <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener">Release v1.3</a>
+                <a href="https://github.com/ard-tube/twilight-os/issues" target="_blank" rel="noopener">Issues</a>
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Artwork: xyproto (CC0)</a>
+                <a href="https://github.com/ard-tube/twilight-os/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
             </div>
         </div>
     </footer>
+
+    <div class="toast" id="copyToast" role="status" aria-live="polite">Copied to clipboard</div>
 
     <script src="script.js"></script>
 </body>
