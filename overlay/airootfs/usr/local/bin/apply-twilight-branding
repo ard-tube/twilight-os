@@ -13,7 +13,7 @@ if [[ -d "$BRANDING_DIR" ]]; then
     [[ -f "$BRANDING_DIR/lsb-release" ]] && cp "$BRANDING_DIR/lsb-release" /etc/lsb-release
 
     if [[ -f "$BRANDING_DIR/issue" ]]; then
-        if [[ -d /run/archiso || -f /etc/twilight-live || -f /etc/sddm.conf.d/autologin.conf ]]; then
+        if [[ -f /etc/twilight-live || -f /etc/sddm.conf.d/autologin.conf ]]; then
             cp "$BRANDING_DIR/issue" /etc/issue
             cp "$BRANDING_DIR/issue" /etc/issue.net
         else

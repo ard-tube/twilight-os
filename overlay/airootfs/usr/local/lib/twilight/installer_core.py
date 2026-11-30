@@ -23,7 +23,7 @@ import urllib.request
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 MOUNT_ROOT = Path("/mnt")
 
 USERNAME_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
@@ -553,9 +553,35 @@ def _ensure_mirrors(log_cb: Callable[[str], None]) -> None:
             return
     log_cb("No active mirrors found; adding Arch GeoIP fallback mirror...")
     if is_x86():
-        mirrorlist.write_text("Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n", encoding="utf-8")
+        mirrorlist.write_text(
+            "Server = https://fastly.mirror.pkgbuild.com/$repo/os/$arch\n"
+            "Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n",
+            encoding="utf-8",
+        )
     else:
         mirrorlist.write_text("Server = http://mirror.archlinuxarm.org/aarch64/$repo\n", encoding="utf-8")
+
+
+def _enable_parallel_downloads(pacman_conf: Path, count: int = 4) -> None:
+    if not pacman_conf.is_file():
+        return
+    txt = pacman_conf.read_text(encoding="utf-8")
+    if re.search(r"^[# ]*ParallelDownloads\s*=", txt, flags=re.MULTILINE):
+        new_txt = re.sub(
+            r"^[# ]*ParallelDownloads\s*=.*",
+            f"ParallelDownloads = {count}",
+            txt,
+            flags=re.MULTILINE,
+        )
+    else:
+        new_txt = txt.replace("[options]\n", f"[options]\nParallelDownloads = {count}\n", 1)
+    if not re.search(r"^\s*DisableDownloadTimeout\b", new_txt, flags=re.MULTILINE):
+        if re.search(r"^#\s*DisableDownloadTimeout\b", new_txt, flags=re.MULTILINE):
+            new_txt = re.sub(r"^#\s*DisableDownloadTimeout\b", "DisableDownloadTimeout", new_txt, flags=re.MULTILINE)
+        else:
+            new_txt = new_txt.replace("[options]\n", "[options]\nDisableDownloadTimeout\n", 1)
+    if new_txt != txt:
+        pacman_conf.write_text(new_txt, encoding="utf-8")
 
 
 def _enable_multilib(pacman_conf: Path) -> None:
@@ -783,6 +809,7 @@ def run_installation(
     _run(["timedatectl", "set-ntp", "true"], emit_log, check=False)
     _wait_for_pacman_init(emit_log)
     _ensure_mirrors(emit_log)
+    _enable_parallel_downloads(Path("/etc/pacman.conf"), 4)
 
     if is_x86() and cfg.get("multilib", True):
         _enable_multilib(Path("/etc/pacman.conf"))
@@ -830,7 +857,14 @@ def run_installation(
             "fastfetch", "htop",
         ]
 
-        _run(["pacstrap", "-K", str(MOUNT_ROOT), *base_pkgs, *desktop_pkgs], emit_log)
+        for attempt in range(1, 4):
+            rc_pac = _run(["pacstrap", "-K", str(MOUNT_ROOT), *base_pkgs, *desktop_pkgs], emit_log, check=False)
+            if rc_pac == 0:
+                break
+            if attempt == 3:
+                raise RuntimeError(f"pacstrap failed after 3 attempts (exit code {rc_pac})")
+            emit_log(f"pacstrap attempt {attempt} failed (exit {rc_pac}); retrying with cached packages...")
+            time.sleep(3)
 
         emit_progress(60, "Generating fstab and configuring system identity...")
         fstab_out = subprocess.check_output(["genfstab", "-U", str(MOUNT_ROOT)], text=True)
@@ -888,12 +922,14 @@ def run_installation(
         )
 
         # ZRAM swap
+        zram_alg = "zstd" if is_x86() else "lzo-rle"
         (MOUNT_ROOT / "etc/systemd/zram-generator.conf").write_text(
-            "[zram0]\nzram-size = min(ram / 2, 4096)\ncompression-algorithm = zstd\n",
+            f"[zram0]\nzram-size = min(ram / 2, 4096)\ncompression-algorithm = {zram_alg}\n",
             encoding="utf-8",
         )
 
-        # Enable multilib in target if selected on x86_64
+        # Enable multilib in target if selected on x86_64 and preserve ParallelDownloads
+        _enable_parallel_downloads(MOUNT_ROOT / "etc/pacman.conf", 4)
         use_multilib = is_x86() and bool(cfg.get("multilib", True))
         if use_multilib:
             _enable_multilib(MOUNT_ROOT / "etc/pacman.conf")
@@ -946,6 +982,24 @@ def run_installation(
                 drv_pkgs.extend(DRIVER_MULTILIB_X86.get(d, []))
 
         extra_pkgs = list(dict.fromkeys(drv_pkgs + selected_pkgs))
+        if extra_pkgs:
+            try:
+                avail_pkgs = subprocess.check_output(
+                    ["arch-chroot", str(MOUNT_ROOT), "pacman", "-Slq"],
+                    text=True, timeout=30, stderr=subprocess.DEVNULL,
+                )
+                avail_grps = subprocess.check_output(
+                    ["arch-chroot", str(MOUNT_ROOT), "pacman", "-Sgq"],
+                    text=True, timeout=30, stderr=subprocess.DEVNULL,
+                )
+                avail_set = set(avail_pkgs.splitlines()) | set(avail_grps.splitlines())
+                filtered = [p for p in extra_pkgs if p in avail_set]
+                skipped = [p for p in extra_pkgs if p not in avail_set]
+                if skipped:
+                    emit_log(f"Skipping packages unavailable in configured repos: {', '.join(skipped)}")
+                extra_pkgs = filtered
+            except Exception:
+                pass
         if extra_pkgs:
             rc = _run(
                 ["arch-chroot", str(MOUNT_ROOT), "pacman", "-S", "--noconfirm", "--needed", *extra_pkgs],

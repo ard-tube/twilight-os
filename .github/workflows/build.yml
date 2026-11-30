@@ -135,6 +135,7 @@ jobs:
           file_permissions["/usr/local/bin/twilight-live-welcome"]="0:0:755"
           file_permissions["/usr/local/bin/apply-twilight-branding"]="0:0:755"
           file_permissions["/usr/local/lib/twilight/installer_core.py"]="0:0:755"
+          file_permissions["/usr/local/lib/twilight/installer_tui.py"]="0:0:755"
           file_permissions["/root/customize_airootfs.sh"]="0:0:755"
           PERM_EOF
 
@@ -154,7 +155,7 @@ jobs:
           RAW_ISO=$(ls -1 out/*.iso | head -n 1)
           REF_NAME="${{ github.ref_name }}"
           if [[ -z "$REF_NAME" || "$REF_NAME" == "main" ]]; then
-            REF_NAME="v1.2"
+            REF_NAME="v1.3"
           fi
           SAFE_REF="${REF_NAME//\//-}"
           TARGET_ISO="out/twilight-os-${SAFE_REF}-x86.iso"
@@ -166,6 +167,7 @@ jobs:
           ISO_SIZE_MB=$((ISO_SIZE / 1024 / 1024))
           echo "Standardized ISO file: $ISO_FILE"
           echo "ISO size: ${ISO_SIZE_MB} MB ($ISO_SIZE bytes)"
+          sha256sum "$ISO_FILE" | tee "${ISO_FILE}.sha256"
           if [ "$ISO_SIZE" -ge 2140000000 ]; then
             echo "::error::ISO exceeds 2 GB limit (${ISO_SIZE_MB} MB). Reduce packages in overlay/packages.extra."
             exit 1

@@ -15,7 +15,12 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-VERSION="v1.2"
+RAW_VER="${1:-${TWILIGHT_VERSION:-v1.3}}"
+if [[ -z "$RAW_VER" || "$RAW_VER" == "main" ]]; then
+    VERSION="v1.3"
+else
+    VERSION="${RAW_VER//\//-}"
+fi
 
 log_info()    { echo -e "${CYAN}→ $1${NC}"; }
 log_success() { echo -e "${GREEN}✓ $1${NC}"; }
@@ -119,6 +124,7 @@ Server = http://nj.us.mirror.archlinuxarm.org/aarch64/$repo
 EOF
 
 sed -i 's/^[[:space:]]*CheckSpace/#CheckSpace/' "$ROOTFS/etc/pacman.conf" 2>/dev/null || true
+sed -i -E 's/^[#[:space:]]*ParallelDownloads.*/ParallelDownloads = 4/' "$ROOTFS/etc/pacman.conf" 2>/dev/null || true
 sed -i 's/^SigLevel.*/SigLevel = Never/' "$ROOTFS/etc/pacman.conf" 2>/dev/null || true
 sed -i 's/^LocalFileSigLevel.*/LocalFileSigLevel = Never/' "$ROOTFS/etc/pacman.conf" 2>/dev/null || true
 
@@ -209,15 +215,27 @@ if [[ -d "overlay/airootfs" ]]; then
     chmod +x "$ROOTFS"/usr/local/lib/twilight/* 2>/dev/null || true
 fi
 
-# Live user setup
+# Configure UTF-8 locale on ARM64 rootfs (prevents SDDM C-locale fallback warnings)
+sed -i 's/^#en_US\.UTF-8/en_US.UTF-8/' "$ROOTFS/etc/locale.gen" 2>/dev/null || true
+grep -q '^en_US\.UTF-8 UTF-8' "$ROOTFS/etc/locale.gen" || echo 'en_US.UTF-8 UTF-8' >> "$ROOTFS/etc/locale.gen"
+run_in_chroot locale-gen
+echo 'LANG=en_US.UTF-8' > "$ROOTFS/etc/locale.conf"
+
+# Live user setup (replace ArchLinuxARM default 'alarm' UID/GID 1000 so liveuser reliably owns 1000:1000)
 log_info "Configuring liveuser account and autologin..."
-run_in_chroot groupadd -g 1000 liveuser 2>/dev/null || true
-run_in_chroot useradd -m -u 1000 -g 1000 -s /bin/bash liveuser 2>/dev/null || true
+run_in_chroot userdel -r alarm 2>/dev/null || true
+run_in_chroot groupdel alarm 2>/dev/null || true
+run_in_chroot groupadd -f -g 1000 liveuser
+if ! run_in_chroot id liveuser >/dev/null 2>&1; then
+    run_in_chroot useradd -m -u 1000 -g 1000 -s /bin/bash liveuser
+fi
 for grp in wheel audio video render storage optical input power network; do
     run_in_chroot groupadd -r "$grp" 2>/dev/null || true
     run_in_chroot usermod -aG "$grp" liveuser 2>/dev/null || true
 done
-run_in_chroot passwd -d liveuser 2>/dev/null || true
+run_in_chroot passwd -d root
+run_in_chroot passwd -d liveuser
+run_in_chroot id liveuser
 
 mkdir -p "$ROOTFS/etc/sudoers.d"
 echo 'liveuser ALL=(ALL:ALL) NOPASSWD: ALL' > "$ROOTFS/etc/sudoers.d/liveuser"
@@ -227,7 +245,7 @@ mkdir -p "$ROOTFS/etc/systemd"
 cat > "$ROOTFS/etc/systemd/zram-generator.conf" << 'EOF'
 [zram0]
 zram-size = min(ram / 2, 4096)
-compression-algorithm = zstd
+compression-algorithm = lzo-rle
 EOF
 
 if [[ -d "$ROOTFS/etc/skel" ]]; then
@@ -298,25 +316,30 @@ mksquashfs "$ROOTFS" "$ISO_DIR/arch/aarch64/airootfs.sfs" -comp xz -b 1M -Xdict-
 (cd "$ISO_DIR/arch/aarch64" && sha512sum airootfs.sfs > airootfs.sfs.sha512)
 rm -f "$ROOTFS/etc/twilight-live"
 
-cat > "$ISO_DIR/boot/grub/grub.cfg" << 'EOF'
+cat > "$ISO_DIR/boot/grub/grub.cfg" << EOF
 set default="0"
 set timeout=5
 
-menuentry "Twilight OS v1.2 (ARM64 Live Session - Wayland)" {
+menuentry "Twilight OS $VERSION (ARM64 Live Session - Wayland)" {
     linux /boot/Image archisobasedir=arch archisolabel=TWILIGHT_ARM console=tty0 console=ttyAMA0,115200 rw quiet loglevel=3
     initrd /boot/initramfs-linux.img
 }
 
-menuentry "Twilight OS v1.2 (ARM64 Safe Graphics)" {
+menuentry "Twilight OS $VERSION (ARM64 Safe Graphics)" {
     linux /boot/Image archisobasedir=arch archisolabel=TWILIGHT_ARM console=tty0 console=ttyAMA0,115200 nomodeset rw
     initrd /boot/initramfs-linux.img
 }
 EOF
 
 cat > "$WORK_DIR/iso-grub-early.cfg" << 'EOF'
+insmod part_gpt
+insmod part_msdos
+insmod iso9660
+insmod fat
+insmod search
+insmod search_fs_file
 if search --no-floppy --file --set=iso_root /arch/aarch64/airootfs.sfs; then
     set root=$iso_root
-    set prefix=($iso_root)/boot/grub
     configfile ($iso_root)/boot/grub/grub.cfg
 else
     echo "Twilight OS live medium (/arch/aarch64/airootfs.sfs) not found."
@@ -330,6 +353,7 @@ grub-mkstandalone \
     --output="$ISO_DIR/EFI/BOOT/BOOTAA64.EFI" \
     --locales="" \
     --fonts="" \
+    --modules="part_gpt part_msdos iso9660 fat ext2 btrfs search search_fs_file search_fs_uuid normal linux boot configfile echo ls cat" \
     "boot/grub/grub.cfg=$WORK_DIR/iso-grub-early.cfg"
 
 truncate -s 40M "$EFI_IMG"
@@ -402,24 +426,32 @@ set default="0"
 set timeout=5
 
 menuentry "Twilight OS $VERSION (ARM64 - KDE Plasma 6)" {
-    linux /boot/Image root=UUID=$ROOT_UUID rw quiet loglevel=3 console=tty0 console=ttyAMA0,115200
-    initrd /boot/initramfs-linux.img
+    linux /Image root=UUID=$ROOT_UUID rw quiet loglevel=3 console=tty0 console=ttyAMA0,115200
+    initrd /initramfs-linux.img
 }
 
 menuentry "Twilight OS $VERSION (ARM64 Safe Mode)" {
-    linux /boot/Image root=UUID=$ROOT_UUID nomodeset rw console=tty0 console=ttyAMA0,115200
-    initrd /boot/initramfs-linux.img
+    linux /Image root=UUID=$ROOT_UUID nomodeset rw console=tty0 console=ttyAMA0,115200
+    initrd /initramfs-linux.img
 }
 EOF
 
 cat > "$WORK_DIR/disk-grub-early.cfg" << EOF
-search.fs_uuid $BOOT_UUID root
-if [ -f /grub/grub.cfg ]; then
-    configfile /grub/grub.cfg
-fi
-search.fs_uuid $ROOT_UUID root
-if [ -f /boot/grub/grub.cfg ]; then
-    configfile /boot/grub/grub.cfg
+insmod part_gpt
+insmod part_msdos
+insmod fat
+insmod ext2
+insmod search
+insmod search_fs_uuid
+if search --no-floppy --fs-uuid --set=boot_part $BOOT_UUID; then
+    set root=\$boot_part
+    configfile (\$boot_part)/grub/grub.cfg
+elif search --no-floppy --fs-uuid --set=root_part $ROOT_UUID; then
+    set root=\$root_part
+    configfile (\$root_part)/boot/grub/grub.cfg
+else
+    echo "Twilight OS boot disk partition not found ($BOOT_UUID / $ROOT_UUID)."
+    ls
 fi
 EOF
 
@@ -428,6 +460,7 @@ grub-mkstandalone \
     --output="$MNT_DISK/boot/EFI/BOOT/BOOTAA64.EFI" \
     --locales="" \
     --fonts="" \
+    --modules="part_gpt part_msdos fat ext2 btrfs search search_fs_uuid search_fs_file normal linux boot configfile echo ls cat" \
     "boot/grub/grub.cfg=$WORK_DIR/disk-grub-early.cfg"
 
 umount "$MNT_DISK/boot"

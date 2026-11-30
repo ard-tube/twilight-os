@@ -35,7 +35,7 @@ jobs:
 
       - name: Build ARM64 ISO and UTM Virtual Disk
         run: |
-          sudo ./scripts/build-arm64.sh
+          sudo ./scripts/build-arm64.sh "${{ github.ref_name }}"
 
       - name: Verify image sizes
         run: |
@@ -43,7 +43,8 @@ jobs:
             if [ -f "$f" ]; then
               sz=$(stat -c%s "$f")
               mb=$((sz / 1024 / 1024))
-              echo "Artifact: $f ($mb MB)"
+              echo "Artifact: $f ($mb MB, $sz bytes)"
+              sha256sum "$f"
               if [ "$sz" -ge 2140000000 ]; then
                 echo "::error::$f exceeds 2 GB limit ($mb MB)"
                 exit 1
