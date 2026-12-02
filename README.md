@@ -41,8 +41,9 @@ Built from scratch using modern `archiso` standards, Twilight OS delivers univer
   - **Twilight OS Setup Assistant (Qt6 GUI)**: Beautiful graphical installer with disk partitioning, user setup, and software pack selectors.
   - **Terminal TUI Installer**: Keyboard-driven CLI installer for low-spec machines or terminal enthusiasts.
 - **📦 50 Curated Essential Applications**: Pre-categorized packs for Office, Media, Gaming, Web, and System Utilities.
-- **🌌 Twilight OS System Identity**: Fully branded `/etc/os-release`, SDDM login screen, custom wallpaper, and interactive Fastfetch terminal banner.
-- **🔐 Out-of-the-Box Live Environment**: Automatic SDDM login for `liveuser` with full passwordless `sudo` privileges.
+- **🌌 Twilight OS System Identity**: Fully branded `/etc/os-release`, KDE Info Center (`Rolling Release`), SDDM login screen, custom wallpaper, and interactive Fastfetch terminal banner.
+- **🛡️ Hardened Defaults**: Stateful `nftables` desktop firewall enabled out of the box, SSH disabled by default, hardened `sysctl` kernel parameters, and scoped live-session `polkit` rules cleanly stripped on install.
+- **🔐 Out-of-the-Box Live Environment**: Automatic SDDM login for `liveuser` with passwordless `sudo` strictly in the live environment.
 
 ---
 
@@ -118,8 +119,8 @@ You can run Twilight OS inside a virtual machine without touching your physical 
 5. **Attach ISO**: Mount `twilight-os-*.iso` in the Storage Optical Drive and start!
 
 ### 🍎 macOS (Apple Silicon & Intel Macs)
-- **Apple Silicon (M1 / M2 / M3 / M4)**: Download free [UTM](https://mac.getutm.app/). Click **+**, select **Virtualize**, choose **Linux**, allocate 4 GB RAM + 4 CPU cores, and attach `twilight-os-v1.2-arm.iso` (or import the pre-configured `.qcow2` virtual disk) for native hypervisor speed.
-- **Intel Macs**: Use **VirtualBox** or **VMware Fusion** with `twilight-os-v1.2-x86.iso`, EFI enabled and 3D Acceleration as described above.
+- **Apple Silicon (M1 / M2 / M3 / M4)**: Download free [UTM](https://mac.getutm.app/). Click **+**, select **Virtualize**, choose **Linux**, allocate 4 GB RAM + 4 CPU cores, and attach `twilight-os-v1.4-arm.iso` (or import `twilight-os-v1.4-arm.qcow2`) for native hypervisor speed.
+- **Intel Macs**: Use **VirtualBox** or **VMware Fusion** with `twilight-os-v1.4-x86.iso`, EFI enabled and 3D Acceleration as described above.
 
 ---
 

@@ -3,9 +3,9 @@
 const SUPPORTED_LANGS = ["en", "tr", "de", "fr"];
 
 const KNOWN_HASHES = {
-  "f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d": "twilight-os-v1.3-x86.iso",
-  "a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54": "twilight-os-v1.3-arm.iso",
-  "bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a": "twilight-os-v1.3-arm.qcow2"
+  "4dd2b5b116c291bd862547db75a5b0d811f67f018c2ac4eff386e51079437714": "twilight-os-v1.4-x86.iso",
+  "f0658cb2a6184de9c917bc4433918077048542b44f94932f5deb0699f480ab8c": "twilight-os-v1.4-arm.iso",
+  "18372f69a4c87cf3c2a744bc71d27821f4183ae60cdae344f7aaabd558bb91bb": "twilight-os-v1.4-arm.qcow2"
 };
 
 let currentLang = "en";
@@ -267,7 +267,7 @@ function initVisualEffects() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Interactive Live Terminal Simulator (Accurate v1.3 Facts + XSS Safe)
+   3. Interactive Live Terminal Simulator (Accurate v1.4 Facts + XSS Safe)
    -------------------------------------------------------------------------- */
 function initTerminalSimulator() {
   const termOutput = document.getElementById("terminal-output");
@@ -302,7 +302,7 @@ function initTerminalSimulator() {
       '<span class="text-sky-400">          *             .</span>      <span class="font-bold text-white">liveuser@twilight-os</span>',
       '<span class="text-sky-400">               .---.           *</span>  --------------------',
       '<span class="text-sky-400">              /     \\</span>             <span class="text-sky-300">OS:</span> Twilight OS (x86_64 / aarch64)',
-      '<span class="text-indigo-400">             |   /\\  \\     .</span>      <span class="text-sky-300">Kernel:</span> Linux 7.3.6 (Arch Rolling)',
+      '<span class="text-indigo-400">             |   /\\  \\     .</span>      <span class="text-sky-300">Kernel:</span> Linux 7.3.7 (Arch Rolling)',
       '<span class="text-indigo-400">             |  /  \\  \\</span>           <span class="text-sky-300">Shell:</span> bash 5.3.20',
       '<span class="text-indigo-400">              \\ \'._ \\  \\</span>          <span class="text-sky-300">DE:</span> KDE Plasma 6 (Wayland)',
       '<span class="text-indigo-400">               \'--\'  `--\'</span>         <span class="text-sky-300">Audio:</span> PipeWire + WirePlumber',
@@ -311,7 +311,7 @@ function initTerminalSimulator() {
     ],
     "twilight-installer-cli": [
       '<span class="text-sky-400">liveuser@twilight-os</span> <span class="text-slate-500">~</span> <span class="text-indigo-400">$</span> sudo twilight-installer-cli',
-      '<span class="text-indigo-300">Welcome to the Twilight OS Terminal Setup Assistant! (v1.3)</span>',
+      '<span class="text-indigo-300">Welcome to the Twilight OS Terminal Setup Assistant! (v1.4)</span>',
       '<span class="text-slate-400">1) Guided Installation  2) Expert (archinstall)  3) Partitions  4) GUI</span>',
       '<span class="text-sky-300">Select an option [1-6]:</span> 1',
       '<span class="text-slate-400">[installer_core.py]</span> Partitioning /dev/vda (GPT: 512M EFI + Btrfs @, @home, @var_log)',
@@ -323,18 +323,18 @@ function initTerminalSimulator() {
     ],
     "qemu-verify": [
       '<span class="text-sky-400">qemu@host</span> <span class="text-slate-500">~</span> <span class="text-indigo-400">$</span> python3 qemu_v13_verify.py arm-qcow2 &amp;&amp; python3 qemu_v13_verify.py x86-iso',
-      '<span class="text-indigo-300">[arm-qcow2]</span> Unassisted UEFI GRUB 2.12 -> Linux 7.3.6-1-aarch64-ARCH',
+      '<span class="text-indigo-300">[arm-qcow2]</span> Unassisted UEFI GRUB 2.12 -> Linux 7.3.7-1-aarch64-ARCH',
       '<span class="text-emerald-400">[ OK ]</span> LANG=en_US.UTF-8 • NetworkManager: active • sddm: active',
       '<span class="text-emerald-400">[ OK ]</span> ARM64 QCOW2 / ISO systemctl --failed: <span class="font-bold text-white">0 loaded units listed</span>',
-      '<span class="text-indigo-300">[x86-iso]</span> Unassisted UEFI systemd-boot -> Linux 7.3.6-arch1-2',
+      '<span class="text-indigo-300">[x86-iso]</span> Unassisted UEFI systemd-boot -> Linux 7.3.7-arch1-1',
       '<span class="text-emerald-400">[ OK ]</span> Plasma 6 Wayland + twilight-installer-gui running • CLI option 1 stdin verified',
-      '<span class="text-sky-300">[PASS] All v1.3 release images verified under 2 GiB (1.69 / 1.46 / 1.75 GiB).</span>'
+      '<span class="text-sky-300">[PASS] All v1.4 release images verified under 2 GiB (1.69 / 1.45 / 1.72 GiB).</span>'
     ],
     sha256sum: [
       '<span class="text-sky-400">liveuser@twilight-os</span> <span class="text-slate-500">~</span> <span class="text-indigo-400">$</span> sha256sum -c SHA256SUMS.txt',
-      '<span class="text-emerald-300">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</span>  twilight-os-v1.3-x86.iso   (1.69 GiB)',
-      '<span class="text-emerald-300">a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54</span>  twilight-os-v1.3-arm.iso   (1.46 GiB)',
-      '<span class="text-emerald-300">bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a</span>  twilight-os-v1.3-arm.qcow2 (1.75 GiB)'
+      '<span class="text-emerald-300">4dd2b5b116c291bd862547db75a5b0d811f67f018c2ac4eff386e51079437714</span>  twilight-os-v1.4-x86.iso   (1.69 GiB)',
+      '<span class="text-emerald-300">f0658cb2a6184de9c917bc4433918077048542b44f94932f5deb0699f480ab8c</span>  twilight-os-v1.4-arm.iso   (1.45 GiB)',
+      '<span class="text-emerald-300">18372f69a4c87cf3c2a744bc71d27821f4183ae60cdae344f7aaabd558bb91bb</span>  twilight-os-v1.4-arm.qcow2 (1.72 GiB)'
     ]
   };
 
@@ -384,7 +384,7 @@ function initTerminalSimulator() {
     if (cmd === "help") {
       appendLine('<span class="text-sky-300">Available commands:</span> help, fastfetch, uname -a, lsblk, status, install, twilight-installer-cli, qemu-verify, sha256sum, clear');
     } else if (cmd === "uname -a") {
-      appendLine("Linux twilight-os 7.3.6-arch1-2 #1 SMP PREEMPT_DYNAMIC x86_64 / aarch64 GNU/Linux");
+      appendLine("Linux twilight-os 7.3.7-arch1-1 #1 SMP PREEMPT_DYNAMIC x86_64 / aarch64 GNU/Linux");
     } else if (cmd === "lsblk") {
       appendLine("NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nvda    254:0    0   20G  0 disk\n├─vda1 254:1    0  512M  0 part /boot/efi\n└─vda2 254:2    0 19.5G  0 part / (btrfs / ext4)\nzram0  253:0    0    4G  0 disk [SWAP]");
     } else if (cmd === "status") {

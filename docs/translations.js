@@ -3,20 +3,20 @@
 window.TWILIGHT_I18N = {
   meta: {
     en: {
-      title: "Twilight OS v1.3 — Arch Linux, Engineered for the Twilight Era",
-      desc: "Twilight OS v1.3: rolling Arch Linux powered by KDE Plasma 6 Wayland, unified Qt6 GUI & TUI CLI installers, Btrfs/ext4 + ZRAM, and native x86_64 + ARM64 builds under 2 GiB. Crafted by Arda Borulu."
+      title: "Twilight OS v1.4 — Arch Linux, Engineered for the Twilight Era",
+      desc: "Twilight OS v1.4: rolling Arch Linux powered by KDE Plasma 6 Wayland, unified Qt6 GUI & TUI CLI installers, Btrfs/ext4 + ZRAM, and native x86_64 + ARM64 builds under 2 GiB. Crafted by Arda Borulu."
     },
     tr: {
-      title: "Twilight OS v1.3 — Alacakaranlık Çağı İçin Tasarlanmış Arch Linux",
-      desc: "Twilight OS v1.3: KDE Plasma 6 Wayland, birleşik Qt6 grafik ve terminal CLI kurucuları, Btrfs/ext4 + ZRAM ve 2 GiB altında yerel x86_64 + ARM64 kalıplarıyla Arch Linux. Arda Borulu tarafından geliştirildi."
+      title: "Twilight OS v1.4 — Alacakaranlık Çağı İçin Tasarlanmış Arch Linux",
+      desc: "Twilight OS v1.4: KDE Plasma 6 Wayland, birleşik Qt6 grafik ve terminal CLI kurucuları, Btrfs/ext4 + ZRAM ve 2 GiB altında yerel x86_64 + ARM64 kalıplarıyla Arch Linux. Arda Borulu tarafından geliştirildi."
     },
     de: {
-      title: "Twilight OS v1.3 — Arch Linux für die Twilight-Ära entwickelt",
-      desc: "Twilight OS v1.3: Rolling Arch Linux mit KDE Plasma 6 Wayland, einheitlichem Qt6-GUI- & CLI-Installer, Btrfs/ext4 + ZRAM sowie nativen x86_64- und ARM64-Images unter 2 GiB. Entwickelt von Arda Borulu."
+      title: "Twilight OS v1.4 — Arch Linux für die Twilight-Ära entwickelt",
+      desc: "Twilight OS v1.4: Rolling Arch Linux mit KDE Plasma 6 Wayland, einheitlichem Qt6-GUI- & CLI-Installer, Btrfs/ext4 + ZRAM sowie nativen x86_64- und ARM64-Images unter 2 GiB. Entwickelt von Arda Borulu."
     },
     fr: {
-      title: "Twilight OS v1.3 — Arch Linux conçu pour l'ère Twilight",
-      desc: "Twilight OS v1.3 : Arch Linux rolling avec KDE Plasma 6 Wayland, installeurs unifiés Qt6 GUI et CLI, Btrfs/ext4 + ZRAM et images natives x86_64 + ARM64 sous 2 Gio. Créé par Arda Borulu."
+      title: "Twilight OS v1.4 — Arch Linux conçu pour l'ère Twilight",
+      desc: "Twilight OS v1.4 : Arch Linux rolling avec KDE Plasma 6 Wayland, installeurs unifiés Qt6 GUI et CLI, Btrfs/ext4 + ZRAM et images natives x86_64 + ARM64 sous 2 Gio. Créé par Arda Borulu."
     }
   },
 
@@ -33,11 +33,11 @@ window.TWILIGHT_I18N = {
       ciPassing: "CI: Passing",
       ciBuilding: "CI: Building",
 
-      heroBadge: "v1.3 RELEASE • UEFI & QEMU VERIFIED • ASSETS < 2 GiB",
+      heroBadge: "v1.4 RELEASE • UEFI & QEMU VERIFIED • ASSETS < 2 GiB",
       heroTitlePrefix: "Arch Linux, Engineered for the",
       heroTitleShimmer: "Twilight Era.",
       heroSubtitle: "A precision-crafted rolling distribution powered by <strong class=\"font-semibold text-white\">KDE Plasma 6 Wayland</strong>, native <strong class=\"font-semibold text-white\">x86_64 &amp; ARM64</strong> parity, resilient <strong class=\"font-semibold text-white\">Btrfs / ext4</strong> storage, and verified end-to-end installer tooling.",
-      heroBtnDownload: "Download v1.3",
+      heroBtnDownload: "Download v1.4",
       heroBtnTerminal: "Launch Live Terminal",
       pillKernel: "Linux 7.3 Rolling",
       pillDe: "Plasma 6 Wayland",
@@ -64,7 +64,7 @@ window.TWILIGHT_I18N = {
 
       bentoKicker: "System Architecture",
       bentoTitle: "Built Without Compromises",
-      bentoSubtitle: "Every layer of Twilight OS v1.3—from UEFI bootloaders to Btrfs subvolume layouts—is engineered for deterministic reliability.",
+      bentoSubtitle: "Every layer of Twilight OS v1.4—from UEFI bootloaders to Btrfs subvolume layouts—is engineered for deterministic reliability.",
       bentoBadgeParity: "PARALLEL CI PARITY",
       bentoCard1Title: "Multi-Arch First-Class Parity",
       bentoCard1Desc: "Native x86_64 (UEFI systemd-boot + Legacy Syslinux/GRUB) and ARM64 (Apple Silicon HVF / UTM / GPT GRUB2) images built in parallel via GitHub Actions with unified Plasma 6 polish.",
@@ -85,7 +85,7 @@ window.TWILIGHT_I18N = {
 
       bentoBadgeCap: "SUB-2 GiB OPTIMIZED",
       bentoCard4Title: "Lean &lt; 2 GiB Release Assets",
-      bentoCard4Desc: "Every ISO and QCOW2 stays strictly below GitHub's 2 GiB asset limit (1.69 GiB x86_64, 1.46 GiB ARM64 ISO, 1.75 GiB ARM64 QCOW2) with <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code> tuned per kernel.",
+      bentoCard4Desc: "Every ISO and QCOW2 stays strictly below GitHub's 2 GiB asset limit (1.69 GiB x86_64, 1.45 GiB ARM64 ISO, 1.72 GiB ARM64 QCOW2) with <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code> tuned per kernel.",
 
       bentoBadgeHygiene: "SYSTEM HYGIENE",
       bentoCard5Title: "Clean Installed Targets",
@@ -93,7 +93,7 @@ window.TWILIGHT_I18N = {
 
       pipeKicker: "Automated Quality Gate",
       pipeTitle: "4-Stage Verification Pipeline",
-      pipeSubtitle: "Click or hover any stage to inspect the telemetry checked for Twilight OS v1.3.",
+      pipeSubtitle: "Click or hover any stage to inspect the telemetry checked for Twilight OS v1.4.",
       pipePass: "PASS",
       pipeS1Tag: "STAGE 01",
       pipeS1Title: "GitHub Actions Parallel CI",
@@ -146,8 +146,8 @@ window.TWILIGHT_I18N = {
       specVmDispLabel: "VM Display",
       specRecVmDispVal: "VirtIO-GPU or VMSVGA (3D acceleration on)",
 
-      dlKicker: "Official Release v1.3",
-      dlTitle: "Download Twilight OS v1.3",
+      dlKicker: "Official Release v1.4",
+      dlTitle: "Download Twilight OS v1.4",
       dlSubtitle: "Select your architecture below. Every image is verified strictly under 2 GiB with exact SHA-256 checksums.",
       dlPrimaryIsoTag: "PRIMARY ISO",
       dlX86Meta: "1.69 GiB (1,818,918,912 bytes) • UEFI & Legacy BIOS • x86_64",
@@ -157,13 +157,13 @@ window.TWILIGHT_I18N = {
       dlFlashLabel: "Quick USB Flash (dd / Ventoy)",
       dlArmIsoTag: "LIVE INSTALLER ISO",
       dlArmIsoDesc: "Bootable AArch64 UEFI GRUB2 live ISO with full Plasma 6 desktop and interactive installers.",
-      dlArmIsoBtn: "Download ARM64 ISO (1.46 GiB)",
+      dlArmIsoBtn: "Download ARM64 ISO (1.45 GiB)",
       dlArmQcowTag: "READY-TO-BOOT VM",
       dlArmQcowDesc: "Pre-installed disk image tuned for <strong class=\"text-white\">UTM</strong> &amp; <strong class=\"text-white\">QEMU HVF</strong> (<code class=\"font-mono text-sky-300\">accel=hvf</code>) on Apple Silicon Macs.",
       dlQemuLabel: "QEMU HVF Boot Example (macOS)",
-      dlArmQcowBtn: "Download ARM64 QCOW2 (1.75 GiB)",
+      dlArmQcowBtn: "Download ARM64 QCOW2 (1.72 GiB)",
       verifyTitle: "Verify Checksum Integrity",
-      verifySubtitle: "Paste your local <code class=\"font-mono text-sky-300\">sha256sum</code> / <code class=\"font-mono text-sky-300\">shasum</code> digest below or grab <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a>.",
+      verifySubtitle: "Paste your local <code class=\"font-mono text-sky-300\">sha256sum</code> / <code class=\"font-mono text-sky-300\">shasum</code> digest below or grab <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.4/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a>.",
       verifyPlaceholder: "Paste SHA-256 hash here...",
       verifyAwaiting: "Awaiting Hash",
       verifyNoMatch: "No Match Found",
@@ -187,7 +187,7 @@ window.TWILIGHT_I18N = {
       contribArdaBadge: "Made with ❤️ by Arda Borulu",
       contribAntiRole: "AUTONOMOUS ENGINEER",
       contribAntiName: "Antigravity",
-      contribAntiDesc: "Resolved boot, GRUB, preset, and installer issues, ran QEMU UEFI/HVF verifications, published v1.3, and localized the site.",
+      contribAntiDesc: "Resolved boot, GRUB, preset, and installer issues, ran QEMU UEFI/HVF verifications, published v1.4, and localized the site.",
       contribAntiBadge: "Systems, QEMU QA & Release",
       contribGeminiRole: "AI DESIGN PARTNER",
       contribGeminiName: "Gemini",
@@ -201,7 +201,7 @@ window.TWILIGHT_I18N = {
 
       footerSub: "Arch Linux & KDE Plasma 6 Wayland — Made with ❤️ by <strong class=\"text-white\">Arda Borulu</strong>.",
       footerRepo: "GitHub Repo",
-      footerReleases: "Release v1.3",
+      footerReleases: "Release v1.4",
       footerActions: "Actions CI",
       footerArt: "Artwork: xyproto (CC0)",
       footerLicense: "GPL-3.0"
@@ -219,11 +219,11 @@ window.TWILIGHT_I18N = {
       ciPassing: "CI: Başarılı",
       ciBuilding: "CI: Derleniyor",
 
-      heroBadge: "v1.3 SÜRÜMÜ • UEFI & QEMU DOĞRULANDI • < 2 GiB KALIPLAR",
+      heroBadge: "v1.4 SÜRÜMÜ • UEFI & QEMU DOĞRULANDI • < 2 GiB KALIPLAR",
       heroTitlePrefix: "Alacakaranlık Çağı İçin",
       heroTitleShimmer: "Arch Linux.",
       heroSubtitle: "<strong class=\"font-semibold text-white\">KDE Plasma 6 Wayland</strong>, yerel <strong class=\"font-semibold text-white\">x86_64 ve ARM64</strong> eşitliği, esnek <strong class=\"font-semibold text-white\">Btrfs / ext4</strong> depolama ve uçtan uca doğrulanmış kurucu araçlarıyla özenle hazırlanmış akıcı dağıtım.",
-      heroBtnDownload: "v1.3 İndir",
+      heroBtnDownload: "v1.4 İndir",
       heroBtnTerminal: "Canlı Terminali Aç",
       pillKernel: "Linux 7.3 Rolling",
       pillDe: "Plasma 6 Wayland",
@@ -250,7 +250,7 @@ window.TWILIGHT_I18N = {
 
       bentoKicker: "Sistem Mimarisi",
       bentoTitle: "Ödün Vermeden İnşa Edildi",
-      bentoSubtitle: "Twilight OS v1.3'te UEFI önyükleyicilerden Btrfs alt birim düzenine kadar her katman kararlılık için tasarlandı.",
+      bentoSubtitle: "Twilight OS v1.4'te UEFI önyükleyicilerden Btrfs alt birim düzenine kadar her katman kararlılık için tasarlandı.",
       bentoBadgeParity: "PARALEL CI EŞİTLİĞİ",
       bentoCard1Title: "Birinci Sınıf Çoklu Mimari",
       bentoCard1Desc: "GitHub Actions üzerinde paralel derlenen yerel x86_64 (UEFI systemd-boot + Legacy Syslinux/GRUB) ve ARM64 (Apple Silicon HVF / UTM / GPT GRUB2) kalıpları.",
@@ -271,7 +271,7 @@ window.TWILIGHT_I18N = {
 
       bentoBadgeCap: "2 GiB ALTI OPTİMİZE",
       bentoCard4Title: "&lt; 2 GiB Sürüm Dosyaları",
-      bentoCard4Desc: "Tüm ISO ve QCOW2 kalıpları GitHub'ın 2 GiB dosya sınırının altındadır (1.69 GiB x86_64, 1.46 GiB ARM64 ISO, 1.75 GiB ARM64 QCOW2) ve çekirdeğe uygun <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code> ile gelir.",
+      bentoCard4Desc: "Tüm ISO ve QCOW2 kalıpları GitHub'ın 2 GiB dosya sınırının altındadır (1.69 GiB x86_64, 1.45 GiB ARM64 ISO, 1.72 GiB ARM64 QCOW2) ve çekirdeğe uygun <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code> ile gelir.",
 
       bentoBadgeHygiene: "SİSTEM TEMİZLİĞİ",
       bentoCard5Title: "Temiz Kurulu Sistem",
@@ -279,7 +279,7 @@ window.TWILIGHT_I18N = {
 
       pipeKicker: "Otomatik Kalite Kapısı",
       pipeTitle: "4 Aşamalı Doğrulama Hattı",
-      pipeSubtitle: "Twilight OS v1.3 sürümü için doğrulanan telemetriyi görmek üzere bir aşamaya dokunun.",
+      pipeSubtitle: "Twilight OS v1.4 sürümü için doğrulanan telemetriyi görmek üzere bir aşamaya dokunun.",
       pipePass: "GEÇTİ",
       pipeS1Tag: "AŞAMA 01",
       pipeS1Title: "GitHub Actions Paralel CI",
@@ -332,8 +332,8 @@ window.TWILIGHT_I18N = {
       specVmDispLabel: "Sanal Ekran",
       specRecVmDispVal: "VirtIO-GPU veya VMSVGA (3D hızlandırma açık)",
 
-      dlKicker: "Resmî Sürüm v1.3",
-      dlTitle: "Twilight OS v1.3 İndir",
+      dlKicker: "Resmî Sürüm v1.4",
+      dlTitle: "Twilight OS v1.4 İndir",
       dlSubtitle: "Mimarınızı aşağıdan seçin. Her kalıp 2 GiB sınırının altındadır ve gerçek SHA-256 özetiyle doğrulanmıştır.",
       dlPrimaryIsoTag: "ANA CANLI ISO",
       dlX86Meta: "1.69 GiB (1,818,918,912 bayt) • UEFI & Legacy BIOS • x86_64",
@@ -343,13 +343,13 @@ window.TWILIGHT_I18N = {
       dlFlashLabel: "Hızlı USB Yazdırma (dd / Ventoy)",
       dlArmIsoTag: "CANLI KURUCU ISO",
       dlArmIsoDesc: "Tam Plasma 6 masaüstü ve etkileşimli kurucularla gelen önyüklenebilir AArch64 UEFI GRUB2 canlı ISO kalıbı.",
-      dlArmIsoBtn: "ARM64 ISO İndir (1.46 GiB)",
+      dlArmIsoBtn: "ARM64 ISO İndir (1.45 GiB)",
       dlArmQcowTag: "AÇILMAYA HAZIR VM",
       dlArmQcowDesc: "Apple Silicon Mac'lerde <strong class=\"text-white\">UTM</strong> ve <strong class=\"text-white\">QEMU HVF</strong> (<code class=\"font-mono text-sky-300\">accel=hvf</code>) için hazır kurulu disk imajı.",
       dlQemuLabel: "QEMU HVF Başlatma Örneği (macOS)",
-      dlArmQcowBtn: "ARM64 QCOW2 İndir (1.75 GiB)",
+      dlArmQcowBtn: "ARM64 QCOW2 İndir (1.72 GiB)",
       verifyTitle: "Dosya Bütünlüğünü Doğrula",
-      verifySubtitle: "Yerel <code class=\"font-mono text-sky-300\">sha256sum</code> / <code class=\"font-mono text-sky-300\">shasum</code> çıktınızı yapıştırın veya <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a> indirin.",
+      verifySubtitle: "Yerel <code class=\"font-mono text-sky-300\">sha256sum</code> / <code class=\"font-mono text-sky-300\">shasum</code> çıktınızı yapıştırın veya <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.4/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a> indirin.",
       verifyPlaceholder: "SHA-256 özetini buraya yapıştırın...",
       verifyAwaiting: "Özet Bekleniyor",
       verifyNoMatch: "Eşleşme Bulunamadı",
@@ -373,7 +373,7 @@ window.TWILIGHT_I18N = {
       contribArdaBadge: "Arda Borulu tarafından ❤️ ile yapıldı",
       contribAntiRole: "OTONOM MÜHENDİS",
       contribAntiName: "Antigravity",
-      contribAntiDesc: "Açılış, GRUB, systemd ve kurucu sorunlarını çözdü; QEMU UEFI/HVF doğrulamalarını yaptı, v1.3'ü yayımladı ve siteyi çok dilli hâle getirdi.",
+      contribAntiDesc: "Açılış, GRUB, systemd ve kurucu sorunlarını çözdü; QEMU UEFI/HVF doğrulamalarını yaptı, v1.4'ü yayımladı ve siteyi çok dilli hâle getirdi.",
       contribAntiBadge: "Sistem, QEMU Test & Sürüm",
       contribGeminiRole: "YAPAY ZEKA TASARIM ORTAĞI",
       contribGeminiName: "Gemini",
@@ -387,7 +387,7 @@ window.TWILIGHT_I18N = {
 
       footerSub: "Arch Linux & KDE Plasma 6 Wayland — <strong class=\"text-white\">Arda Borulu</strong> tarafından ❤️ ile yapıldı.",
       footerRepo: "GitHub Deposu",
-      footerReleases: "Sürüm v1.3",
+      footerReleases: "Sürüm v1.4",
       footerActions: "Actions CI",
       footerArt: "Görsel: xyproto (CC0)",
       footerLicense: "GPL-3.0"
@@ -405,11 +405,11 @@ window.TWILIGHT_I18N = {
       ciPassing: "CI: Erfolgreich",
       ciBuilding: "CI: Baut",
 
-      heroBadge: "v1.3 RELEASE • UEFI & QEMU VERIFIZIERT • < 2 GiB IMAGES",
+      heroBadge: "v1.4 RELEASE • UEFI & QEMU VERIFIZIERT • < 2 GiB IMAGES",
       heroTitlePrefix: "Arch Linux, entwickelt für die",
       heroTitleShimmer: "Twilight-Ära.",
       heroSubtitle: "Eine präzise abgestimmte Rolling-Distribution mit <strong class=\"font-semibold text-white\">KDE Plasma 6 Wayland</strong>, nativer <strong class=\"font-semibold text-white\">x86_64- &amp; ARM64</strong>-Parität, robustem <strong class=\"font-semibold text-white\">Btrfs / ext4</strong> und durchgängig geprüften Installern.",
-      heroBtnDownload: "v1.3 laden",
+      heroBtnDownload: "v1.4 laden",
       heroBtnTerminal: "Live-Terminal starten",
       pillKernel: "Linux 7.3 Rolling",
       pillDe: "Plasma 6 Wayland",
@@ -436,7 +436,7 @@ window.TWILIGHT_I18N = {
 
       bentoKicker: "Systemarchitektur",
       bentoTitle: "Kompromisslos entwickelt",
-      bentoSubtitle: "Jede Schicht von Twilight OS v1.3 – vom UEFI-Bootloader bis zu Btrfs-Subvolumes – ist auf deterministische Zuverlässigkeit ausgelegt.",
+      bentoSubtitle: "Jede Schicht von Twilight OS v1.4 – vom UEFI-Bootloader bis zu Btrfs-Subvolumes – ist auf deterministische Zuverlässigkeit ausgelegt.",
       bentoBadgeParity: "PARALLELE CI-PARITÄT",
       bentoCard1Title: "Echte Multi-Arch-Parität",
       bentoCard1Desc: "Native x86_64- (UEFI systemd-boot + Legacy Syslinux/GRUB) und ARM64-Images (Apple Silicon HVF / UTM / GPT GRUB2), parallel via GitHub Actions gebaut.",
@@ -457,7 +457,7 @@ window.TWILIGHT_I18N = {
 
       bentoBadgeCap: "UNTER 2 GiB OPTIMIERT",
       bentoCard4Title: "Schlanke Images &lt; 2 GiB",
-      bentoCard4Desc: "Alle ISOs und QCOW2-Dateien bleiben strikt unter GitHubs 2-GiB-Limit (1.69 GiB x86_64, 1.46 GiB ARM64 ISO, 1.75 GiB ARM64 QCOW2) mit abgestimmtem <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code>.",
+      bentoCard4Desc: "Alle ISOs und QCOW2-Dateien bleiben strikt unter GitHubs 2-GiB-Limit (1.69 GiB x86_64, 1.45 GiB ARM64 ISO, 1.72 GiB ARM64 QCOW2) mit abgestimmtem <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code>.",
 
       bentoBadgeHygiene: "SYSTEM-HYGIENE",
       bentoCard5Title: "Saubere Zielsysteme",
@@ -465,7 +465,7 @@ window.TWILIGHT_I18N = {
 
       pipeKicker: "Automatisiertes Qualitätsgate",
       pipeTitle: "4-Stufen-Prüfpipeline",
-      pipeSubtitle: "Klicken oder fahren Sie über eine Stufe, um die geprüften Metriken von Twilight OS v1.3 einzusehen.",
+      pipeSubtitle: "Klicken oder fahren Sie über eine Stufe, um die geprüften Metriken von Twilight OS v1.4 einzusehen.",
       pipePass: "BESTANDEN",
       pipeS1Tag: "STUFE 01",
       pipeS1Title: "GitHub Actions Parallel-CI",
@@ -518,8 +518,8 @@ window.TWILIGHT_I18N = {
       specVmDispLabel: "VM-Anzeige",
       specRecVmDispVal: "VirtIO-GPU oder VMSVGA (3D-Beschleunigung aktiv)",
 
-      dlKicker: "Offizielles Release v1.3",
-      dlTitle: "Twilight OS v1.3 herunterladen",
+      dlKicker: "Offizielles Release v1.4",
+      dlTitle: "Twilight OS v1.4 herunterladen",
       dlSubtitle: "Wählen Sie Ihre Architektur. Alle Dateien liegen unter 2 GiB und tragen verifizierte SHA-256-Prüfsummen.",
       dlPrimaryIsoTag: "PRIMÄR-ISO",
       dlX86Meta: "1.69 GiB (1,818,918,912 Bytes) • UEFI & Legacy BIOS • x86_64",
@@ -529,13 +529,13 @@ window.TWILIGHT_I18N = {
       dlFlashLabel: "Schnelles USB-Flashing (dd / Ventoy)",
       dlArmIsoTag: "LIVE-INSTALLER-ISO",
       dlArmIsoDesc: "Bootfähiges AArch64-UEFI-GRUB2-Live-ISO mit KDE Plasma 6 und interaktiven Installern.",
-      dlArmIsoBtn: "ARM64 ISO laden (1.46 GiB)",
+      dlArmIsoBtn: "ARM64 ISO laden (1.45 GiB)",
       dlArmQcowTag: "SOFORT-VM-DISK",
       dlArmQcowDesc: "Vorinstalliertes Disk-Image für <strong class=\"text-white\">UTM</strong> &amp; <strong class=\"text-white\">QEMU HVF</strong> (<code class=\"font-mono text-sky-300\">accel=hvf</code>) auf Apple Silicon Macs.",
       dlQemuLabel: "QEMU HVF Startbefehl (macOS)",
-      dlArmQcowBtn: "ARM64 QCOW2 laden (1.75 GiB)",
+      dlArmQcowBtn: "ARM64 QCOW2 laden (1.72 GiB)",
       verifyTitle: "Prüfsumme verifizieren",
-      verifySubtitle: "Fügen Sie Ihren lokalen <code class=\"font-mono text-sky-300\">sha256sum</code>-Hash ein oder laden Sie <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a>.",
+      verifySubtitle: "Fügen Sie Ihren lokalen <code class=\"font-mono text-sky-300\">sha256sum</code>-Hash ein oder laden Sie <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.4/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a>.",
       verifyPlaceholder: "SHA-256-Hash hier einfügen...",
       verifyAwaiting: "Warte auf Hash",
       verifyNoMatch: "Kein Treffer gefunden",
@@ -559,7 +559,7 @@ window.TWILIGHT_I18N = {
       contribArdaBadge: "Mit ❤️ erstellt von Arda Borulu",
       contribAntiRole: "AUTONOMER ENGINEER",
       contribAntiName: "Antigravity",
-      contribAntiDesc: "Behob Boot-, GRUB-, Preset- und Installer-Fehler, führte QEMU-UEFI/HVF-Tests durch, veröffentlichte v1.3 und lokalisierte die Website.",
+      contribAntiDesc: "Behob Boot-, GRUB-, Preset- und Installer-Fehler, führte QEMU-UEFI/HVF-Tests durch, veröffentlichte v1.4 und lokalisierte die Website.",
       contribAntiBadge: "Systeme, QEMU-QA & Release",
       contribGeminiRole: "KI-DESIGN-PARTNER",
       contribGeminiName: "Gemini",
@@ -573,7 +573,7 @@ window.TWILIGHT_I18N = {
 
       footerSub: "Arch Linux & KDE Plasma 6 Wayland — Mit ❤️ erstellt von <strong class=\"text-white\">Arda Borulu</strong>.",
       footerRepo: "GitHub-Repo",
-      footerReleases: "Release v1.3",
+      footerReleases: "Release v1.4",
       footerActions: "Actions CI",
       footerArt: "Artwork: xyproto (CC0)",
       footerLicense: "GPL-3.0"
@@ -591,11 +591,11 @@ window.TWILIGHT_I18N = {
       ciPassing: "CI : Validé",
       ciBuilding: "CI : Compilation",
 
-      heroBadge: "VERSION v1.3 • VÉRIFIÉE UEFI & QEMU • IMAGES < 2 Gio",
+      heroBadge: "VERSION v1.4 • VÉRIFIÉE UEFI & QEMU • IMAGES < 2 Gio",
       heroTitlePrefix: "Arch Linux, pensé pour",
       heroTitleShimmer: "l'ère Twilight.",
       heroSubtitle: "Une distribution rolling de précision animée par <strong class=\"font-semibold text-white\">KDE Plasma 6 Wayland</strong>, la parité native <strong class=\"font-semibold text-white\">x86_64 &amp; ARM64</strong>, le stockage <strong class=\"font-semibold text-white\">Btrfs / ext4</strong> et des installeurs vérifiés.",
-      heroBtnDownload: "Télécharger v1.3",
+      heroBtnDownload: "Télécharger v1.4",
       heroBtnTerminal: "Ouvrir le terminal live",
       pillKernel: "Linux 7.3 Rolling",
       pillDe: "Plasma 6 Wayland",
@@ -622,7 +622,7 @@ window.TWILIGHT_I18N = {
 
       bentoKicker: "Architecture Système",
       bentoTitle: "Conçue sans compromis",
-      bentoSubtitle: "Chaque couche de Twilight OS v1.3 — des chargeurs UEFI aux sous-volumes Btrfs — vise une fiabilité déterministe.",
+      bentoSubtitle: "Chaque couche de Twilight OS v1.4 — des chargeurs UEFI aux sous-volumes Btrfs — vise une fiabilité déterministe.",
       bentoBadgeParity: "PARITÉ CI PARALLÈLE",
       bentoCard1Title: "Parité Multi-Architectures",
       bentoCard1Desc: "Images natives x86_64 (systemd-boot UEFI + Syslinux/GRUB BIOS) et ARM64 (Apple Silicon HVF / UTM / GRUB2 GPT) compilées en parallèle via GitHub Actions.",
@@ -643,7 +643,7 @@ window.TWILIGHT_I18N = {
 
       bentoBadgeCap: "OPTIMISÉ < 2 Gio",
       bentoCard4Title: "Images compactes &lt; 2 Gio",
-      bentoCard4Desc: "Chaque ISO et QCOW2 reste strictement sous la limite de 2 Gio de GitHub (1.69 Gio x86_64, 1.46 Gio ARM64 ISO, 1.75 Gio ARM64 QCOW2) avec <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code>.",
+      bentoCard4Desc: "Chaque ISO et QCOW2 reste strictement sous la limite de 2 Gio de GitHub (1.69 Gio x86_64, 1.45 Gio ARM64 ISO, 1.72 Gio ARM64 QCOW2) avec <code class=\"font-mono text-emerald-300\">ZRAM (zstd / lzo-rle)</code>.",
 
       bentoBadgeHygiene: "PROPRETÉ SYSTÈME",
       bentoCard5Title: "Cibles installées saines",
@@ -651,7 +651,7 @@ window.TWILIGHT_I18N = {
 
       pipeKicker: "Contrôle Qualité Automatisé",
       pipeTitle: "Pipeline de vérification en 4 étapes",
-      pipeSubtitle: "Cliquez ou survolez une étape pour inspecter les mesures validées pour Twilight OS v1.3.",
+      pipeSubtitle: "Cliquez ou survolez une étape pour inspecter les mesures validées pour Twilight OS v1.4.",
       pipePass: "VALIDÉ",
       pipeS1Tag: "ÉTAPE 01",
       pipeS1Title: "CI Parallèle GitHub Actions",
@@ -704,8 +704,8 @@ window.TWILIGHT_I18N = {
       specVmDispLabel: "Affichage VM",
       specRecVmDispVal: "VirtIO-GPU ou VMSVGA (accélération 3D activée)",
 
-      dlKicker: "Version officielle v1.3",
-      dlTitle: "Télécharger Twilight OS v1.3",
+      dlKicker: "Version officielle v1.4",
+      dlTitle: "Télécharger Twilight OS v1.4",
       dlSubtitle: "Choisissez votre architecture ci-dessous. Chaque image reste sous 2 Gio avec empreinte SHA-256 exacte.",
       dlPrimaryIsoTag: "ISO PRINCIPALE",
       dlX86Meta: "1.69 Gio (1,818,918,912 octets) • UEFI & BIOS hérité • x86_64",
@@ -715,13 +715,13 @@ window.TWILIGHT_I18N = {
       dlFlashLabel: "Gravure USB rapide (dd / Ventoy)",
       dlArmIsoTag: "ISO LIVE INSTALLABLE",
       dlArmIsoDesc: "ISO live GRUB2 UEFI AArch64 amorçable avec bureau KDE Plasma 6 et installeurs.",
-      dlArmIsoBtn: "Télécharger ISO ARM64 (1.46 Gio)",
+      dlArmIsoBtn: "Télécharger ISO ARM64 (1.45 Gio)",
       dlArmQcowTag: "VM PRÊTE À L'EMPLOI",
       dlArmQcowDesc: "Image disque pré-installée optimisée pour <strong class=\"text-white\">UTM</strong> &amp; <strong class=\"text-white\">QEMU HVF</strong> (<code class=\"font-mono text-sky-300\">accel=hvf</code>) sur Mac Apple Silicon.",
       dlQemuLabel: "Exemple QEMU HVF (macOS)",
-      dlArmQcowBtn: "Télécharger QCOW2 ARM64 (1.75 Gio)",
+      dlArmQcowBtn: "Télécharger QCOW2 ARM64 (1.72 Gio)",
       verifyTitle: "Vérifier l'intégrité SHA-256",
-      verifySubtitle: "Collez votre empreinte <code class=\"font-mono text-sky-300\">sha256sum</code> locale ou téléchargez <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a>.",
+      verifySubtitle: "Collez votre empreinte <code class=\"font-mono text-sky-300\">sha256sum</code> locale ou téléchargez <a href=\"https://github.com/ard-tube/twilight-os/releases/download/v1.4/SHA256SUMS.txt\" class=\"text-sky-300 underline hover:text-sky-200\">SHA256SUMS.txt</a>.",
       verifyPlaceholder: "Collez l'empreinte SHA-256 ici...",
       verifyAwaiting: "En attente",
       verifyNoMatch: "Aucune correspondance",
@@ -745,7 +745,7 @@ window.TWILIGHT_I18N = {
       contribArdaBadge: "Fait avec ❤️ par Arda Borulu",
       contribAntiRole: "INGÉNIEUR AUTONOME",
       contribAntiName: "Antigravity",
-      contribAntiDesc: "A corrigé le démarrage, GRUB, presets et installeurs, exécuté les tests QEMU UEFI/HVF, publié v1.3 et traduit le site.",
+      contribAntiDesc: "A corrigé le démarrage, GRUB, presets et installeurs, exécuté les tests QEMU UEFI/HVF, publié v1.4 et traduit le site.",
       contribAntiBadge: "Système, QA QEMU & Sortie",
       contribGeminiRole: "PARTENAIRE DESIGN IA",
       contribGeminiName: "Gemini",
@@ -759,7 +759,7 @@ window.TWILIGHT_I18N = {
 
       footerSub: "Arch Linux & KDE Plasma 6 Wayland — Fait avec ❤️ par <strong class=\"text-white\">Arda Borulu</strong>.",
       footerRepo: "Dépôt GitHub",
-      footerReleases: "Version v1.3",
+      footerReleases: "Version v1.4",
       footerActions: "Actions CI",
       footerArt: "Illustration : xyproto (CC0)",
       footerLicense: "GPL-3.0"
@@ -769,19 +769,19 @@ window.TWILIGHT_I18N = {
   bentoSpecs: {
     en: {
       x86: { boot: "systemd-boot UEFI / Syslinux", hw: "Intel & AMD64 PC", size: "1.69 GiB ISO" },
-      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.46 GiB ISO / 1.75 GiB VM" }
+      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.45 GiB ISO / 1.72 GiB VM" }
     },
     tr: {
       x86: { boot: "systemd-boot UEFI / Syslinux", hw: "Intel ve AMD64 PC", size: "1.69 GiB ISO" },
-      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.46 GiB ISO / 1.75 GiB VM" }
+      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.45 GiB ISO / 1.72 GiB VM" }
     },
     de: {
       x86: { boot: "systemd-boot UEFI / Syslinux", hw: "Intel & AMD64 PC", size: "1.69 GiB ISO" },
-      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.46 GiB ISO / 1.75 GiB VM" }
+      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.45 GiB ISO / 1.72 GiB VM" }
     },
     fr: {
       x86: { boot: "systemd-boot UEFI / Syslinux", hw: "PC Intel & AMD64", size: "1.69 Gio ISO" },
-      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.46 Gio ISO / 1.75 Gio VM" }
+      arm: { boot: "GRUB2 AArch64 UEFI + GPT", hw: "Apple Silicon / UTM", size: "1.45 Gio ISO / 1.72 Gio VM" }
     }
   },
 
@@ -798,7 +798,7 @@ window.TWILIGHT_I18N = {
         ]
       },
       {
-        tag: "STAGE 02 // v1.3 LIVE BOOT & CLI PROBE",
+        tag: "STAGE 02 // v1.4 LIVE BOOT & CLI PROBE",
         title: "Unassisted QEMU HVF & UEFI Live Verification",
         badge: "Plasma Wayland • TUI CLI Fixed",
         metrics: [
@@ -819,11 +819,11 @@ window.TWILIGHT_I18N = {
       },
       {
         tag: "STAGE 04 // RELEASE CHECKSUMS & HYGIENE",
-        title: "GitHub Release v1.3 & SHA256SUMS.txt Verification",
+        title: "GitHub Release v1.4 & SHA256SUMS.txt Verification",
         badge: "Exact Checksums Verified Locally",
         metrics: [
           { label: "X86_64 ISO", val: "1,818,918,912 B (< 2 GiB)" },
-          { label: "ARM64 ASSETS", val: "1.46 GiB ISO • 1.75 GiB QCOW2" },
+          { label: "ARM64 ASSETS", val: "1.45 GiB ISO • 1.72 GiB QCOW2" },
           { label: "HYGIENE", val: "apply-twilight-branding Patched" }
         ]
       }
@@ -840,7 +840,7 @@ window.TWILIGHT_I18N = {
         ]
       },
       {
-        tag: "AŞAMA 02 // v1.3 CANLI AÇILIŞ & CLI TESTİ",
+        tag: "AŞAMA 02 // v1.4 CANLI AÇILIŞ & CLI TESTİ",
         title: "Müdahalesiz QEMU HVF & UEFI Canlı Doğrulama",
         badge: "Plasma Wayland • TUI CLI Düzeltildi",
         metrics: [
@@ -861,11 +861,11 @@ window.TWILIGHT_I18N = {
       },
       {
         tag: "AŞAMA 04 // SÜRÜM DOĞRULAMA & TEMİZLİK",
-        title: "GitHub Release v1.3 & SHA256SUMS.txt Doğrulaması",
+        title: "GitHub Release v1.4 & SHA256SUMS.txt Doğrulaması",
         badge: "Özetler Yerel Olarak Doğrulandı",
         metrics: [
           { label: "X86_64 ISO", val: "1,818,918,912 Bayt (< 2 GiB)" },
-          { label: "ARM64 KALIP", val: "1.46 GiB ISO • 1.75 GiB QCOW2" },
+          { label: "ARM64 KALIP", val: "1.45 GiB ISO • 1.72 GiB QCOW2" },
           { label: "TEMİZLİK", val: "apply-twilight-branding Güncel" }
         ]
       }
@@ -882,7 +882,7 @@ window.TWILIGHT_I18N = {
         ]
       },
       {
-        tag: "STUFE 02 // v1.3 LIVE-BOOT & CLI-TEST",
+        tag: "STUFE 02 // v1.4 LIVE-BOOT & CLI-TEST",
         title: "Unbeaufsichtigter QEMU-HVF- & UEFI-Test",
         badge: "Plasma Wayland • TUI CLI behoben",
         metrics: [
@@ -903,11 +903,11 @@ window.TWILIGHT_I18N = {
       },
       {
         tag: "STUFE 04 // RELEASE-CHECKSUMS & HYGIENE",
-        title: "GitHub Release v1.3 & SHA256SUMS.txt Prüfung",
+        title: "GitHub Release v1.4 & SHA256SUMS.txt Prüfung",
         badge: "Prüfsummen lokal verifiziert",
         metrics: [
           { label: "X86_64 ISO", val: "1,818,918,912 B (< 2 GiB)" },
-          { label: "ARM64 ASSETS", val: "1.46 GiB ISO • 1.75 GiB QCOW2" },
+          { label: "ARM64 ASSETS", val: "1.45 GiB ISO • 1.72 GiB QCOW2" },
           { label: "HYGIENE", val: "apply-twilight-branding Fix" }
         ]
       }
@@ -924,7 +924,7 @@ window.TWILIGHT_I18N = {
         ]
       },
       {
-        tag: "ÉTAPE 02 // SONDE LIVE v1.3 & CLI",
+        tag: "ÉTAPE 02 // SONDE LIVE v1.4 & CLI",
         title: "Vérification Live QEMU HVF & UEFI sans assistance",
         badge: "Plasma Wayland • TUI CLI corrigé",
         metrics: [
@@ -945,11 +945,11 @@ window.TWILIGHT_I18N = {
       },
       {
         tag: "ÉTAPE 04 // SOMMES SHA & PROPRETÉ",
-        title: "Release v1.3 & vérification SHA256SUMS.txt",
+        title: "Release v1.4 & vérification SHA256SUMS.txt",
         badge: "Sommes exactes vérifiées",
         metrics: [
           { label: "ISO X86_64", val: "1,818,918,912 o (< 2 Gio)" },
-          { label: "IMAGES ARM64", val: "1.46 Gio ISO • 1.75 Gio QCOW2" },
+          { label: "IMAGES ARM64", val: "1.45 Gio ISO • 1.72 Gio QCOW2" },
           { label: "PROPRETÉ", val: "apply-twilight-branding corrigé" }
         ]
       }
@@ -1023,15 +1023,15 @@ window.TWILIGHT_I18N = {
     en: {
       dd: {
         title: "Write Bootable USB with dd (Linux & macOS)",
-        subtitle: "Recommended zero-dependency method for flashing twilight-os-v1.3-x86.iso directly to any 4 GiB+ USB drive.",
+        subtitle: "Recommended zero-dependency method for flashing twilight-os-v1.4-x86.iso directly to any 4 GiB+ USB drive.",
         steps: [
-          "Verify your ISO SHA-256 checksum matches f3a7b079...0da62d.",
+          "Verify your ISO SHA-256 checksum matches 4dd2b5b1...437714.",
           "Identify your USB device cleanly (e.g. /dev/sdb on Linux or /dev/disk4 on macOS) and unmount every partition on it.",
           "Flash the ISO block-for-block and sync buffers before unplugging."
         ],
         blocks: [
-          { label: "Linux (replace /dev/sdX with your USB disk)", cmd: "sudo dd bs=4M if=twilight-os-v1.3-x86.iso of=/dev/sdX status=progress oflag=sync" },
-          { label: "macOS (replace diskN with your external USB identifier)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.3-x86.iso of=/dev/rdiskN status=progress" }
+          { label: "Linux (replace /dev/sdX with your USB disk)", cmd: "sudo dd bs=4M if=twilight-os-v1.4-x86.iso of=/dev/sdX status=progress oflag=sync" },
+          { label: "macOS (replace diskN with your external USB identifier)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.4-x86.iso of=/dev/rdiskN status=progress" }
         ],
         note: "Double-check your target disk letter/number with lsblk (Linux) or diskutil list external (macOS) before running dd."
       },
@@ -1040,11 +1040,11 @@ window.TWILIGHT_I18N = {
         subtitle: "Ideal when you want one USB drive holding multiple bootable ISOs in both UEFI and Legacy BIOS mode.",
         steps: [
           "Format your USB stick once using Ventoy (GPT partition style recommended for UEFI + BIOS compatibility).",
-          "Download twilight-os-v1.3-x86.iso (1.69 GiB) and verify SHA-256.",
-          "Copy twilight-os-v1.3-x86.iso directly onto the Ventoy data partition — no extraction or splitting needed.",
+          "Download twilight-os-v1.4-x86.iso (1.69 GiB) and verify SHA-256.",
+          "Copy twilight-os-v1.4-x86.iso directly onto the Ventoy data partition — no extraction or splitting needed.",
           "Reboot, open your motherboard boot menu (F11 / F12 / Del), select Ventoy, and choose Normal Boot (or GRUB2 mode if prompted)."
         ],
-        blocks: [{ label: "Verify checksum on the copied Ventoy ISO", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.3-x86.iso" }],
+        blocks: [{ label: "Verify checksum on the copied Ventoy ISO", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.4-x86.iso" }],
         note: "If booting on strict UEFI hardware with Secure Boot enabled, disable Secure Boot in BIOS firmware first."
       },
       rufus: {
@@ -1052,24 +1052,24 @@ window.TWILIGHT_I18N = {
         subtitle: "Fast Windows flashing for both UEFI GPT systems and older Legacy MBR PCs.",
         steps: [
           "Open Rufus and plug in your 4 GiB+ USB flash drive.",
-          "Click SELECT and pick twilight-os-v1.3-x86.iso.",
+          "Click SELECT and pick twilight-os-v1.4-x86.iso.",
           "Leave Partition scheme on GPT (or select MBR for older Legacy BIOS-only machines).",
           "Click START — when Rufus asks between ISO Image mode and DD Image mode, choose DD Image mode for clean Archiso compatibility."
         ],
-        blocks: [{ label: "Verify SHA-256 in Windows PowerShell before flashing", cmd: "Get-FileHash .\\twilight-os-v1.3-x86.iso -Algorithm SHA256" }],
+        blocks: [{ label: "Verify SHA-256 in Windows PowerShell before flashing", cmd: "Get-FileHash .\\twilight-os-v1.4-x86.iso -Algorithm SHA256" }],
         note: "Rufus DD Image mode ensures identical raw partition/EFI layout matching Linux dd."
       },
       utm: {
         title: "Run Native ARM64 on Apple Silicon with UTM",
         subtitle: "Run Twilight OS at near-native hypervisor speed on M1 / M2 / M3 / M4 Macs.",
         steps: [
-          "Download twilight-os-v1.3-arm.qcow2 (instant desktop boot) or twilight-os-v1.3-arm.iso (live installer).",
+          "Download twilight-os-v1.4-arm.qcow2 (instant desktop boot) or twilight-os-v1.4-arm.iso (live installer).",
           "Open UTM -> '+' -> Virtualize -> Linux.",
           "Allocate at least 4096 MiB RAM and 4 CPU cores, enable VirtIO-GPU display (QEMU ARM64 backend), and attach the QCOW2 disk or ISO.",
           "For QCOW2, set the disk interface to VirtIO; live session auto-logs into liveuser with passwordless sudo."
         ],
-        blocks: [{ label: "Verify ARM64 QCOW2 hash on macOS", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.3-arm.qcow2" }],
-        note: "Need a fresh disk install inside UTM? Boot twilight-os-v1.3-arm.iso alongside a blank 25 GiB VirtIO disk and run twilight-installer-gui or sudo twilight-installer-cli."
+        blocks: [{ label: "Verify ARM64 QCOW2 hash on macOS", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.4-arm.qcow2" }],
+        note: "Need a fresh disk install inside UTM? Boot twilight-os-v1.4-arm.iso alongside a blank 25 GiB VirtIO disk and run twilight-installer-gui or sudo twilight-installer-cli."
       },
       qemu: {
         title: "Boot Directly via QEMU CLI (UEFI)",
@@ -1080,8 +1080,8 @@ window.TWILIGHT_I18N = {
           "Serial output on both ISOs supports -serial stdio for headless or CLI installs."
         ],
         blocks: [
-          { label: "ARM64 QCOW2 on Apple Silicon (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.3-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
-          { label: "x86_64 Live ISO (Linux KVM or macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.3-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
+          { label: "ARM64 QCOW2 on Apple Silicon (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.4-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
+          { label: "x86_64 Live ISO (Linux KVM or macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.4-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
         ],
         note: "On Linux QEMU replace OVMF path if needed (e.g. /usr/share/OVMF/OVMF_CODE.fd); on Apple Silicon macOS use /opt/homebrew/share/qemu/edk2-x86_64-code.fd."
       }
@@ -1089,15 +1089,15 @@ window.TWILIGHT_I18N = {
     tr: {
       dd: {
         title: "dd ile Önyüklenebilir USB Yazdır (Linux ve macOS)",
-        subtitle: "twilight-os-v1.3-x86.iso dosyasını doğrudan 4 GiB+ USB belleğe yazdırmanın en güvenilir yolu.",
+        subtitle: "twilight-os-v1.4-x86.iso dosyasını doğrudan 4 GiB+ USB belleğe yazdırmanın en güvenilir yolu.",
         steps: [
-          "ISO dosyanızın SHA-256 özetinin f3a7b079...0da62d ile eşleştiğini doğrulayın.",
+          "ISO dosyanızın SHA-256 özetinin 4dd2b5b1...437714 ile eşleştiğini doğrulayın.",
           "USB aygıtınızı belirleyin (ör. Linux'ta /dev/sdb, macOS'ta /dev/disk4) ve bölümlerin bağını kaldırın.",
           "Kalıbı blok blok yazdırın ve belleği çıkarmadan önce önbelleği diske eşitleyin."
         ],
         blocks: [
-          { label: "Linux (/dev/sdX kısmını USB diskinizle değiştirin)", cmd: "sudo dd bs=4M if=twilight-os-v1.3-x86.iso of=/dev/sdX status=progress oflag=sync" },
-          { label: "macOS (diskN kısmını harici USB numarasıyla değiştirin)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.3-x86.iso of=/dev/rdiskN status=progress" }
+          { label: "Linux (/dev/sdX kısmını USB diskinizle değiştirin)", cmd: "sudo dd bs=4M if=twilight-os-v1.4-x86.iso of=/dev/sdX status=progress oflag=sync" },
+          { label: "macOS (diskN kısmını harici USB numarasıyla değiştirin)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.4-x86.iso of=/dev/rdiskN status=progress" }
         ],
         note: "dd komutunu çalıştırmadan önce hedef disk adını lsblk (Linux) veya diskutil list external (macOS) ile kontrol edin."
       },
@@ -1106,11 +1106,11 @@ window.TWILIGHT_I18N = {
         subtitle: "Tek USB bellek içinde UEFI ve Legacy BIOS uyumlu birden fazla ISO taşımak için idealdir.",
         steps: [
           "USB belleğinizi Ventoy ile biçimlendirin (UEFI + BIOS için GPT önerilir).",
-          "twilight-os-v1.3-x86.iso (1.69 GiB) dosyasını indirip SHA-256 kontrolü yapın.",
+          "twilight-os-v1.4-x86.iso (1.69 GiB) dosyasını indirip SHA-256 kontrolü yapın.",
           "ISO dosyasını doğrudan Ventoy veri bölümüne kopyalayın — arşiv açma gerekmez.",
           "Bilgisayarı başlatıp önyükleme menüsünden (F11 / F12 / Del) Ventoy -> Normal Boot seçin."
         ],
-        blocks: [{ label: "Ventoy üzerine kopyalanan ISO özetini doğrula", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.3-x86.iso" }],
+        blocks: [{ label: "Ventoy üzerine kopyalanan ISO özetini doğrula", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.4-x86.iso" }],
         note: "Secure Boot açık UEFI sistemlerde önyükleme yapmadan önce BIOS ayarlarından Secure Boot seçeneğini kapatın."
       },
       rufus: {
@@ -1118,24 +1118,24 @@ window.TWILIGHT_I18N = {
         subtitle: "UEFI GPT ve eski Legacy MBR bilgisayarlar için hızlı Windows yazımı.",
         steps: [
           "Rufus'u açın ve en az 4 GiB boyutunda USB bellek takın.",
-          "SEÇ düğmesiyle twilight-os-v1.3-x86.iso dosyasını gösterin.",
+          "SEÇ düğmesiyle twilight-os-v1.4-x86.iso dosyasını gösterin.",
           "Bölüm düzenini GPT bırakın (yalnızca Legacy BIOS makineler için MBR seçin).",
           "BAŞLAT dediğinizde Rufus sorarsa tam Archiso uyumu için DD Yansıma modunu seçin."
         ],
-        blocks: [{ label: "Yazdırmadan önce Windows PowerShell ile SHA-256 kontrolü", cmd: "Get-FileHash .\\twilight-os-v1.3-x86.iso -Algorithm SHA256" }],
+        blocks: [{ label: "Yazdırmadan önce Windows PowerShell ile SHA-256 kontrolü", cmd: "Get-FileHash .\\twilight-os-v1.4-x86.iso -Algorithm SHA256" }],
         note: "Rufus DD Yansıma modu, Linux dd komutuyla birebir aynı ham EFI yapısını üretir."
       },
       utm: {
         title: "UTM ile Apple Silicon Üzerinde Yerel ARM64",
         subtitle: "M1 / M2 / M3 / M4 Mac bilgisayarlarda donanım hızlandırmalı Twilight OS çalıştırın.",
         steps: [
-          "twilight-os-v1.3-arm.qcow2 (hazır kurulu) veya twilight-os-v1.3-arm.iso (canlı kurucu) indirin.",
+          "twilight-os-v1.4-arm.qcow2 (hazır kurulu) veya twilight-os-v1.4-arm.iso (canlı kurucu) indirin.",
           "UTM -> '+' -> Virtualize -> Linux adımlarını seçin.",
           "En az 4096 MiB RAM, 4 vCPU, VirtIO-GPU ekran ve QCOW2/ISO sürücüsünü ekleyin.",
           "QCOW2 için disk arayüzünü VirtIO yapın; canlı oturum şifresiz sudo yetkili liveuser ile açılır."
         ],
-        blocks: [{ label: "macOS'ta ARM64 QCOW2 doğrulaması", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.3-arm.qcow2" }],
-        note: "UTM içinde sıfırdan kurulum denemek isterseniz twilight-os-v1.3-arm.iso ile 25 GiB boş VirtIO disk bağlayıp twilight-installer-gui veya sudo twilight-installer-cli çalıştırın."
+        blocks: [{ label: "macOS'ta ARM64 QCOW2 doğrulaması", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.4-arm.qcow2" }],
+        note: "UTM içinde sıfırdan kurulum denemek isterseniz twilight-os-v1.4-arm.iso ile 25 GiB boş VirtIO disk bağlayıp twilight-installer-gui veya sudo twilight-installer-cli çalıştırın."
       },
       qemu: {
         title: "QEMU CLI ile Doğrudan UEFI Başlatma",
@@ -1146,8 +1146,8 @@ window.TWILIGHT_I18N = {
           "Her iki ISO da CLI kurulumlar için -serial stdio seri konsol çıktısını destekler."
         ],
         blocks: [
-          { label: "Apple Silicon'da ARM64 QCOW2 (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.3-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
-          { label: "x86_64 Canlı ISO (Linux KVM veya macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.3-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
+          { label: "Apple Silicon'da ARM64 QCOW2 (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.4-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
+          { label: "x86_64 Canlı ISO (Linux KVM veya macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.4-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
         ],
         note: "Linux'ta OVMF dosya yolu dağıtıma göre değişebilir; Apple Silicon macOS'ta /opt/homebrew/share/qemu/edk2-x86_64-code.fd kullanın."
       }
@@ -1155,15 +1155,15 @@ window.TWILIGHT_I18N = {
     de: {
       dd: {
         title: "Bootfähigen USB-Stick mit dd schreiben (Linux & macOS)",
-        subtitle: "Empfohlene Methode ohne Zusatztools für twilight-os-v1.3-x86.iso auf 4 GiB+ USB-Sticks.",
+        subtitle: "Empfohlene Methode ohne Zusatztools für twilight-os-v1.4-x86.iso auf 4 GiB+ USB-Sticks.",
         steps: [
-          "Prüfen Sie, ob Ihre SHA-256-Summe mit f3a7b079...0da62d übereinstimmt.",
+          "Prüfen Sie, ob Ihre SHA-256-Summe mit 4dd2b5b1...437714 übereinstimmt.",
           "Ermitteln Sie Ihr USB-Gerät exakt (z. B. /dev/sdb unter Linux oder /dev/disk4 unter macOS) und hängen Sie Partitionen aus.",
           "Schreiben Sie das Image blockweise und synchronisieren Sie die Puffer vor dem Abziehen."
         ],
         blocks: [
-          { label: "Linux (/dev/sdX durch Ihr USB-Gerät ersetzen)", cmd: "sudo dd bs=4M if=twilight-os-v1.3-x86.iso of=/dev/sdX status=progress oflag=sync" },
-          { label: "macOS (diskN durch Ihre externe USB-Disk ersetzen)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.3-x86.iso of=/dev/rdiskN status=progress" }
+          { label: "Linux (/dev/sdX durch Ihr USB-Gerät ersetzen)", cmd: "sudo dd bs=4M if=twilight-os-v1.4-x86.iso of=/dev/sdX status=progress oflag=sync" },
+          { label: "macOS (diskN durch Ihre externe USB-Disk ersetzen)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.4-x86.iso of=/dev/rdiskN status=progress" }
         ],
         note: "Kontrollieren Sie den Gerätenamen vorher unbedingt mit lsblk (Linux) bzw. diskutil list external (macOS)."
       },
@@ -1172,11 +1172,11 @@ window.TWILIGHT_I18N = {
         subtitle: "Ideal für mehrere bootfähige ISOs auf einem USB-Stick im UEFI- und Legacy-BIOS-Modus.",
         steps: [
           "Bereiten Sie den Stick einmalig mit Ventoy vor (GPT für UEFI + BIOS empfohlen).",
-          "Laden Sie twilight-os-v1.3-x86.iso (1.69 GiB) und prüfen Sie die SHA-256-Summe.",
+          "Laden Sie twilight-os-v1.4-x86.iso (1.69 GiB) und prüfen Sie die SHA-256-Summe.",
           "Kopieren Sie die ISO direkt auf die Ventoy-Datenpartition — ohne Entpacken.",
           "Starten Sie über das Bootmenü (F11 / F12 / Entf) -> Ventoy -> Normal Boot."
         ],
-        blocks: [{ label: "Prüfsumme der kopierten Ventoy-ISO testen", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.3-x86.iso" }],
+        blocks: [{ label: "Prüfsumme der kopierten Ventoy-ISO testen", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.4-x86.iso" }],
         note: "Deaktivieren Sie bei strenger UEFI-Hardware ggf. Secure Boot im BIOS."
       },
       rufus: {
@@ -1184,24 +1184,24 @@ window.TWILIGHT_I18N = {
         subtitle: "Schnelles Schreiben unter Windows für UEFI-GPT und ältere Legacy-MBR-Rechner.",
         steps: [
           "Öffnen Sie Rufus mit einem eingesteckten 4 GiB+ USB-Stick.",
-          "Wählen Sie über AUSWÄHLEN die Datei twilight-os-v1.3-x86.iso.",
+          "Wählen Sie über AUSWÄHLEN die Datei twilight-os-v1.4-x86.iso.",
           "Belassen Sie das Schema auf GPT (oder MBR für reine Legacy-BIOS-PCs).",
           "Wählen Sie nach Klick auf START bei Nachfrage den DD-Abbildmodus für volle Archiso-Kompatibilität."
         ],
-        blocks: [{ label: "SHA-256 vorab in Windows PowerShell prüfen", cmd: "Get-FileHash .\\twilight-os-v1.3-x86.iso -Algorithm SHA256" }],
+        blocks: [{ label: "SHA-256 vorab in Windows PowerShell prüfen", cmd: "Get-FileHash .\\twilight-os-v1.4-x86.iso -Algorithm SHA256" }],
         note: "Der DD-Abbildmodus von Rufus entspricht exakt der Partitionierung von dd unter Linux."
       },
       utm: {
         title: "Natives ARM64 auf Apple Silicon mit UTM",
         subtitle: "Twilight OS mit Hypervisor-Speed auf M1 / M2 / M3 / M4 Macs ausführen.",
         steps: [
-          "Laden Sie twilight-os-v1.3-arm.qcow2 oder twilight-os-v1.3-arm.iso.",
+          "Laden Sie twilight-os-v1.4-arm.qcow2 oder twilight-os-v1.4-arm.iso.",
           "In UTM '+' -> Virtualisieren -> Linux wählen.",
           "Mindestens 4096 MiB RAM, 4 Kerne, VirtIO-GPU sowie QCOW2 oder ISO zuweisen.",
           "Für QCOW2 Schnittstelle auf VirtIO setzen; liveuser meldet sich automatisch mit passwortlosem sudo an."
         ],
-        blocks: [{ label: "ARM64-QCOW2-Prüfsumme unter macOS prüfen", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.3-arm.qcow2" }],
-        note: "Für eine Neuinstallation in UTM starten Sie twilight-os-v1.3-arm.iso samt einer leeren 25-GiB-VirtIO-Disk."
+        blocks: [{ label: "ARM64-QCOW2-Prüfsumme unter macOS prüfen", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.4-arm.qcow2" }],
+        note: "Für eine Neuinstallation in UTM starten Sie twilight-os-v1.4-arm.iso samt einer leeren 25-GiB-VirtIO-Disk."
       },
       qemu: {
         title: "Direktstart per QEMU CLI (UEFI)",
@@ -1212,8 +1212,8 @@ window.TWILIGHT_I18N = {
           "Beide ISOs unterstützen -serial stdio für Headless- oder CLI-Installationen."
         ],
         blocks: [
-          { label: "ARM64 QCOW2 auf Apple Silicon (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.3-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
-          { label: "x86_64 Live-ISO (Linux KVM oder macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.3-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
+          { label: "ARM64 QCOW2 auf Apple Silicon (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.4-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
+          { label: "x86_64 Live-ISO (Linux KVM oder macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.4-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
         ],
         note: "Passen Sie unter Linux ggf. den OVMF-Pfad an; auf Apple Silicon macOS liegt OVMF unter /opt/homebrew/share/qemu/edk2-x86_64-code.fd."
       }
@@ -1221,15 +1221,15 @@ window.TWILIGHT_I18N = {
     fr: {
       dd: {
         title: "Créer une clé USB amorçable avec dd (Linux & macOS)",
-        subtitle: "Méthode recommandée sans outil tiers pour écrire twilight-os-v1.3-x86.iso sur une clé USB 4 Gio+.",
+        subtitle: "Méthode recommandée sans outil tiers pour écrire twilight-os-v1.4-x86.iso sur une clé USB 4 Gio+.",
         steps: [
-          "Vérifiez que la somme SHA-256 correspond à f3a7b079...0da62d.",
+          "Vérifiez que la somme SHA-256 correspond à 4dd2b5b1...437714.",
           "Identifiez exactement votre clé USB (/dev/sdb sous Linux ou /dev/disk4 sous macOS) et démontez ses partitions.",
           "Écrivez bloc par bloc puis synchronisez avant de débrancher."
         ],
         blocks: [
-          { label: "Linux (remplacez /dev/sdX par votre clé USB)", cmd: "sudo dd bs=4M if=twilight-os-v1.3-x86.iso of=/dev/sdX status=progress oflag=sync" },
-          { label: "macOS (remplacez diskN par votre disque externe)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.3-x86.iso of=/dev/rdiskN status=progress" }
+          { label: "Linux (remplacez /dev/sdX par votre clé USB)", cmd: "sudo dd bs=4M if=twilight-os-v1.4-x86.iso of=/dev/sdX status=progress oflag=sync" },
+          { label: "macOS (remplacez diskN par votre disque externe)", cmd: "diskutil unmountDisk /dev/diskN && sudo dd bs=4m if=twilight-os-v1.4-x86.iso of=/dev/rdiskN status=progress" }
         ],
         note: "Contrôlez toujours le disque cible avec lsblk (Linux) ou diskutil list external (macOS) avant d'exécuter dd."
       },
@@ -1238,11 +1238,11 @@ window.TWILIGHT_I18N = {
         subtitle: "Idéal pour réunir plusieurs ISO sur une clé USB en mode UEFI et BIOS hérité.",
         steps: [
           "Formatez votre clé avec Ventoy (schéma GPT conseillé).",
-          "Téléchargez twilight-os-v1.3-x86.iso (1.69 Gio) et contrôlez le SHA-256.",
-          "Copiez directement twilight-os-v1.3-x86.iso sur la partition Ventoy sans extraction.",
+          "Téléchargez twilight-os-v1.4-x86.iso (1.69 Gio) et contrôlez le SHA-256.",
+          "Copiez directement twilight-os-v1.4-x86.iso sur la partition Ventoy sans extraction.",
           "Redémarrez, ouvrez le menu de démarrage (F11 / F12 / Suppr) et choisissez Ventoy -> Normal Boot."
         ],
-        blocks: [{ label: "Vérifier l'ISO copiée sur Ventoy", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.3-x86.iso" }],
+        blocks: [{ label: "Vérifier l'ISO copiée sur Ventoy", cmd: "sha256sum /mnt/Ventoy/twilight-os-v1.4-x86.iso" }],
         note: "Sur matériel UEFI strict, désactivez Secure Boot dans le micrologiciel."
       },
       rufus: {
@@ -1250,24 +1250,24 @@ window.TWILIGHT_I18N = {
         subtitle: "Flash rapide sous Windows pour systèmes UEFI GPT et anciens PC BIOS MBR.",
         steps: [
           "Ouvrez Rufus avec une clé USB de 4 Gio ou plus.",
-          "Sélectionnez twilight-os-v1.3-x86.iso.",
+          "Sélectionnez twilight-os-v1.4-x86.iso.",
           "Laissez GPT (ou MBR pour anciens PC BIOS uniquement).",
           "Cliquez sur DÉMARRER et choisissez le mode Image DD lorsque Rufus le propose."
         ],
-        blocks: [{ label: "Vérifier le SHA-256 dans Windows PowerShell", cmd: "Get-FileHash .\\twilight-os-v1.3-x86.iso -Algorithm SHA256" }],
+        blocks: [{ label: "Vérifier le SHA-256 dans Windows PowerShell", cmd: "Get-FileHash .\\twilight-os-v1.4-x86.iso -Algorithm SHA256" }],
         note: "Le mode Image DD de Rufus garantit un schéma de partitions identique à dd sous Linux."
       },
       utm: {
         title: "Exécuter ARM64 natif sur Apple Silicon avec UTM",
         subtitle: "Profitez de Twilight OS à vitesse quasi native sur Mac M1 / M2 / M3 / M4.",
         steps: [
-          "Téléchargez twilight-os-v1.3-arm.qcow2 ou twilight-os-v1.3-arm.iso.",
+          "Téléchargez twilight-os-v1.4-arm.qcow2 ou twilight-os-v1.4-arm.iso.",
           "Dans UTM, cliquez sur '+' -> Virtualiser -> Linux.",
           "Allouez au moins 4096 Mio RAM, 4 vCPU, VirtIO-GPU et attachez le disque ou l'ISO.",
           "Pour QCOW2, réglez l'interface disque sur VirtIO ; la session ouvre liveuser avec sudo sans mot de passe."
         ],
-        blocks: [{ label: "Vérifier l'empreinte QCOW2 ARM64 sur macOS", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.3-arm.qcow2" }],
-        note: "Pour tester une installation complète dans UTM, démarrez twilight-os-v1.3-arm.iso avec un disque VirtIO vierge de 25 Gio."
+        blocks: [{ label: "Vérifier l'empreinte QCOW2 ARM64 sur macOS", cmd: "shasum -a 256 ~/Downloads/twilight-os-v1.4-arm.qcow2" }],
+        note: "Pour tester une installation complète dans UTM, démarrez twilight-os-v1.4-arm.iso avec un disque VirtIO vierge de 25 Gio."
       },
       qemu: {
         title: "Lancer directement via QEMU CLI (UEFI)",
@@ -1278,8 +1278,8 @@ window.TWILIGHT_I18N = {
           "Les deux ISO prennent en charge -serial stdio pour les installations CLI."
         ],
         blocks: [
-          { label: "ARM64 QCOW2 sur Apple Silicon (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.3-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
-          { label: "ISO Live x86_64 (Linux KVM ou macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.3-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
+          { label: "ARM64 QCOW2 sur Apple Silicon (macOS Homebrew QEMU + HVF)", cmd: "cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.4-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" },
+          { label: "ISO Live x86_64 (Linux KVM ou macOS QEMU UEFI)", cmd: "qemu-img create -f qcow2 twilight-disk.qcow2 25G && qemu-system-x86_64 -machine q35 -cpu max -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -device virtio-vga -cdrom twilight-os-v1.4-x86.iso -drive file=twilight-disk.qcow2,if=virtio,format=qcow2 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" }
         ],
         note: "Sous Linux adaptez le chemin OVMF si besoin ; sous macOS Apple Silicon utilisez /opt/homebrew/share/qemu/edk2-x86_64-code.fd."
       }
