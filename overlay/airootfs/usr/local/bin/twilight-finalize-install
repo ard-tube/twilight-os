@@ -14,7 +14,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 CONF_FILE="/tmp/twilight-install.conf"
-MOUNT_POINT="/mnt/twilight-target"
+MOUNT_POINT=$(mktemp -d /run/twilight-finalize.XXXXXX 2>/dev/null || echo "/run/twilight-target.$$")
 NEED_UMOUNT=0
 ARCH=$(uname -m)
 
@@ -45,8 +45,8 @@ else
     TARGET_DISK=""
     if [[ -n "${1:-}" && -b "$1" ]]; then
         TARGET_DISK="$1"
-    elif [[ -f "$CONF_FILE" ]]; then
-        TARGET_DISK=$(python3 -c "import json; print(json.load(open('$CONF_FILE')).get('disk',''))" 2>/dev/null || true)
+    elif [[ -f "$CONF_FILE" && ! -L "$CONF_FILE" ]]; then
+        TARGET_DISK=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1])).get('disk',''))" "$CONF_FILE" 2>/dev/null || true)
     fi
 
     if [[ -n "$TARGET_DISK" && -b "$TARGET_DISK" ]]; then
@@ -121,7 +121,11 @@ fi
 for f in \
     /usr/share/sddm/themes/breeze/theme.conf.user \
     /etc/sddm.conf.d/10-twilight.conf \
+    /etc/systemd/system-preset/00-twilight.preset \
+    /etc/nftables.conf \
+    /etc/sysctl.d/99-twilight-hardening.conf \
     /etc/xdg/kdeglobals \
+    /etc/xdg/kcm-about-distrorc \
     /etc/xdg/kscreenlockerrc \
     /etc/xdg/autostart/twilight-wallpaper.desktop \
     /usr/local/bin/twilight-wallpaper-init \
@@ -135,6 +139,7 @@ for f in \
     fi
 done
 chmod 755 "$TARGET/usr/local/bin/apply-twilight-branding" "$TARGET/usr/local/bin/twilight-wallpaper-init" 2>/dev/null || true
+chmod 644 "$TARGET/etc/nftables.conf" "$TARGET/etc/sysctl.d/99-twilight-hardening.conf" "$TARGET/etc/xdg/kcm-about-distrorc" 2>/dev/null || true
 
 # Ensure no live-only files end up on target
 rm -f \
@@ -159,6 +164,7 @@ if [[ -d "$TARGET/home" ]]; then
             rm -f "$userdir/.config/plasma-org.kde.plasma.desktop-appletsrc"
             cp -a "$TARGET/etc/skel/." "$userdir/" 2>/dev/null || true
             arch-chroot "$TARGET" chown -R "$username:$username" "/home/$username" 2>/dev/null || true
+            chmod 750 "$userdir" 2>/dev/null || true
         fi
     done
 fi
@@ -167,17 +173,17 @@ fi
 ENABLE_MULTILIB="yes"
 ENABLE_FLATPAK="yes"
 PKGS=()
-if [[ -f "$CONF_FILE" ]]; then
-    ENABLE_MULTILIB=$(python3 -c "import json; print('yes' if json.load(open('$CONF_FILE')).get('multilib', True) else 'no')" 2>/dev/null || echo "yes")
-    ENABLE_FLATPAK=$(python3 -c "import json; print('yes' if json.load(open('$CONF_FILE')).get('flatpak', True) else 'no')" 2>/dev/null || echo "yes")
+if [[ -f "$CONF_FILE" && ! -L "$CONF_FILE" ]]; then
+    ENABLE_MULTILIB=$(python3 -c "import json, sys; print('yes' if json.load(open(sys.argv[1])).get('multilib', True) else 'no')" "$CONF_FILE" 2>/dev/null || echo "yes")
+    ENABLE_FLATPAK=$(python3 -c "import json, sys; print('yes' if json.load(open(sys.argv[1])).get('flatpak', True) else 'no')" "$CONF_FILE" 2>/dev/null || echo "yes")
     while IFS= read -r pkg; do
         [[ -n "$pkg" ]] && PKGS+=("$pkg")
-    done < <(python3 -c "import json; print('\n'.join(p for p in json.load(open('$CONF_FILE')).get('packages', []) if '.' not in p))" 2>/dev/null || true)
+    done < <(python3 -c "import json, sys; print('\n'.join(p for p in json.load(open(sys.argv[1])).get('packages', []) if '.' not in p))" "$CONF_FILE" 2>/dev/null || true)
     while IFS= read -r drv_pkg; do
         [[ -n "$drv_pkg" ]] && PKGS+=("$drv_pkg")
     done < <(python3 -c "
-import json
-conf = json.load(open('$CONF_FILE'))
+import json, sys
+conf = json.load(open(sys.argv[1]))
 dmap = {
     'nvidia': ['nvidia-open', 'nvidia-utils', 'nvidia-settings', 'nvidia-prime'],
     'amd': ['mesa', 'vulkan-radeon', 'xf86-video-amdgpu'],
@@ -186,7 +192,7 @@ dmap = {
 for d in conf.get('drivers', []):
     for p in dmap.get(d, []):
         print(p)
-" 2>/dev/null || true)
+" "$CONF_FILE" 2>/dev/null || true)
 fi
 
 if [[ "$ARCH" == "x86_64" && "$ENABLE_MULTILIB" == "yes" && -f "$TARGET/etc/pacman.conf" ]]; then
@@ -214,8 +220,9 @@ if [[ "$ENABLE_FLATPAK" == "yes" ]]; then
 fi
 
 arch-chroot "$TARGET" /usr/local/bin/apply-twilight-branding || true
-arch-chroot "$TARGET" systemctl disable plasma-login-manager.service 2>/dev/null || true
+arch-chroot "$TARGET" systemctl disable plasma-login-manager.service sshd.service sshd.socket 2>/dev/null || true
 arch-chroot "$TARGET" systemctl enable --force sddm.service NetworkManager.service systemd-timesyncd.service 2>/dev/null || true
+arch-chroot "$TARGET" systemctl enable nftables.service 2>/dev/null || true
 arch-chroot "$TARGET" systemctl set-default graphical.target 2>/dev/null || true
 
 log_success "Twilight OS customization finalized!"

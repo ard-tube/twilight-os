@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Twilight OS ARM64 (AArch64) Builder — v1.2
+# Twilight OS ARM64 (AArch64) Builder — v1.4
 # Builds a bootable UEFI live ISO and a pre-configured QCOW2 disk image for:
 #   - UTM (Apple Silicon M1/M2/M3/M4)
 #   - VMware Fusion (Apple Silicon)
@@ -15,9 +15,9 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-RAW_VER="${1:-${TWILIGHT_VERSION:-v1.3}}"
+RAW_VER="${1:-${TWILIGHT_VERSION:-v1.4}}"
 if [[ -z "$RAW_VER" || "$RAW_VER" == "main" ]]; then
-    VERSION="v1.3"
+    VERSION="v1.4"
 else
     VERSION="${RAW_VER//\//-}"
 fi
@@ -180,6 +180,7 @@ PKGS=(
     pipewire-alsa
     wireplumber
     networkmanager
+    nftables
     sudo
     nano
     htop
@@ -210,7 +211,7 @@ log_info "Deploying Twilight OS overlay, branding, and configs..."
 
 if [[ -d "overlay/airootfs" ]]; then
     cp -r overlay/airootfs/. "$ROOTFS/"
-    find "$ROOTFS" -name '.DS_Store' -delete
+    find "$ROOTFS" \( -name '.DS_Store' -o -name '*.pyc' -o -name '__pycache__' \) -exec rm -rf {} + 2>/dev/null || true
     chmod +x "$ROOTFS"/usr/local/bin/* 2>/dev/null || true
     chmod +x "$ROOTFS"/usr/local/lib/twilight/* 2>/dev/null || true
 fi
@@ -239,7 +240,14 @@ run_in_chroot id liveuser
 
 mkdir -p "$ROOTFS/etc/sudoers.d"
 echo 'liveuser ALL=(ALL:ALL) NOPASSWD: ALL' > "$ROOTFS/etc/sudoers.d/liveuser"
+chmod 0750 "$ROOTFS/etc/sudoers.d"
 chmod 0440 "$ROOTFS/etc/sudoers.d/liveuser"
+
+if [[ -d "$ROOTFS/etc/polkit-1/rules.d" ]]; then
+    run_in_chroot chown -R root:polkitd /etc/polkit-1/rules.d 2>/dev/null || chown -R 0:0 "$ROOTFS/etc/polkit-1/rules.d"
+    chmod 0750 "$ROOTFS/etc/polkit-1/rules.d"
+    chmod 0644 "$ROOTFS"/etc/polkit-1/rules.d/*.rules 2>/dev/null || true
+fi
 
 mkdir -p "$ROOTFS/etc/systemd"
 cat > "$ROOTFS/etc/systemd/zram-generator.conf" << 'EOF'
@@ -256,9 +264,10 @@ if [[ -d "$ROOTFS/etc/skel" ]]; then
     chmod 755 "$ROOTFS"/home/liveuser/Desktop/*.desktop 2>/dev/null || true
 fi
 
-# Disable systemd-networkd from ArchLinuxARM tarball so NetworkManager owns networking cleanly
-run_in_chroot systemctl disable systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service 2>/dev/null || true
+# Disable systemd-networkd and sshd from ArchLinuxARM tarball so NetworkManager & nftables own networking cleanly
+run_in_chroot systemctl disable sshd.service sshd.socket systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service 2>/dev/null || true
 run_in_chroot systemctl enable --force sddm.service NetworkManager.service systemd-timesyncd.service 2>/dev/null || true
+run_in_chroot systemctl enable nftables.service 2>/dev/null || true
 run_in_chroot systemctl set-default graphical.target 2>/dev/null || true
 
 if [[ -x "$ROOTFS/usr/local/bin/apply-twilight-branding" ]]; then
@@ -283,7 +292,7 @@ fi
 unmount_chroot
 
 # ──────────────────────────────────────────────────────────────────────────────
-# 5. Build Bootable UEFI Live ISO (twilight-os-v1.2-arm.iso)
+# 5. Build Bootable UEFI Live ISO (twilight-os-v1.4-arm.iso)
 # ──────────────────────────────────────────────────────────────────────────────
 log_info "Building bootable UEFI ARM64 ISO..."
 
@@ -319,6 +328,10 @@ rm -f "$ROOTFS/etc/twilight-live"
 cat > "$ISO_DIR/boot/grub/grub.cfg" << EOF
 set default="0"
 set timeout=5
+set color_normal=light-gray/black
+set color_highlight=white/magenta
+set menu_color_normal=light-gray/black
+set menu_color_highlight=white/magenta
 
 menuentry "Twilight OS $VERSION (ARM64 Live Session - Wayland)" {
     linux /boot/Image archisobasedir=arch archisolabel=TWILIGHT_ARM console=tty0 console=ttyAMA0,115200 rw quiet loglevel=3
@@ -382,7 +395,7 @@ xorriso -indev "$ISO_FILE" -report_el_torito plain -report_system_area plain || 
 log_success "Bootable ARM64 ISO created: $ISO_FILE"
 
 # ──────────────────────────────────────────────────────────────────────────────
-# 6. Build UTM / VMware Pre-Configured Virtual Disk (twilight-os-v1.2-arm.qcow2)
+# 6. Build UTM / VMware Pre-Configured Virtual Disk (twilight-os-v1.4-arm.qcow2)
 # ──────────────────────────────────────────────────────────────────────────────
 log_info "Creating pre-configured virtual disk image for UTM / VMware..."
 
@@ -406,8 +419,9 @@ mount "${LOOP}p1" "$MNT_DISK/boot"
 log_info "Copying system to virtual disk..."
 cp -a "$ROOTFS/." "$MNT_DISK/"
 
-# On pre-installed VM disk, update /etc/issue and remove live-installer autostart
+# On pre-installed VM disk, update /etc/issue & /etc/motd and remove live-installer autostart
 printf 'Twilight OS (\\l)\n\n' > "$MNT_DISK/etc/issue"
+printf 'Twilight OS — KDE Plasma 6 (Wayland) • Rolling Release\n' > "$MNT_DISK/etc/motd"
 rm -f "$MNT_DISK/etc/xdg/autostart/twilight-installer-autostart.desktop"
 
 ROOT_UUID=$(blkid -s UUID -o value "${LOOP}p2")
@@ -424,6 +438,10 @@ mkdir -p "$MNT_DISK/boot/grub"
 cat > "$MNT_DISK/boot/grub/grub.cfg" << EOF
 set default="0"
 set timeout=5
+set color_normal=light-gray/black
+set color_highlight=white/magenta
+set menu_color_normal=light-gray/black
+set menu_color_highlight=white/magenta
 
 menuentry "Twilight OS $VERSION (ARM64 - KDE Plasma 6)" {
     linux /Image root=UUID=$ROOT_UUID rw quiet loglevel=3 console=tty0 console=ttyAMA0,115200

@@ -116,7 +116,7 @@ jobs:
 
           # 6. Copy overlay files (configs, wallpapers, LookAndFeel, branding, installers)
           cp -r overlay/airootfs/. profile/airootfs/
-          find profile/airootfs -name '.DS_Store' -delete
+          find profile/airootfs \( -name '.DS_Store' -o -name '*.pyc' -o -name '__pycache__' \) -exec rm -rf {} + 2>/dev/null || true
           chmod +x profile/airootfs/usr/local/bin/* 2>/dev/null || true
           chmod +x profile/airootfs/usr/local/lib/twilight/* 2>/dev/null || true
           chmod +x profile/airootfs/root/customize_airootfs.sh 2>/dev/null || true
@@ -127,6 +127,9 @@ jobs:
           file_permissions["/etc/sudoers.d/liveuser"]="0:0:440"
           file_permissions["/etc/polkit-1/rules.d"]="0:102:750"
           file_permissions["/etc/polkit-1/rules.d/49-twilight-live.rules"]="0:0:644"
+          file_permissions["/etc/nftables.conf"]="0:0:644"
+          file_permissions["/etc/sysctl.d/99-twilight-hardening.conf"]="0:0:644"
+          file_permissions["/etc/xdg/kcm-about-distrorc"]="0:0:644"
           file_permissions["/usr/local/bin/twilight-installer"]="0:0:755"
           file_permissions["/usr/local/bin/twilight-installer-gui"]="0:0:755"
           file_permissions["/usr/local/bin/twilight-installer-cli"]="0:0:755"
@@ -139,11 +142,14 @@ jobs:
           file_permissions["/root/customize_airootfs.sh"]="0:0:755"
           PERM_EOF
 
-          # 8. Services: SDDM & NetworkManager
+          # 8. Services: SDDM, NetworkManager & firewall (never expose sshd by default)
           mkdir -p profile/airootfs/etc/systemd/system/multi-user.target.wants
+          rm -f profile/airootfs/etc/systemd/system/multi-user.target.wants/sshd.service
+          rm -f profile/airootfs/etc/systemd/system/sockets.target.wants/sshd.socket
           ln -sf /usr/lib/systemd/system/sddm.service profile/airootfs/etc/systemd/system/display-manager.service
           ln -sf /usr/lib/systemd/system/graphical.target profile/airootfs/etc/systemd/system/default.target
           ln -sf /usr/lib/systemd/system/NetworkManager.service profile/airootfs/etc/systemd/system/multi-user.target.wants/NetworkManager.service
+          ln -sf /usr/lib/systemd/system/nftables.service profile/airootfs/etc/systemd/system/multi-user.target.wants/nftables.service
 
       - name: Build ISO
         run: |
@@ -155,7 +161,7 @@ jobs:
           RAW_ISO=$(ls -1 out/*.iso | head -n 1)
           REF_NAME="${{ github.ref_name }}"
           if [[ -z "$REF_NAME" || "$REF_NAME" == "main" ]]; then
-            REF_NAME="v1.3"
+            REF_NAME="v1.4"
           fi
           SAFE_REF="${REF_NAME//\//-}"
           TARGET_ISO="out/twilight-os-${SAFE_REF}-x86.iso"

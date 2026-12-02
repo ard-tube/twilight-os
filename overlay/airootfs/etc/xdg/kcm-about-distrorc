@@ -1,0 +1,5 @@
+[General]
+LogoPath=/usr/share/pixmaps/twilight-os.svg
+Website=https://ard-tube.github.io/twilight-os/
+Variant=Rolling Release
+UseOSReleaseVersion=true

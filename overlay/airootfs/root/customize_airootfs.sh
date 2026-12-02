@@ -38,9 +38,17 @@ zram-size = min(ram / 2, 4096)
 compression-algorithm = zstd
 EOF
 
-# 5. Ensure systemd services are cleanly enabled (avoiding systemd-networkd/iwd clashes)
-systemctl disable systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service iwd.service 2>/dev/null || true
+# 4a. Harden polkit & sudoers directory permissions
+chown -R root:polkitd /etc/polkit-1/rules.d 2>/dev/null || chown -R root:root /etc/polkit-1/rules.d
+chmod 0750 /etc/polkit-1/rules.d 2>/dev/null || true
+chmod 0644 /etc/polkit-1/rules.d/*.rules 2>/dev/null || true
+chmod 0750 /etc/sudoers.d 2>/dev/null || true
+chmod 0440 /etc/sudoers.d/* 2>/dev/null || true
+
+# 5. Ensure systemd services are cleanly enabled (avoiding systemd-networkd/iwd/sshd clashes)
+systemctl disable systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service iwd.service sshd.service sshd.socket 2>/dev/null || true
 systemctl enable --force sddm.service NetworkManager.service systemd-timesyncd.service 2>/dev/null || true
+systemctl enable nftables.service 2>/dev/null || true
 systemctl enable qemu-guest-agent.service spice-vdagentd.service 2>/dev/null || true
 systemctl set-default graphical.target 2>/dev/null || true
 

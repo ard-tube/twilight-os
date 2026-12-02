@@ -60,8 +60,9 @@ pipewire-pulse
 pipewire-alsa
 wireplumber
 
-# Networking
+# Networking & Firewall
 networkmanager
+nftables
 
 # System Utilities & Monitoring
 sudo

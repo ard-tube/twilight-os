@@ -19,6 +19,7 @@ if [[ -d "$BRANDING_DIR" ]]; then
         else
             printf 'Twilight OS (\\l)\n\n' > /etc/issue
             printf 'Twilight OS\n' > /etc/issue.net
+            printf 'Twilight OS — KDE Plasma 6 (Wayland) • Rolling Release\n' > /etc/motd
         fi
     fi
 

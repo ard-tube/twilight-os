@@ -14,7 +14,7 @@ import textwrap
 from pathlib import Path
 
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
-from PyQt6.QtGui import QFont
+from PyQt6.QtGui import QFont, QIcon
 from PyQt6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QFrame, QGridLayout, QGroupBox,
     QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QProgressBar,
@@ -305,9 +305,8 @@ class InstallerWindow(QMainWindow):
         header_layout.addWidget(ver)
         main_layout.addWidget(header)
 
-        # Tabs
+        # Tabs (connect currentChanged after navigation buttons exist)
         self.tabs = QTabWidget()
-        self.tabs.currentChanged.connect(self._on_tab_changed)
         main_layout.addWidget(self.tabs)
 
         self._setup_welcome_tab()
@@ -336,6 +335,7 @@ class InstallerWindow(QMainWindow):
         nav.addWidget(self.btn_next)
         main_layout.addLayout(nav)
 
+        self.tabs.currentChanged.connect(self._on_tab_changed)
         self._update_nav()
         self._refresh_network_status()
 
@@ -345,6 +345,8 @@ class InstallerWindow(QMainWindow):
             self._update_summary()
 
     def _update_nav(self):
+        if not hasattr(self, "btn_back") or not hasattr(self, "btn_next"):
+            return
         idx = self.tabs.currentIndex()
         total = self.tabs.count()
         self.btn_back.setEnabled(idx > 0)
@@ -366,7 +368,7 @@ class InstallerWindow(QMainWindow):
 
         intro = QLabel(
             "<h2 style='color: #cba6f7;'>Welcome to Twilight OS!</h2>"
-            "<p>Twilight OS is an Arch Linux distribution featuring <b>KDE Plasma 6 (Wayland)</b>, "
+            "<p>Twilight OS is a rolling Linux distribution featuring <b>KDE Plasma 6 (Wayland)</b>, "
             "universal GPU acceleration, and curated software suites.</p>"
             "<p>This installer configures your region, storage, account, drivers, and apps "
             "automatically in one clean step.</p>"
@@ -414,7 +416,7 @@ class InstallerWindow(QMainWindow):
 
     def _refresh_network_status(self):
         self.net_status_lbl.setStyleSheet("color: #f9e2af;")
-        self.net_status_lbl.setText("⏳ Checking connection to Arch repositories...")
+        self.net_status_lbl.setText("⏳ Checking connection to package repositories...")
         self.net_worker = NetworkCheckWorker()
         self.net_worker.result.connect(self._on_network_result)
         self.net_worker.start()
@@ -1107,6 +1109,9 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName("Twilight OS Setup Assistant")
     app.setApplicationVersion(core.VERSION)
+    icon_svg = "/usr/share/icons/hicolor/scalable/apps/twilight-os.svg"
+    if os.path.exists(icon_svg):
+        app.setWindowIcon(QIcon(icon_svg))
     win = InstallerWindow()
     win.show()
     sys.exit(app.exec())

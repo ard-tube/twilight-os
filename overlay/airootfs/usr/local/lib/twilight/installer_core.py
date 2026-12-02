@@ -16,6 +16,7 @@ import os
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -23,7 +24,7 @@ import urllib.request
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 MOUNT_ROOT = Path("/mnt")
 
 USERNAME_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
@@ -358,10 +359,10 @@ def check_network(timeout: float = 5.0) -> tuple[bool, str]:
     """Check if network & package repository access is available."""
     url = "https://geo.mirror.pkgbuild.com/" if is_x86() else "http://mirror.archlinuxarm.org/"
     try:
-        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "TwilightInstaller/1.2"})
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": f"TwilightInstaller/{VERSION}"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             if resp.status < 400:
-                return True, "Connected to Arch Linux repositories"
+                return True, "Connected to package repositories"
     except Exception as e:
         return False, f"Offline or mirror unreachable ({e})"
     return False, "Network check failed"
@@ -423,14 +424,22 @@ def validate_config(cfg: dict) -> list[str]:
         errors.append("Password is required.")
     elif len(pw) < 4:
         errors.append("Password must be at least 4 characters.")
+    elif any(ch in pw for ch in ("\r", "\n", "\x00")):
+        errors.append("Password cannot contain control characters or newlines.")
     elif pw2 is not None and pw != pw2:
         errors.append("User passwords do not match.")
+
+    realname = (cfg.get("realname") or "").strip()
+    if any(ch in realname for ch in (":", "\r", "\n", "\x00")):
+        errors.append("Full Name cannot contain ':' or control characters.")
 
     if not cfg.get("root_same_password", True):
         rpw = cfg.get("root_password") or ""
         rpw2 = cfg.get("root_password_confirm")
         if not rpw or len(rpw) < 4:
             errors.append("Root password must be at least 4 characters.")
+        elif any(ch in rpw for ch in ("\r", "\n", "\x00")):
+            errors.append("Root password cannot contain control characters or newlines.")
         elif rpw2 is not None and rpw != rpw2:
             errors.append("Root passwords do not match.")
 
@@ -511,6 +520,60 @@ def _run(
     return rc
 
 
+def _terminate_mount_holders(mount_root: Path) -> None:
+    """Stop gpg-agent or stray processes still holding open handles under /mnt."""
+    gnupg_dir = mount_root / "etc/pacman.d/gnupg"
+    if gnupg_dir.is_dir():
+        subprocess.run(["gpgconf", "--homedir", str(gnupg_dir), "--kill", "all"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    prefix = str(mount_root.resolve())
+    my_pid = os.getpid()
+    pids: list[int] = []
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        if pid in (1, my_pid):
+            continue
+        matched = False
+        for link_name in ("root", "cwd", "exe"):
+            try:
+                target = os.readlink(entry / link_name)
+                if target == prefix or target.startswith(prefix + "/"):
+                    matched = True
+                    break
+            except OSError:
+                pass
+        if not matched:
+            try:
+                for fd in (entry / "fd").iterdir():
+                    try:
+                        target = os.readlink(fd)
+                        if target == prefix or target.startswith(prefix + "/"):
+                            matched = True
+                            break
+                    except OSError:
+                        pass
+            except OSError:
+                pass
+        if matched:
+            pids.append(pid)
+
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        alive: list[int] = []
+        for pid in pids:
+            try:
+                os.kill(pid, sig)
+                alive.append(pid)
+            except ProcessLookupError:
+                pass
+            except OSError:
+                pass
+        if not alive:
+            break
+        time.sleep(0.5)
+
+
 def _cleanup_mounts(log_cb: Callable[[str], None], disk: Optional[str] = None) -> None:
     if disk:
         try:
@@ -526,7 +589,10 @@ def _cleanup_mounts(log_cb: Callable[[str], None], disk: Optional[str] = None) -
         except Exception:
             pass
     if subprocess.run(["mountpoint", "-q", str(MOUNT_ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        _run(["umount", "-R", str(MOUNT_ROOT)], log_cb, check=False)
+        _terminate_mount_holders(MOUNT_ROOT)
+        rc = _run(["umount", "-R", str(MOUNT_ROOT)], log_cb, check=False)
+        if rc != 0:
+            _run(["umount", "-R", "-l", str(MOUNT_ROOT)], log_cb, check=False)
 
 
 def _wait_for_pacman_init(log_cb: Callable[[str], None]) -> None:
@@ -551,7 +617,7 @@ def _ensure_mirrors(log_cb: Callable[[str], None]) -> None:
         ]
         if lines:
             return
-    log_cb("No active mirrors found; adding Arch GeoIP fallback mirror...")
+    log_cb("No active mirrors found; adding GeoIP fallback package mirror...")
     if is_x86():
         mirrorlist.write_text(
             "Server = https://fastly.mirror.pkgbuild.com/$repo/os/$arch\n"
@@ -707,8 +773,12 @@ def _deploy_target_branding(username: str, keyboard: str, log_cb: Callable[[str]
          MOUNT_ROOT / "usr/share/sddm/themes/breeze/theme.conf.user", False),
         ("/etc/systemd/system-preset/00-twilight.preset",
          MOUNT_ROOT / "etc/systemd/system-preset/00-twilight.preset", False),
+        ("/etc/nftables.conf", MOUNT_ROOT / "etc/nftables.conf", False),
+        ("/etc/sysctl.d/99-twilight-hardening.conf",
+         MOUNT_ROOT / "etc/sysctl.d/99-twilight-hardening.conf", False),
         ("/etc/sddm.conf.d/10-twilight.conf", MOUNT_ROOT / "etc/sddm.conf.d/10-twilight.conf", False),
         ("/etc/xdg/kdeglobals", MOUNT_ROOT / "etc/xdg/kdeglobals", False),
+        ("/etc/xdg/kcm-about-distrorc", MOUNT_ROOT / "etc/xdg/kcm-about-distrorc", False),
         ("/etc/xdg/kscreenlockerrc", MOUNT_ROOT / "etc/xdg/kscreenlockerrc", False),
         ("/etc/xdg/autostart/twilight-wallpaper.desktop",
          MOUNT_ROOT / "etc/xdg/autostart/twilight-wallpaper.desktop", False),
@@ -741,6 +811,13 @@ def _deploy_target_branding(username: str, keyboard: str, log_cb: Callable[[str]
         p = MOUNT_ROOT / "usr/local/bin" / exe
         if p.exists():
             p.chmod(0o755)
+    for cfg_path in (
+        MOUNT_ROOT / "etc/nftables.conf",
+        MOUNT_ROOT / "etc/sysctl.d/99-twilight-hardening.conf",
+        MOUNT_ROOT / "etc/xdg/kcm-about-distrorc",
+    ):
+        if cfg_path.exists():
+            cfg_path.chmod(0o644)
 
     # Ensure autologin and live-only files are NOT present on target
     for live_only in (
@@ -776,6 +853,7 @@ def _deploy_target_branding(username: str, keyboard: str, log_cb: Callable[[str]
     if user_home.is_dir():
         shutil.copytree(skel_target, user_home, dirs_exist_ok=True, symlinks=True)
         _run(["arch-chroot", str(MOUNT_ROOT), "chown", "-R", f"{username}:{username}", f"/home/{username}"], log_cb, check=False)
+        user_home.chmod(0o750)
 
     _run(["arch-chroot", str(MOUNT_ROOT), "/usr/local/bin/apply-twilight-branding"], log_cb, check=False)
 
@@ -831,6 +909,7 @@ def run_installation(
             "sudo",
             "nano",
             "networkmanager",
+            "nftables",
             "dosfstools",
             "e2fsprogs",
             "ntfs-3g",
@@ -1034,10 +1113,16 @@ def run_installation(
         if grub_default.is_file():
             gtxt = grub_default.read_text(encoding="utf-8")
             gtxt = re.sub(r'^GRUB_DISTRIBUTOR=.*', 'GRUB_DISTRIBUTOR="Twilight OS"', gtxt, flags=re.MULTILINE)
+            extra_kopts: list[str] = []
             if "nvidia" in selected_drivers and is_x86() and "nvidia_drm.modeset=1" not in gtxt:
+                extra_kopts.append("nvidia_drm.modeset=1")
+            if cfg.get("filesystem") == "btrfs" and "rootfstype=btrfs" not in gtxt:
+                extra_kopts.append("rootfstype=btrfs")
+            if extra_kopts:
+                opts_str = " ".join(extra_kopts)
                 gtxt = re.sub(
                     r'^GRUB_CMDLINE_LINUX_DEFAULT="([^"]*)"',
-                    lambda m: f'GRUB_CMDLINE_LINUX_DEFAULT="{(m.group(1) + " nvidia_drm.modeset=1").strip()}"',
+                    lambda m: f'GRUB_CMDLINE_LINUX_DEFAULT="{(m.group(1) + " " + opts_str).strip()}"',
                     gtxt,
                     flags=re.MULTILINE,
                 )
@@ -1089,7 +1174,7 @@ def run_installation(
             root_arg = f"UUID={root_uuid}" if root_uuid else subprocess.check_output(
                 ["findmnt", "-no", "SOURCE", str(MOUNT_ROOT)], text=True
             ).split("[", 1)[0].strip()
-            subvol_opt = " rootflags=subvol=@" if cfg.get("filesystem") == "btrfs" else ""
+            subvol_opt = " rootfstype=btrfs rootflags=subvol=@" if cfg.get("filesystem") == "btrfs" else ""
             grub_cfg.write_text(
                 'set default="0"\n'
                 'set timeout=5\n\n'
@@ -1105,6 +1190,7 @@ def run_installation(
 
         _run(
             ["arch-chroot", str(MOUNT_ROOT), "systemctl", "disable",
+             "sshd.service", "sshd.socket",
              "systemd-networkd.service", "systemd-networkd.socket", "systemd-networkd-wait-online.service",
              "plasma-login-manager.service"],
             emit_log,
@@ -1115,6 +1201,7 @@ def run_installation(
              "sddm.service", "NetworkManager.service", "systemd-timesyncd.service"],
             emit_log,
         )
+        _run(["arch-chroot", str(MOUNT_ROOT), "systemctl", "enable", "nftables.service"], emit_log, check=False)
         _run(["arch-chroot", str(MOUNT_ROOT), "systemctl", "enable", "fstrim.timer"], emit_log, check=False)
         _run(["arch-chroot", str(MOUNT_ROOT), "systemctl", "set-default", "graphical.target"], emit_log)
 

@@ -45,12 +45,16 @@ def main() -> int:
             break
         print("Passwords do not match or are shorter than 4 chars. Try again.")
 
-    pkgs = [
-        pkg
-        for items in core.SOFTWARE_CATEGORIES.values()
-        for pkg, _desc, default, _kind in items
-        if default and (_kind != "multilib" or core.is_x86())
-    ]
+    install_apps = input("Install recommended software suites? [Y/n] (default: Y): ").strip().lower()
+    if install_apps in ("", "y", "yes"):
+        pkgs = [
+            pkg
+            for items in core.SOFTWARE_CATEGORIES.values()
+            for pkg, _desc, default, _kind in items
+            if default and (_kind != "multilib" or core.is_x86())
+        ]
+    else:
+        pkgs = ["fastfetch", "btop", "firefox"]
     gpus = " ".join(core.detect_gpus()).lower()
     drivers = []
     if core.is_x86() and "nvidia" in gpus:
