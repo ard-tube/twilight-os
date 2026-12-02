@@ -1,511 +1,944 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twilight OS v1.3 — Rolling Arch Linux with KDE Plasma 6</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twilight OS v1.3 — Arch Linux, Engineered for the Twilight Era</title>
 
-    <meta name="description" content="Twilight OS is a modern Arch Linux distribution featuring KDE Plasma 6 (Wayland), unified Qt6 GUI and terminal CLI installers, ZRAM, Btrfs/ext4, UEFI & Legacy BIOS support, and native x86_64 + ARM64 builds.">
-    <meta name="keywords" content="Twilight OS, Arch Linux, KDE Plasma 6, Wayland, ARM64, x86_64, UTM, QEMU, Btrfs, ZRAM">
-    <meta name="author" content="Arda">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://ard-tube.github.io/twilight-os/">
+  <meta name="description" content="Twilight OS v1.3: rolling Arch Linux powered by KDE Plasma 6 Wayland, unified Qt6 GUI & TUI CLI installers, Btrfs/ext4 + ZRAM, and native x86_64 + ARM64 builds under 2 GiB. Crafted by Arda Borulu." />
+  <meta name="keywords" content="Twilight OS, Arch Linux, KDE Plasma 6, Wayland, ARM64, x86_64, UTM, QEMU, Btrfs, ZRAM, Arda Borulu" />
+  <meta name="author" content="Arda Borulu" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ard-tube.github.io/twilight-os/" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ard-tube.github.io/twilight-os/">
-    <meta property="og:title" content="Twilight OS v1.3 — Rolling Arch Linux with KDE Plasma 6">
-    <meta property="og:description" content="Bleeding-edge Arch core with KDE Plasma 6 Wayland, dual GUI & CLI installers, and native x86_64 + ARM64 images under 2 GiB.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/ard-tube/twilight-os/main/docs/assets/wallpaper.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ard-tube.github.io/twilight-os/" />
+  <meta property="og:title" content="Twilight OS v1.3 — Arch Linux, Engineered for the Twilight Era" />
+  <meta property="og:description" content="Rolling Arch Linux with KDE Plasma 6 Wayland, unified GUI/CLI installers, and native x86_64 + ARM64 images strictly under 2 GiB." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/ard-tube/twilight-os/main/docs/assets/wallpaper.png" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://ard-tube.github.io/twilight-os/">
-    <meta name="twitter:title" content="Twilight OS v1.3 — Rolling Arch Linux with KDE Plasma 6">
-    <meta name="twitter:description" content="Bleeding-edge Arch core with KDE Plasma 6 Wayland, dual GUI & CLI installers, and native x86_64 + ARM64 images under 2 GiB.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/ard-tube/twilight-os/main/docs/assets/wallpaper.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://ard-tube.github.io/twilight-os/" />
+  <meta name="twitter:title" content="Twilight OS v1.3 — Arch Linux, Engineered for the Twilight Era" />
+  <meta name="twitter:description" content="Rolling Arch Linux with KDE Plasma 6 Wayland, unified GUI/CLI installers, and native x86_64 + ARM64 images strictly under 2 GiB." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/ard-tube/twilight-os/main/docs/assets/wallpaper.png" />
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Twilight OS",
-      "softwareVersion": "1.3",
-      "operatingSystem": "Linux (Arch Linux based — x86_64 & ARM64)",
-      "applicationCategory": "OperatingSystem",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Twilight OS",
+    "softwareVersion": "1.3",
+    "operatingSystem": "Linux (Arch Linux — x86_64 & ARM64)",
+    "applicationCategory": "OperatingSystem",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Rolling Arch Linux desktop OS with KDE Plasma 6 Wayland, unified Qt6 GUI/CLI installers, ZRAM, Btrfs/ext4, and x86_64 + ARM64 builds.",
+    "author": { "@type": "Person", "name": "Arda Borulu", "url": "https://github.com/ard-tube" },
+    "downloadUrl": "https://github.com/ard-tube/twilight-os/releases/tag/v1.3"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#030408',
+            midnight: '#0A0D16',
+            electric: '#00A8FF',
+            twilight: '#6366F1',
+          },
+        },
       },
-      "description": "Rolling Arch Linux desktop OS with KDE Plasma 6 on Wayland, unified GUI/CLI installers, ZRAM, Btrfs/ext4, and x86_64 + ARM64 builds.",
-      "author": {
-        "@type": "Person",
-        "name": "Arda",
-        "url": "https://github.com/ard-tube"
-      },
-      "downloadUrl": "https://github.com/ard-tube/twilight-os/releases/tag/v1.3"
-    }
-    </script>
+    };
+  </script>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>" />
 </head>
-<body>
+<body class="relative selection:bg-sky-500/30 selection:text-sky-200">
+  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div id="toast-container" aria-live="polite"></div>
 
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="#top" class="brand">
-                <span class="brand-icon" aria-hidden="true">🌌</span>
-                <span class="brand-name">Twilight <span class="accent-text">OS</span></span>
-                <span class="nav-version">v1.3</span>
+  <!-- ========================================================================
+       1. STICKY GLASSMORPHIC TOP NAVBAR WITH LANGUAGE SWITCHER
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#030408]/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#overview" class="group flex shrink-0 items-center gap-2.5 focus:outline-none">
+        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/20 to-indigo-500/20 shadow-[0_0_20px_rgba(0,168,255,0.2)] transition-transform duration-300 group-hover:scale-105">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20.5 19H3.5L12 2Z" stroke="url(#twilightGrad)" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M14.8 8.2C13.2 8.9 12.1 10.5 12.1 12.4C12.1 14.9 14.1 16.9 16.6 16.9C17.2 16.9 17.8 16.8 18.3 16.5C17.2 18.3 15.2 19.5 12.9 19.5C9.4 19.5 6.6 16.7 6.6 13.2C6.6 9.8 9.2 7.1 12.5 6.9C13.3 7.2 14.1 7.6 14.8 8.2Z" fill="url(#twilightGrad)" />
+            <defs>
+              <linearGradient id="twilightGrad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00A8FF" />
+                <stop offset="1" stop-color="#6366F1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-base font-bold tracking-wider text-white sm:text-lg">TWILIGHT OS</span>
+          <span class="hidden rounded-full border border-sky-400/40 bg-sky-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-300 shadow-[0_0_14px_rgba(0,168,255,0.3)] sm:inline-block">v1.3</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-5 text-sm font-medium text-slate-300 xl:flex" aria-label="Primary">
+        <a href="#overview" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navOverview">Overview</a>
+        <a href="#terminal" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navTerminal">Terminal</a>
+        <a href="#architecture" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navArchitecture">Architecture</a>
+        <a href="#pipeline" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navPipeline">Pipeline</a>
+        <a href="#applications" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navApps">50 Apps</a>
+        <a href="#guides" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navGuides">Guides</a>
+        <a href="#contributors" class="whitespace-nowrap transition-colors hover:text-white" data-i18n="navContributors">Credits</a>
+        <a href="#download" class="whitespace-nowrap text-sky-300 transition-colors hover:text-sky-200" data-i18n="navDownload">Download</a>
+      </nav>
+
+      <!-- Top Right Controls: Language Switcher (EN/TR/DE/FR), CI Badge, GitHub, Mobile Menu -->
+      <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language switcher">
+          <span class="lang-globe-icon pl-1.5 pr-0.5 text-xs opacity-80" aria-hidden="true">🌐</span>
+          <button type="button" class="lang-btn active" data-lang="en" title="English" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr" title="Türkçe" aria-pressed="false">TR</button>
+          <button type="button" class="lang-btn" data-lang="de" title="Deutsch" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" title="Français" aria-pressed="false">FR</button>
+        </div>
+
+        <a href="#pipeline" class="hidden items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs text-emerald-300 transition hover:border-emerald-400/50 md:flex">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+          </span>
+          <span id="headerCiLabel" data-i18n="ciPassing">CI: Passing</span>
+        </a>
+
+        <a
+          href="https://github.com/ard-tube/twilight-os"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white transition hover:border-sky-400/40 hover:bg-sky-500/10 sm:inline-flex sm:text-sm"
+        >
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition hover:border-sky-400/40 xl:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobileDrawer" class="mobile-drawer xl:hidden" aria-label="Mobile navigation">
+    <div class="mx-auto flex max-w-md flex-col gap-2.5 p-6">
+      <a href="#overview" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navOverview">Overview</a>
+      <a href="#terminal" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navTerminal">Terminal</a>
+      <a href="#architecture" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navArchitecture">Architecture</a>
+      <a href="#pipeline" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navPipeline">Pipeline</a>
+      <a href="#applications" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navApps">50 Apps</a>
+      <a href="#guides" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navGuides">Guides</a>
+      <a href="#contributors" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white" data-i18n="navContributors">Credits</a>
+      <a href="#download" class="rounded-xl bg-gradient-to-r from-[#00A8FF] to-[#3B82F6] px-4 py-3 text-center text-base font-bold text-white" data-i18n="navDownload">Download</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10">
+    <!-- ======================================================================
+         2. HERO SECTION + 3D-TILT KDE PLASMA 6 WAYLAND DESKTOP MOCKUP
+         ====================================================================== -->
+    <section id="overview" class="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pt-18 lg:px-8 lg:pb-24">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-6">
+          <div class="reveal inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-sky-300 shadow-[0_0_24px_rgba(0,168,255,0.18)] sm:text-xs">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+            <span data-i18n="heroBadge">v1.3 RELEASE • UEFI &amp; QEMU VERIFIED • ASSETS &lt; 2 GiB</span>
+          </div>
+
+          <h1 class="reveal mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span data-i18n="heroTitlePrefix">Arch Linux, Engineered for the</span>
+            <span class="shimmer-text block sm:inline" data-i18n="heroTitleShimmer">Twilight Era.</span>
+          </h1>
+
+          <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n-html="heroSubtitle">
+            A precision-crafted rolling distribution powered by <strong class="font-semibold text-white">KDE Plasma 6 Wayland</strong>, native <strong class="font-semibold text-white">x86_64 &amp; ARM64</strong> parity, resilient <strong class="font-semibold text-white">Btrfs / ext4</strong> storage, and verified end-to-end installer tooling.
+          </p>
+
+          <div class="reveal mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#download"
+              class="magnetic-btn group inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#00A8FF] to-[#3B82F6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_32px_rgba(0,168,255,0.4)] hover:shadow-[0_0_44px_rgba(0,168,255,0.6)] sm:text-base"
+            >
+              <span data-i18n="heroBtnDownload">Download v1.3</span>
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16" />
+              </svg>
             </a>
 
-            <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-                <a href="#features" class="nav-item" data-i18n="navHighlights">Highlights</a>
-                <a href="#applications" class="nav-item" data-i18n="navApps">50 Apps</a>
-                <a href="#requirements" class="nav-item" data-i18n="navSpecs">Specs</a>
-                <a href="#downloads" class="nav-item" data-i18n="navChecksums">Checksums</a>
-                <a href="#install-guide" class="nav-item" data-i18n="navGuide">Install Guide</a>
-                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener" class="nav-item github-link">
-                    <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                    <span>GitHub</span>
-                </a>
-                <a href="#downloads" class="btn-nav nav-item" data-i18n="navDownload">Download v1.3</a>
-            </nav>
+            <a
+              href="#terminal"
+              class="magnetic-btn inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md hover:border-sky-400/45 hover:bg-sky-500/10 sm:text-base"
+            >
+              <svg class="h-4 w-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6m8 14h8" />
+              </svg>
+              <span data-i18n="heroBtnTerminal">Launch Live Terminal</span>
+            </a>
+          </div>
 
-            <div class="nav-right-controls">
-                <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language selector">
-                    <span class="lang-globe" aria-hidden="true">🌐</span>
-                    <button type="button" class="lang-btn active" data-lang="en" title="English" aria-pressed="true">EN</button>
-                    <button type="button" class="lang-btn" data-lang="tr" title="Türkçe" aria-pressed="false">TR</button>
-                    <button type="button" class="lang-btn" data-lang="de" title="Deutsch" aria-pressed="false">DE</button>
-                    <button type="button" class="lang-btn" data-lang="fr" title="Français" aria-pressed="false">FR</button>
-                </div>
-
-                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </div>
+          <div class="reveal mt-9 flex flex-wrap gap-2.5 font-mono text-xs text-slate-300">
+            <span class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5" data-i18n="pillKernel">Linux 7.3 Rolling</span>
+            <span class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5" data-i18n="pillDe">Plasma 6 Wayland</span>
+            <span class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5" data-i18n="pillFs">Btrfs + ext4 + ZRAM</span>
+            <span class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5" data-i18n="pillFirmware">UEFI &amp; Legacy BIOS</span>
+          </div>
         </div>
-    </header>
 
-    <main id="top">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-glow" aria-hidden="true"></div>
-            <div class="hero-grid-bg" aria-hidden="true"></div>
-            <div class="container hero-inner">
-                <div class="hero-eyebrow">
-                    <span class="pulse-dot" aria-hidden="true"></span>
-                    <span data-i18n="heroEyebrow">Release v1.3 Verified &bull; Arch Rolling Core &bull; KDE Plasma 6 Wayland</span>
+        <!-- Hero Right: 3D-Tilt Plasma 6 Desktop Mockup backed with Official Twilight Wallpaper -->
+        <div class="reveal tilt-stage lg:col-span-6">
+          <div
+            id="desktop-mockup"
+            class="tilt-card relative rounded-3xl border border-white/15 bg-gradient-to-br from-[#0D1324]/90 via-[#080B14]/95 to-[#05070E]/95 p-3 shadow-[0_30px_90px_rgba(0,0,0,0.75),0_0_50px_rgba(0,168,255,0.12)]"
+          >
+            <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#04060D] p-4 sm:p-5">
+              <img src="assets/wallpaper.png" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
+              <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+              <!-- Plasma Panel Top -->
+              <div class="relative z-10 flex items-center justify-between rounded-xl border border-white/10 bg-black/65 px-3 py-1.5 font-mono text-[11px] text-slate-300 backdrop-blur-md">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_8px_#00A8FF]"></span>
+                  <span class="font-semibold text-white">Twilight OS</span>
+                  <span class="hidden text-slate-500 sm:inline">|</span>
+                  <span class="hidden text-slate-400 sm:inline">Plasma 6 Wayland</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-400">
+                  <span class="text-emerald-400">SDDM</span>
+                  <span>PipeWire</span>
+                  <span id="mockup-clock" class="text-white">23:30</span>
+                </div>
+              </div>
+
+              <!-- Desktop Workspace Grid -->
+              <div class="relative z-10 mt-4 grid gap-3 sm:grid-cols-12">
+                <div class="rounded-xl border border-white/10 bg-[#060912]/88 p-3.5 backdrop-blur-md sm:col-span-7">
+                  <div class="mb-2.5 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-slate-500">konsole — bash</span>
+                  </div>
+                  <div class="space-y-1 font-mono text-[11px] leading-relaxed">
+                    <p class="text-sky-400">liveuser@twilight-os <span class="text-slate-500">~</span> <span class="text-indigo-400">$</span> fastfetch</p>
+                    <p class="text-slate-300"><span class="text-sky-300">OS:</span> Twilight OS (Arch)</p>
+                    <p class="text-slate-300"><span class="text-sky-300">Kernel:</span> Linux 7.3.6</p>
+                    <p class="text-slate-300"><span class="text-sky-300">DE:</span> KDE Plasma 6 (Wayland)</p>
+                    <p class="text-slate-300"><span class="text-sky-300">Swap:</span> ZRAM (zstd / lzo-rle)</p>
+                    <p class="text-sky-400">liveuser@twilight-os <span class="text-slate-500">~</span> <span class="text-indigo-400">$</span> <span class="terminal-cursor"></span></p>
+                  </div>
                 </div>
 
-                <h1 class="hero-title">
-                    <span data-i18n="heroTitleLine1">Pure Arch Speed.</span><br>
-                    <span class="gradient-text" data-i18n="heroTitleLine2">Built for Modern Hardware.</span>
-                </h1>
+                <div class="flex flex-col justify-between gap-2.5 rounded-xl border border-white/10 bg-[#080C17]/85 p-3.5 backdrop-blur-md sm:col-span-5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-display text-xs font-semibold text-white">v1.3 Verified</span>
+                    <span class="rounded bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] text-sky-300">&lt; 2 GiB</span>
+                  </div>
 
-                <p class="hero-subtitle" data-i18n-html="heroSubtitle">
-                    A focused rolling-release Linux distribution powered by KDE Plasma 6 on Wayland, unified Qt6 GUI &amp; terminal TUI installers, ZRAM compression, Btrfs/ext4 provisioning, and full <code>x86_64</code> &amp; <code>ARM64</code> parity under 2&nbsp;GiB.
+                  <div class="space-y-2.5 font-mono text-[11px]">
+                    <div>
+                      <div class="mb-1 flex justify-between text-slate-400">
+                        <span>ARM64 Live RAM</span>
+                        <span class="text-sky-300">~775 MiB</span>
+                      </div>
+                      <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                        <div class="h-full w-[22%] rounded-full bg-gradient-to-r from-sky-400 to-indigo-400"></div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div class="rounded-lg border border-white/[0.07] bg-black/45 p-2">
+                        <div class="text-[9px] text-slate-500" data-i18n="mockupDisplayLabel">DISPLAY</div>
+                        <div class="text-emerald-300" data-i18n="mockupDisplayVal">Plasma Wayland</div>
+                      </div>
+                      <div class="rounded-lg border border-white/[0.07] bg-black/45 p-2">
+                        <div class="text-[9px] text-slate-500" data-i18n="mockupAudioLabel">AUDIO</div>
+                        <div class="text-sky-300">PipeWire</div>
+                      </div>
+                      <div class="rounded-lg border border-white/[0.07] bg-black/45 p-2">
+                        <div class="text-[9px] text-slate-500" data-i18n="mockupStorageLabel">STORAGE</div>
+                        <div class="text-indigo-300" data-i18n="mockupStorageVal">Btrfs / ext4</div>
+                      </div>
+                      <div class="rounded-lg border border-white/[0.07] bg-black/45 p-2">
+                        <div class="text-[9px] text-slate-500" data-i18n="mockupArchLabel">ARCH</div>
+                        <div class="text-white" data-i18n="mockupArchVal">x86_64 / ARM64</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Plasma Dock -->
+              <div class="relative z-10 mt-5 flex justify-center">
+                <div class="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-black/70 px-4 py-2 backdrop-blur-xl shadow-lg">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300" title="Application Launcher">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  </span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300" title="Dolphin Files">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h5l2 2h11v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+                  </span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/30 text-white ring-1 ring-sky-400/60" title="Konsole">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6m8 14h8"/></svg>
+                  </span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300" title="Twilight Installer GUI">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+                  </span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-slate-300" title="System Settings">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. INTERACTIVE TERMINAL SANDBOX + 5K WALLPAPER SHOWCASE
+         ====================================================================== -->
+    <section id="terminal" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="termKicker">Interactive CLI Sandbox</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="termTitle">Experience Twilight OS CLI</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n-html="termSubtitle">
+          Inspect simulated live telemetry, preview the resilient <code class="font-mono text-sky-300">installer_core.py</code> workflow, or run commands directly in the interactive shell below.
+        </p>
+      </div>
+
+      <div class="reveal mt-10 overflow-hidden rounded-2xl border border-white/15 bg-[#060912]/90 shadow-[0_25px_80px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+        <div class="flex flex-col gap-3 border-b border-white/[0.08] bg-white/[0.03] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded-full bg-rose-500/85"></span>
+              <span class="h-3 w-3 rounded-full bg-amber-400/85"></span>
+              <span class="h-3 w-3 rounded-full bg-emerald-400/85"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">liveuser@twilight-os ~ $</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-preset="fastfetch" class="term-tab rounded-lg border border-sky-400/40 bg-sky-500/15 px-3 py-1.5 font-mono text-xs font-medium text-sky-300 transition hover:bg-sky-500/25">fastfetch</button>
+            <button data-preset="twilight-installer-cli" class="term-tab rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/40 hover:text-white">twilight-installer-cli</button>
+            <button data-preset="qemu-verify" class="term-tab rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/40 hover:text-white">qemu-verify</button>
+            <button data-preset="sha256sum" class="term-tab rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/40 hover:text-white">sha256sum</button>
+          </div>
+        </div>
+
+        <div
+          id="terminal-output"
+          class="h-[340px] overflow-y-auto p-5 font-mono text-xs leading-relaxed text-slate-200 sm:h-[370px] sm:text-[13px]"
+          onclick="document.getElementById('terminal-input').focus()"
+        ></div>
+
+        <form id="terminal-form" class="flex items-center gap-2 border-t border-white/[0.08] bg-black/50 px-5 py-3.5 font-mono text-xs sm:text-[13px]">
+          <span class="shrink-0 font-semibold text-sky-400">liveuser@twilight-os</span>
+          <span class="shrink-0 text-slate-500">~</span>
+          <span class="shrink-0 text-indigo-400">$</span>
+          <input
+            id="terminal-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type a command: help, fastfetch, uname -a, lsblk, status, install, clear..."
+            data-i18n-placeholder="termPlaceholder"
+            class="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none"
+          />
+          <button type="submit" class="shrink-0 rounded-lg border border-sky-400/30 bg-sky-500/15 px-3 py-1 text-xs text-sky-300 transition hover:bg-sky-500/25" data-i18n="termRun">Run</button>
+        </form>
+      </div>
+
+      <!-- Horizon 5K Artwork Showcase Banner -->
+      <div class="reveal spotlight-card mt-8 overflow-hidden">
+        <div class="spotlight-content grid items-center gap-6 p-4 sm:p-6 md:grid-cols-12">
+          <div class="overflow-hidden rounded-xl border border-white/10 md:col-span-6">
+            <img src="assets/wallpaper.png" alt="Official Twilight Horizon 5K Wallpaper" class="h-56 w-full object-cover sm:h-64" />
+          </div>
+          <div class="md:col-span-6 md:px-3">
+            <span class="rounded-full border border-indigo-400/35 bg-indigo-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-300" data-i18n="artworkBadge">5K ARTWORK • CC0 PUBLIC DOMAIN</span>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white" data-i18n="artworkTitle">Official Twilight Horizon Wallpaper &amp; SDDM Theme</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300" data-i18n-html="artworkDesc">
+              Featured natively across KDE Plasma 6 Wayland, lock screen, SDDM greeter, and system branding. Base 5K artwork by <strong class="text-white">xyproto</strong> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" class="text-sky-300 underline hover:text-sky-200">Creative Commons CC0 1.0</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ENGINEERING BENTO GRID
+         ====================================================================== -->
+    <section id="architecture" class="mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8">
+      <div class="reveal max-w-2xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="bentoKicker">System Architecture</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="bentoTitle">Built Without Compromises</h2>
+        <p class="mt-3 text-sm text-slate-400 sm:text-base" data-i18n="bentoSubtitle">
+          Every layer of Twilight OS v1.3—from UEFI bootloaders to Btrfs subvolume layouts—is engineered for deterministic reliability.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
+        <!-- Card 1 (7 col): Multi-Arch Parity -->
+        <div class="reveal spotlight-card p-6 sm:p-7 md:col-span-7">
+          <div class="spotlight-content flex h-full flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 font-mono text-[11px] text-sky-300" data-i18n="bentoBadgeParity">PARALLEL CI PARITY</span>
+                <div class="inline-flex rounded-lg border border-white/10 bg-black/50 p-1 font-mono text-[11px]">
+                  <button type="button" id="bento-x86-btn" class="rounded-md bg-sky-500/25 px-2.5 py-1 text-sky-200 transition">x86_64</button>
+                  <button type="button" id="bento-arm-btn" class="rounded-md px-2.5 py-1 text-slate-400 transition hover:text-white">ARM64</button>
+                </div>
+              </div>
+
+              <h3 class="mt-4 font-display text-2xl font-bold text-white" data-i18n="bentoCard1Title">Multi-Arch First-Class Parity</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="bentoCard1Desc">
+                Native x86_64 (UEFI systemd-boot + Legacy Syslinux/GRUB) and ARM64 (Apple Silicon HVF / UTM / GPT GRUB2) images built in parallel via GitHub Actions with unified Plasma 6 polish.
+              </p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-white/[0.08] bg-black/45 p-4 font-mono text-xs sm:grid-cols-3">
+              <div>
+                <div class="text-[10px] text-slate-500" data-i18n="bentoBootLabel">BOOTLOADER</div>
+                <div id="bento-spec-boot" class="mt-1 text-sky-300">systemd-boot UEFI / Syslinux</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500" data-i18n="bentoHwLabel">TARGET HARDWARE</div>
+                <div id="bento-spec-hw" class="mt-1 text-white">Intel &amp; AMD64 PC</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <div class="text-[10px] text-slate-500" data-i18n="bentoFootprintLabel">ASSET FOOTPRINT</div>
+                <div id="bento-spec-size" class="mt-1 text-emerald-400">1.69 GiB ISO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (5 col): Resilient installer_core.py -->
+        <div class="reveal spotlight-card p-6 sm:p-7 md:col-span-5">
+          <div class="spotlight-content flex h-full flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-2 rounded-lg border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-1 font-mono text-[11px] text-indigo-300" data-i18n="bentoBadgeEngine">PYTHON ENGINE</span>
+              <h3 class="mt-4 font-display text-xl font-bold text-white" data-i18n-html="bentoCard2Title">Resilient <code class="font-mono text-sky-300">installer_core.py</code></h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n-html="bentoCard2Desc">
+                Unified backend behind both Qt6 GUI and TUI CLI installers: <code class="font-mono text-slate-200">ParallelDownloads = 4</code>, <code class="font-mono text-slate-200">DisableDownloadTimeout</code>, 3-attempt <code class="font-mono text-slate-200">pacstrap</code> retry, and <code class="font-mono text-slate-200">pacman -Slq/-Sgq</code> filtering.
+              </p>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+              <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1" data-i18n="bentoChipRetry">3x Auto-Retry</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1" data-i18n="bentoChipParallel">ParallelDownloads=4</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1" data-i18n="bentoChipBtrfs">Btrfs / ext4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: KDE Plasma 6 Wayland -->
+        <div class="reveal spotlight-card p-6 sm:p-7 md:col-span-4">
+          <div class="spotlight-content">
+            <span class="inline-flex items-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-2.5 py-1 font-mono text-[11px] text-sky-300" data-i18n="bentoBadgeDe">DESKTOP ENVIRONMENT</span>
+            <h3 class="mt-4 font-display text-xl font-bold text-white" data-i18n="bentoCard3Title">KDE Plasma 6 Wayland</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n-html="bentoCard3Desc">
+              Wayland session out of the box. SDDM and NetworkManager are deterministically enabled via <code class="font-mono text-sky-300">00-twilight.preset</code> without dual network conflicts, paired with PipeWire audio.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4: Sub-2 GiB -->
+        <div class="reveal spotlight-card p-6 sm:p-7 md:col-span-4">
+          <div class="spotlight-content">
+            <span class="inline-flex items-center gap-2 rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300" data-i18n="bentoBadgeCap">SUB-2 GiB OPTIMIZED</span>
+            <h3 class="mt-4 font-display text-xl font-bold text-white" data-i18n-html="bentoCard4Title">Lean &lt; 2 GiB Release Assets</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n-html="bentoCard4Desc">
+              Every ISO and QCOW2 stays strictly below GitHub's 2 GiB asset limit (1.69 GiB x86_64, 1.46 GiB ARM64 ISO, 1.75 GiB ARM64 QCOW2) with <code class="font-mono text-emerald-300">ZRAM (zstd / lzo-rle)</code> tuned per kernel.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 5: Clean Installed Targets -->
+        <div class="reveal spotlight-card p-6 sm:p-7 md:col-span-4">
+          <div class="spotlight-content">
+            <span class="inline-flex items-center gap-2 rounded-lg border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-1 font-mono text-[11px] text-indigo-300" data-i18n="bentoBadgeHygiene">SYSTEM HYGIENE</span>
+            <h3 class="mt-4 font-display text-xl font-bold text-white" data-i18n="bentoCard5Title">Clean Installed Targets</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n-html="bentoCard5Desc">
+              Fixed <code class="font-mono text-sky-300">apply-twilight-branding</code> chroot detection and post-install cleanup ensure installed disks remove <code class="font-mono text-slate-200">liveuser</code>, live sudoers, and autologin configs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. INTERACTIVE 4-STAGE VERIFICATION PIPELINE
+         ====================================================================== -->
+    <section id="pipeline" class="mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="pipeKicker">Automated Quality Gate</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="pipeTitle">4-Stage Verification Pipeline</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n="pipeSubtitle">
+          Click or hover any stage to inspect the telemetry checked for Twilight OS v1.3.
+        </p>
+      </div>
+
+      <div class="reveal mt-10 grid grid-cols-1 gap-4 md:grid-cols-4">
+        <button type="button" data-step="0" class="pipeline-node active-node group rounded-2xl border border-white/10 bg-[#0A0D16]/80 p-5 text-left transition duration-300 hover:border-sky-400/50">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-sky-400" data-i18n="pipeS1Tag">STAGE 01</span>
+            <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300" data-i18n="pipePass">PASS</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-white" data-i18n="pipeS1Title">GitHub Actions Parallel CI</h3>
+          <p class="mt-1.5 text-xs text-slate-400"><code class="font-mono text-slate-300">build.yml</code> &amp; <code class="font-mono text-slate-300">build-arm.yml</code></p>
+        </button>
+
+        <button type="button" data-step="1" class="pipeline-node group rounded-2xl border border-white/10 bg-[#0A0D16]/80 p-5 text-left transition duration-300 hover:border-sky-400/50">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-sky-400" data-i18n="pipeS2Tag">STAGE 02</span>
+            <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300" data-i18n="pipePass">PASS</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-white" data-i18n="pipeS2Title">QEMU Live Boot &amp; CLI Probe</h3>
+          <p class="mt-1.5 text-xs text-slate-400" data-i18n="pipeS2Sub">UEFI SquashFS, SDDM &amp; TUI</p>
+        </button>
+
+        <button type="button" data-step="2" class="pipeline-node group rounded-2xl border border-white/10 bg-[#0A0D16]/80 p-5 text-left transition duration-300 hover:border-sky-400/50">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-sky-400" data-i18n="pipeS3Tag">STAGE 03</span>
+            <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300" data-i18n="pipePass">PASS</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-white" data-i18n="pipeS3Title">E2E Disk Installation</h3>
+          <p class="mt-1.5 text-xs text-slate-400"><code class="font-mono text-slate-300">installer_core.py</code></p>
+        </button>
+
+        <button type="button" data-step="3" class="pipeline-node group rounded-2xl border border-white/10 bg-[#0A0D16]/80 p-5 text-left transition duration-300 hover:border-sky-400/50">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-sky-400" data-i18n="pipeS4Tag">STAGE 04</span>
+            <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300" data-i18n="pipePass">PASS</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-white" data-i18n="pipeS4Title">SHA-256 &amp; &lt; 2 GiB Release</h3>
+          <p class="mt-1.5 text-xs text-slate-400" data-i18n="pipeS4Sub">GitHub Assets + SHA256SUMS</p>
+        </button>
+      </div>
+
+      <div class="reveal mt-5 rounded-2xl border border-white/10 bg-[#070A13]/90 p-6 backdrop-blur-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+          <div>
+            <div id="pipe-readout-tag" class="font-mono text-xs text-sky-400">STAGE 01 // PARALLEL CI WORKFLOWS</div>
+            <h3 id="pipe-readout-title" class="mt-1 font-display text-xl font-bold text-white">GitHub Actions Parallel CI (build.yml &amp; build-arm.yml)</h3>
+          </div>
+          <span id="pipe-readout-badge" class="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+            0 Permission Warnings • &lt; 2 GiB Verified
+          </span>
+        </div>
+        <div id="pipe-readout-metrics" class="mt-4 grid gap-4 font-mono text-xs sm:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. 50 CURATED APPLICATIONS EXPLORER
+         ====================================================================== -->
+    <section id="applications" class="mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="appsKicker">Optional Software Suites</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="appsTitle">50 Curated Applications</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n="appsSubtitle">
+          Pick full packs during setup or filter below. Cross-architecture package availability is pre-checked against repository lists before installation.
+        </p>
+      </div>
+
+      <div class="reveal mt-8 flex flex-col items-center gap-4">
+        <div class="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Application categories">
+          <button type="button" class="app-tab active rounded-xl border border-sky-400/45 bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-200 shadow-[0_0_20px_rgba(0,168,255,0.2)] transition sm:text-sm" data-category="office" data-i18n="tabOffice">📝 Office &amp; Dev</button>
+          <button type="button" class="app-tab rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white sm:text-sm" data-category="media" data-i18n="tabMedia">🎨 Media &amp; Creative</button>
+          <button type="button" class="app-tab rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white sm:text-sm" data-category="gaming" data-i18n="tabGaming">🎮 Gaming</button>
+          <button type="button" class="app-tab rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white sm:text-sm" data-category="web" data-i18n="tabWeb">🌐 Web &amp; Chat</button>
+          <button type="button" class="app-tab rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white sm:text-sm" data-category="utilities" data-i18n="tabUtilities">🛠️ Utilities</button>
+        </div>
+        <div class="w-full max-w-md">
+          <input
+            type="search"
+            id="appSearchInput"
+            placeholder="Filter 50 curated apps..."
+            data-i18n-placeholder="appsSearchPlaceholder"
+            aria-label="Filter curated applications"
+            class="w-full rounded-xl border border-white/10 bg-black/55 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400/60 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div id="appsContainer" class="reveal mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- ======================================================================
+         7. SYSTEM REQUIREMENTS
+         ====================================================================== -->
+    <section id="specs" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="specsKicker">Hardware &amp; Virtualization</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="specsTitle">System Requirements</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n="specsSubtitle">
+          Streamlined for VMs and laptops while ready for multi-core desktops and Apple Silicon hypervisors.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="reveal spotlight-card p-6 sm:p-7">
+          <div class="spotlight-content">
+            <span class="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-semibold text-slate-300" data-i18n="specMinBadge">Minimum Baseline</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-white" data-i18n="specMinTitle">Live Session &amp; Light Usage</h3>
+            <dl class="mt-5 space-y-3 text-sm">
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specArchLabel">Architecture</dt><dd class="text-right font-semibold text-white" data-i18n="specMinArchVal">64-bit x86_64 or ARM64 (aarch64)</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specCpuLabel">CPU</dt><dd class="text-right font-semibold text-white" data-i18n="specMinCpuVal">2 cores (2.0 GHz+)</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specMemLabel">Memory</dt><dd class="text-right font-semibold text-white" data-i18n="specMinMemVal">4 GiB RAM (+ ZRAM swap)</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specDiskLabel">Storage</dt><dd class="text-right font-semibold text-white" data-i18n="specMinDiskVal">20 GiB disk (4 GiB USB for live ISO)</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specFirmwareLabel">Firmware</dt><dd class="text-right font-semibold text-white" data-i18n="specMinFirmwareVal">64-bit UEFI or x86_64 Legacy BIOS</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-slate-400" data-i18n="specNetLabel">Network</dt><dd class="text-right font-semibold text-white" data-i18n="specMinNetVal">Ethernet or Wi-Fi (for Pacstrap installs)</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="reveal spotlight-card p-6 sm:p-7">
+          <div class="spotlight-content">
+            <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300" data-i18n="specRecBadge">Recommended</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-white" data-i18n="specRecTitle">Daily Desktop &amp; Full Suites</h3>
+            <dl class="mt-5 space-y-3 text-sm">
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specArchLabel">Architecture</dt><dd class="text-right font-semibold text-white" data-i18n="specRecArchVal">x86_64 PC / Laptop or Apple Silicon VM</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specCpuLabel">CPU</dt><dd class="text-right font-semibold text-white" data-i18n="specRecCpuVal">4+ cores / vCPUs</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specMemLabel">Memory</dt><dd class="text-right font-semibold text-white" data-i18n="specRecMemVal">8 GiB+ RAM</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specDiskLabel">Storage</dt><dd class="text-right font-semibold text-white" data-i18n="specRecDiskVal">40 GiB+ NVMe / SSD (Btrfs or ext4)</dd></div>
+              <div class="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5"><dt class="text-slate-400" data-i18n="specGpuLabel">Graphics</dt><dd class="text-right font-semibold text-white" data-i18n="specRecGpuVal">AMD / Intel Mesa, NVIDIA (open), or VirtIO-GPU</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-slate-400" data-i18n="specVmDispLabel">VM Display</dt><dd class="text-right font-semibold text-white" data-i18n="specRecVmDispVal">VirtIO-GPU or VMSVGA (3D acceleration on)</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. DYNAMIC x86_64 / ARM64 DOWNLOAD HUB & LIVE SHA-256 VERIFIER
+         ====================================================================== -->
+    <section id="download" class="mx-auto max-w-6xl px-4 py-18 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="dlKicker">Official Release v1.3</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="dlTitle">Download Twilight OS v1.3</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n="dlSubtitle">
+          Select your architecture below. Every image is verified strictly under 2 GiB with exact SHA-256 checksums.
+        </p>
+
+        <div class="mx-auto mt-8 max-w-xl">
+          <div id="arch-pill-track" class="arch-pill-track" data-active="x86_64" role="tablist" aria-label="Architecture Selector">
+            <div class="arch-pill-slider" aria-hidden="true"></div>
+            <button type="button" id="btn-arch-x86" role="tab" aria-selected="true" class="relative z-10 rounded-full px-4 py-3 text-xs font-semibold text-white transition sm:text-sm">
+              x86_64 <span class="hidden font-normal text-sky-200/80 sm:inline">(Intel / AMD)</span>
+            </button>
+            <button type="button" id="btn-arch-arm" role="tab" aria-selected="false" class="relative z-10 rounded-full px-4 py-3 text-xs font-semibold text-slate-400 transition hover:text-white sm:text-sm">
+              ARM64 <span class="hidden font-normal text-slate-400 sm:inline">(Apple Silicon / UTM)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- x86_64 Panel -->
+      <div id="panel-x86" class="reveal mt-10 transition-all duration-300">
+        <div class="beam-card shadow-[0_25px_80px_rgba(0,168,255,0.14)]">
+          <div class="beam-card-inner p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-0.5 font-mono text-xs font-semibold text-sky-300" data-i18n="dlPrimaryIsoTag">PRIMARY ISO</span>
+                  <span class="font-mono text-xs text-slate-400" data-i18n="dlX86Meta">1.69 GiB (1,818,918,912 bytes) • UEFI &amp; Legacy BIOS • x86_64</span>
+                </div>
+                <h3 class="mt-3 font-mono text-xl font-bold text-white sm:text-2xl">twilight-os-v1.3-x86.iso</h3>
+                <p class="mt-2 max-w-xl text-sm text-slate-400" data-i18n-html="dlX86Desc">
+                  Full live KDE Plasma 6 Wayland ISO with Qt6 GUI &amp; <code class="font-mono text-sky-300">twilight-installer-cli</code>, Btrfs/ext4 subvolumes, and Intel/AMD/NVIDIA support.
+                </p>
+              </div>
+
+              <a
+                href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-x86.iso"
+                class="magnetic-btn inline-flex shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#00A8FF] to-[#3B82F6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(0,168,255,0.35)] hover:shadow-[0_0_40px_rgba(0,168,255,0.55)]"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16" /></svg>
+                <span data-i18n="dlX86Btn">Download x86_64 ISO (1.69 GiB)</span>
+              </a>
+            </div>
+
+            <div class="mt-7 grid gap-4 lg:grid-cols-2">
+              <div class="rounded-xl border border-white/10 bg-black/50 p-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="dlShaLabel">SHA-256 Checksum</span>
+                  <button type="button" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d" data-i18n="copyBtn" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-sky-300 transition hover:bg-sky-500/20">Copy</button>
+                </div>
+                <p class="mt-2 break-all font-mono text-xs text-slate-300">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</p>
+              </div>
+
+              <div class="rounded-xl border border-white/10 bg-black/50 p-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400" data-i18n="dlFlashLabel">Quick USB Flash (dd / Ventoy)</span>
+                  <button type="button" data-copy="sudo dd bs=4M if=twilight-os-v1.3-x86.iso of=/dev/sdX status=progress oflag=sync" data-i18n="copyBtn" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-sky-300 transition hover:bg-sky-500/20">Copy</button>
+                </div>
+                <p class="mt-2 overflow-x-auto whitespace-nowrap font-mono text-xs text-emerald-300">sudo dd bs=4M if=twilight-os-v1.3-x86.iso of=/dev/sdX status=progress oflag=sync</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARM64 Panel -->
+      <div id="panel-arm" class="mt-10 hidden transition-all duration-300">
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- ARM64 ISO -->
+          <div class="spotlight-card p-6 sm:p-7">
+            <div class="spotlight-content flex h-full flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-0.5 font-mono text-xs font-semibold text-sky-300" data-i18n="dlArmIsoTag">LIVE INSTALLER ISO</span>
+                  <span class="font-mono text-xs text-emerald-400">1.46 GiB (1,570,199,552 B)</span>
+                </div>
+                <h3 class="mt-4 font-mono text-lg font-bold text-white sm:text-xl">twilight-os-v1.3-arm.iso</h3>
+                <p class="mt-2 text-sm text-slate-400" data-i18n="dlArmIsoDesc">
+                  Bootable AArch64 UEFI GRUB2 live ISO with full Plasma 6 desktop and interactive installers.
                 </p>
 
-                <!-- Architecture Switcher + Instant Download Panel -->
-                <div class="hero-download-panel">
-                    <div class="arch-switcher" role="tablist" aria-label="Select target architecture">
-                        <button class="arch-tab active" type="button" role="tab" aria-selected="true" data-arch="x86_64">
-                            <span class="arch-tab-icon" aria-hidden="true">🖥️</span>
-                            <span class="arch-tab-label">
-                                <strong data-i18n="archX86Title">x86_64 PC &amp; VM</strong>
-                                <small data-i18n="archX86Sub">Intel / AMD &bull; UEFI &amp; Legacy BIOS</small>
-                            </span>
-                        </button>
-                        <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="arm64">
-                            <span class="arch-tab-icon" aria-hidden="true">🍏</span>
-                            <span class="arch-tab-label">
-                                <strong data-i18n="archArmTitle">ARM64 / Apple Silicon</strong>
-                                <small data-i18n="archArmSub">M1–M4 UTM / QEMU &bull; AArch64 UEFI</small>
-                            </span>
-                        </button>
-                    </div>
-
-                    <div class="hero-panel-body" id="heroPanelBody">
-                        <div class="hero-action-row">
-                            <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-x86.iso" class="btn btn-primary btn-hero-dl" id="heroPrimaryBtn">
-                                <span aria-hidden="true">⬇</span>
-                                <span id="heroPrimaryLabel">Download x86_64 ISO (1.69 GiB)</span>
-                            </a>
-                            <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener" class="btn btn-secondary" id="heroSecondaryBtn">
-                                Release v1.3 Notes
-                            </a>
-                        </div>
-
-                        <div class="hero-checksum-bar">
-                            <div class="checksum-meta">
-                                <span class="meta-chip" id="heroFileChip"><code>twilight-os-v1.3-x86.iso</code></span>
-                                <span class="meta-chip" id="heroSizeChip">1,818,918,912 bytes (&lt; 2 GiB)</span>
-                            </div>
-                            <div class="hash-copy-row">
-                                <span class="hash-tag">SHA-256</span>
-                                <code class="hash-value" id="heroShaValue">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</code>
-                                <button type="button" class="btn-copy-inline" id="heroCopyShaBtn" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d" data-i18n="copyBtn">
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="mt-5 rounded-xl border border-white/10 bg-black/50 p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] text-slate-400">SHA-256</span>
+                    <button type="button" data-copy="a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54" data-i18n="copyBtn" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-sky-300 transition hover:bg-sky-500/20">Copy</button>
+                  </div>
+                  <p class="mt-1.5 break-all font-mono text-[11px] text-slate-300">a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54</p>
                 </div>
+              </div>
 
-                <!-- Telemetry Strip -->
-                <div class="status-ribbon" id="status">
-                    <div class="status-item">
-                        <span class="status-dot online" aria-hidden="true"></span>
-                        <span class="status-label" data-i18n="statReleaseLabel">Release</span>
-                        <span class="status-val status-success" id="releaseTag">v1.3 (Verified)</span>
-                    </div>
-                    <div class="status-divider" aria-hidden="true"></div>
-                    <div class="status-item">
-                        <span class="status-label" data-i18n="statCiLabel">CI Builds</span>
-                        <span class="status-val status-success" id="ciStatus" data-i18n="statCiPassing">✓ x86_64 &amp; ARM64 Passing</span>
-                    </div>
-                    <div class="status-divider" aria-hidden="true"></div>
-                    <div class="status-item">
-                        <span class="status-label" data-i18n="statSingleLabel">Single File</span>
-                        <span class="status-val" id="isoSize" data-i18n="statSingleVal">All Assets &lt; 2 GiB</span>
-                    </div>
-                    <div class="status-divider" aria-hidden="true"></div>
-                    <div class="status-item">
-                        <span class="status-label" data-i18n="statInstallersLabel">Installers</span>
-                        <span class="status-val" data-i18n="statInstallersVal">Qt6 GUI + TUI CLI</span>
-                    </div>
-                </div>
+              <a
+                href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.iso"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00A8FF] to-[#3B82F6] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+              >
+                <span data-i18n="dlArmIsoBtn">Download ARM64 ISO (1.46 GiB)</span>
+              </a>
             </div>
-        </section>
+          </div>
 
-        <!-- Desktop & Terminal Showcase -->
-        <section class="showcase-section" id="showcase">
-            <div class="container showcase-grid">
-                <div class="showcase-media-card">
-                    <img src="assets/wallpaper.png" alt="Twilight OS Night Horizon 5K Wallpaper" class="showcase-img" loading="eager">
-                    <div class="showcase-caption">
-                        <span class="showcase-badge" data-i18n="showcaseBadge">5K Artwork &bull; CC0 Public Domain</span>
-                        <h3 data-i18n="showcaseTitle">Twilight Horizon Desktop &amp; Greeter Theme</h3>
-                        <p data-i18n-html="showcaseDesc">
-                            Unified look across KDE Plasma 6 Wayland, lock screen, SDDM login greeter, and terminal banners.
-                            Artwork base by <strong>xyproto</strong> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>).
-                        </p>
-                    </div>
+          <!-- ARM64 QCOW2 -->
+          <div class="beam-card">
+            <div class="beam-card-inner flex h-full flex-col justify-between p-6 sm:p-7">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full border border-indigo-400/40 bg-indigo-500/15 px-3 py-0.5 font-mono text-xs font-semibold text-indigo-300" data-i18n="dlArmQcowTag">READY-TO-BOOT VM</span>
+                  <span class="font-mono text-xs text-emerald-400">1.75 GiB (1,880,358,912 B)</span>
+                </div>
+                <h3 class="mt-4 font-mono text-lg font-bold text-white sm:text-xl">twilight-os-v1.3-arm.qcow2</h3>
+                <p class="mt-2 text-sm text-slate-400" data-i18n-html="dlArmQcowDesc">
+                  Pre-installed disk image tuned for <strong class="text-white">UTM</strong> &amp; <strong class="text-white">QEMU HVF</strong> (<code class="font-mono text-sky-300">accel=hvf</code>) on Apple Silicon Macs.
+                </p>
+
+                <div class="mt-4 rounded-xl border border-white/10 bg-black/50 p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] text-slate-400">SHA-256</span>
+                    <button type="button" data-copy="bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a" data-i18n="copyBtn" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-sky-300 transition hover:bg-sky-500/20">Copy</button>
+                  </div>
+                  <p class="mt-1.5 break-all font-mono text-[11px] text-slate-300">bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a</p>
                 </div>
 
-                <div class="terminal-card" aria-label="Twilight OS Fastfetch Preview">
-                    <div class="terminal-topbar">
-                        <div class="term-dots" aria-hidden="true">
-                            <span></span><span></span><span></span>
-                        </div>
-                        <span class="term-title">liveuser@twilight-os &mdash; konsole</span>
-                    </div>
-                    <pre class="terminal-body"><code><span class="t-accent">          *             .</span>                 <span class="t-bold">liveuser@twilight-os</span>
-<span class="t-accent">               .---.           *</span>          --------------------
-<span class="t-accent">              /     \</span>                     <span class="t-key">OS</span>       Twilight OS x86_64 / aarch64
-<span class="t-accent">             |   /\  \     .</span>              <span class="t-key">Kernel</span>   Linux 7.3 (Rolling Arch)
-<span class="t-accent">             |  /  \  \</span>                   <span class="t-key">Desktop</span>  KDE Plasma 6 (Wayland)
-<span class="t-accent">              \ '._ \  \</span>                  <span class="t-key">Audio</span>    PipeWire + WirePlumber
-<span class="t-accent">               '--'  `--'</span>                 <span class="t-key">Memory</span>   ZRAM (zstd / lzo-rle)
-<span class="t-cyan">        ~~~~~~~~~~~~~~~~~~~~~~</span>            <span class="t-key">Network</span>  NetworkManager
-<span class="t-purple">             TWILIGHT OS</span>                  <span class="t-key">Install</span>  twilight-installer-gui | -cli</code></pre>
-                    <div class="terminal-footer">
-                        <span data-i18n="termPrompt">Need terminal setup over serial or SSH?</span>
-                        <div class="term-cmd-chip">
-                            <code>sudo twilight-installer-cli</code>
-                            <button type="button" class="btn-copy-inline" data-copy="sudo twilight-installer-cli" data-i18n="copyBtn">Copy</button>
-                        </div>
-                    </div>
+                <div class="mt-3 rounded-xl border border-white/10 bg-black/60 p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] text-slate-400" data-i18n="dlQemuLabel">QEMU HVF Boot Example (macOS)</span>
+                    <button type="button" data-copy="cp /opt/homebrew/share/qemu/edk2-arm-vars.fd ./arm-vars.fd && qemu-system-aarch64 -machine virt,accel=hvf -cpu host -smp 4 -m 4096 -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd -drive if=pflash,format=raw,file=./arm-vars.fd -device virtio-gpu-pci -drive if=none,id=hd0,file=twilight-os-v1.3-arm.qcow2,format=qcow2 -device virtio-blk-pci,drive=hd0 -netdev user,id=net0 -device virtio-net-pci,netdev=net0" data-i18n="copyBtn" class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-sky-300 transition hover:bg-sky-500/20">Copy</button>
+                  </div>
+                  <p class="mt-1.5 overflow-x-auto whitespace-nowrap font-mono text-[11px] text-emerald-300">
+                    qemu-system-aarch64 -machine virt,accel=hvf -cpu host -m 4096 -smp 4 ... twilight-os-v1.3-arm.qcow2
+                  </p>
                 </div>
+              </div>
+
+              <a
+                href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.qcow2"
+                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-5 py-3 text-sm font-semibold text-sky-200 transition hover:bg-sky-500/25"
+              >
+                <span data-i18n="dlArmQcowBtn">Download ARM64 QCOW2 (1.75 GiB)</span>
+              </a>
             </div>
-        </section>
-
-        <!-- Technical Highlights -->
-        <section class="features-section" id="features">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-kicker" data-i18n="featuresKicker">Architecture &amp; Engineering</span>
-                    <h2 data-i18n="featuresTitle">Technical Highlights</h2>
-                    <p data-i18n="featuresSubtitle">Every layer from bootloader to desktop session is tuned for predictable booting, clean hardware bring-up, and reliable disk installs.</p>
-                </div>
-
-                <div class="features-grid">
-                    <article class="feature-card">
-                        <div class="feature-icon">⚡</div>
-                        <h3 data-i18n="f1Title">Arch Linux Rolling Core</h3>
-                        <p data-i18n-html="f1Desc">Built on upstream Arch Linux (<code>x86_64</code>) and Arch Linux ARM (<code>aarch64</code>) with <code>ParallelDownloads = 4</code>, Pacman official repos, and Flatpak support.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">🚀</div>
-                        <h3 data-i18n="f2Title">KDE Plasma 6 on Wayland</h3>
-                        <p data-i18n="f2Desc">KWin Wayland session with SDDM greeter, PipeWire/WirePlumber low-latency audio, fractional scaling, and Twilight Horizon visual defaults.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">🛠️</div>
-                        <h3 data-i18n="f3Title">Unified GUI &amp; CLI Installer</h3>
-                        <p data-i18n-html="f3Desc">Both the Qt6 wizard (<code>twilight-installer-gui</code>) and terminal setup assistant (<code>twilight-installer-cli</code>) share the verified <code>installer_core</code> engine with retry handling.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">💾</div>
-                        <h3 data-i18n="f4Title">ZRAM + Btrfs or ext4</h3>
-                        <p data-i18n-html="f4Desc">Guided target partitioning supporting Btrfs subvolumes (<code>@</code>, <code>@home</code>, <code>@var_log</code>) or <code>ext4</code>, paired with automatic ZRAM swap (<code>zstd</code> / <code>lzo-rle</code>).</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">🛡️</div>
-                        <h3 data-i18n="f5Title">UEFI &amp; Legacy BIOS Support</h3>
-                        <p data-i18n-html="f5Desc">Boots cleanly on modern GPT UEFI hardware (<code>systemd-boot</code> / <code>GRUB2</code>), Legacy MBR BIOS PCs (<code>Syslinux</code> + <code>GRUB2</code>), and includes Safe Graphics (<code>nomodeset</code>).</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">🧬</div>
-                        <h3 data-i18n="f6Title">x86_64 &amp; ARM64 Parity</h3>
-                        <p data-i18n-html="f6Desc">Unified systemd service presets (<code>NetworkManager</code> active, no dual network daemon conflicts), Mesa &amp; <code>nvidia-open</code> (x86_64), plus native ARM64 Live ISO &amp; QCOW2.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 50 Curated Applications -->
-        <section class="apps-section" id="applications">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-kicker" data-i18n="appsKicker">Optional Software Packs</span>
-                    <h2 data-i18n="appsTitle">50 Curated Applications</h2>
-                    <p data-i18n="appsSubtitle">Select entire productivity, creative, gaming, web, or utility suites inside the installer. Cross-architecture package availability is pre-checked before installation.</p>
-                </div>
-
-                <div class="apps-controls">
-                    <div class="apps-tabs" role="tablist" aria-label="Application categories">
-                        <button class="app-tab active" type="button" data-category="office" data-i18n="tabOffice">📝 Office &amp; Dev</button>
-                        <button class="app-tab" type="button" data-category="media" data-i18n="tabMedia">🎨 Media &amp; Creative</button>
-                        <button class="app-tab" type="button" data-category="gaming" data-i18n="tabGaming">🎮 Gaming</button>
-                        <button class="app-tab" type="button" data-category="web" data-i18n="tabWeb">🌐 Web &amp; Chat</button>
-                        <button class="app-tab" type="button" data-category="utilities" data-i18n="tabUtilities">🛠️ Utilities</button>
-                    </div>
-                    <div class="apps-search-wrap">
-                        <input type="search" id="appSearchInput" class="apps-search-input" placeholder="Filter 50 curated apps..." data-i18n-placeholder="appsSearchPlaceholder" aria-label="Filter curated applications">
-                    </div>
-                </div>
-
-                <div class="apps-container" id="appsContainer">
-                    <!-- Populated by script.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- System Requirements -->
-        <section class="specs-section" id="requirements">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-kicker" data-i18n="specsKicker">Hardware &amp; Virtualization</span>
-                    <h2 data-i18n="specsTitle">System Requirements</h2>
-                    <p data-i18n="specsSubtitle">Lightweight enough for modest VMs and laptops, yet ready for modern workstations and Apple Silicon hypervisors.</p>
-                </div>
-
-                <div class="specs-grid">
-                    <div class="spec-card">
-                        <div class="spec-header">
-                            <span class="spec-badge" data-i18n="specMinBadge">Minimum Baseline</span>
-                            <h3 data-i18n="specMinTitle">Live Session &amp; Light Usage</h3>
-                        </div>
-                        <ul class="spec-list">
-                            <li><span data-i18n="specArchLabel">Architecture</span><strong data-i18n="specMinArchVal">64-bit x86_64 or ARM64 (aarch64)</strong></li>
-                            <li><span data-i18n="specCpuLabel">CPU</span><strong data-i18n="specMinCpuVal">2 cores (2.0 GHz+)</strong></li>
-                            <li><span data-i18n="specMemLabel">Memory</span><strong data-i18n="specMinMemVal">4 GiB RAM (plus ZRAM swap)</strong></li>
-                            <li><span data-i18n="specDiskLabel">Storage</span><strong data-i18n="specMinDiskVal">20 GiB disk (4 GiB USB for live ISO)</strong></li>
-                            <li><span data-i18n="specFirmwareLabel">Firmware</span><strong data-i18n="specMinFirmwareVal">UEFI 64-bit or x86_64 Legacy BIOS</strong></li>
-                            <li><span data-i18n="specNetLabel">Network</span><strong data-i18n="specMinNetVal">Ethernet or Wi-Fi (needed for Pacstrap install)</strong></li>
-                        </ul>
-                    </div>
-
-                    <div class="spec-card spec-card-accent">
-                        <div class="spec-header">
-                            <span class="spec-badge badge-recommended" data-i18n="specRecBadge">Recommended</span>
-                            <h3 data-i18n="specRecTitle">Daily Desktop &amp; Full Suites</h3>
-                        </div>
-                        <ul class="spec-list">
-                            <li><span data-i18n="specArchLabel">Architecture</span><strong data-i18n="specRecArchVal">x86_64 PC / Laptop or Apple Silicon VM</strong></li>
-                            <li><span data-i18n="specCpuLabel">CPU</span><strong data-i18n="specRecCpuVal">4+ cores / vCPUs</strong></li>
-                            <li><span data-i18n="specMemLabel">Memory</span><strong data-i18n="specRecMemVal">8 GiB+ RAM</strong></li>
-                            <li><span data-i18n="specDiskLabel">Storage</span><strong data-i18n="specRecDiskVal">40 GiB+ NVMe / SSD (Btrfs or ext4)</strong></li>
-                            <li><span data-i18n="specGpuLabel">Graphics</span><strong data-i18n="specRecGpuVal">AMD / Intel Mesa, NVIDIA (open kernel), or VirtIO-GPU</strong></li>
-                            <li><span data-i18n="specVmDispLabel">VM Display</span><strong data-i18n="specRecVmDispVal">VirtIO-GPU or VMSVGA (3D acceleration on)</strong></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Official Downloads & SHA-256 Checksums -->
-        <section class="download-section" id="downloads">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-kicker" data-i18n="dlKicker">GitHub Release v1.3</span>
-                    <h2 data-i18n="dlTitle">Download &amp; Verify Images</h2>
-                    <p data-i18n-html="dlSubtitle">Every asset is a single file strictly under 2&nbsp;GiB and verified by SHA-256 digest directly against the published GitHub Release.</p>
-                </div>
-
-                <div class="download-matrix">
-                    <!-- x86_64 ISO -->
-                    <article class="dl-card">
-                        <div class="dl-card-top">
-                            <div class="dl-badges">
-                                <span class="version-badge">v1.3</span>
-                                <span class="arch-badge">x86_64</span>
-                            </div>
-                            <h3 data-i18n="dlX86Title">PC Edition Live ISO</h3>
-                            <p data-i18n="dlX86Desc">For Intel &amp; AMD PCs, laptops, VirtualBox, VMware, and x86_64 QEMU/KVM.</p>
-                        </div>
-
-                        <ul class="dl-meta">
-                            <li><strong data-i18n="dlFileLabel">File:</strong> <code>twilight-os-v1.3-x86.iso</code></li>
-                            <li><strong data-i18n="dlSizeLabel">Size:</strong> <span data-i18n="dlX86Size">1.69 GiB (1,818,918,912 bytes)</span></li>
-                            <li><strong data-i18n="dlBootLabel">Boot:</strong> <span data-i18n="dlX86Boot">UEFI (systemd-boot) &amp; Legacy BIOS (Syslinux)</span></li>
-                        </ul>
-
-                        <div class="dl-sha-box">
-                            <div class="dl-sha-head">
-                                <span>SHA-256</span>
-                                <button type="button" class="btn-copy-inline" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d" data-i18n="copyHashBtn">Copy Hash</button>
-                            </div>
-                            <code class="dl-sha-code">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</code>
-                        </div>
-
-                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-x86.iso" class="btn-download-primary">
-                            ⬇ <span data-i18n="btnHeroX86">Download x86_64 ISO (1.69 GiB)</span>
-                        </a>
-                    </article>
-
-                    <!-- ARM64 Live ISO -->
-                    <article class="dl-card">
-                        <div class="dl-card-top">
-                            <div class="dl-badges">
-                                <span class="version-badge">v1.3</span>
-                                <span class="arch-badge arch-arm">ARM64 ISO</span>
-                            </div>
-                            <h3 data-i18n="dlArmIsoTitle">ARM64 Bootable Live ISO</h3>
-                            <p data-i18n="dlArmIsoDesc">Bootable AArch64 UEFI SquashFS live image with full KDE Plasma 6 and installers.</p>
-                        </div>
-
-                        <ul class="dl-meta">
-                            <li><strong data-i18n="dlFileLabel">File:</strong> <code>twilight-os-v1.3-arm.iso</code></li>
-                            <li><strong data-i18n="dlSizeLabel">Size:</strong> <span data-i18n="dlArmIsoSize">1.46 GiB (1,570,199,552 bytes)</span></li>
-                            <li><strong data-i18n="dlBootLabel">Boot:</strong> <span data-i18n="dlArmIsoBoot">AArch64 UEFI GRUB2 (UTM, QEMU, Fusion)</span></li>
-                        </ul>
-
-                        <div class="dl-sha-box">
-                            <div class="dl-sha-head">
-                                <span>SHA-256</span>
-                                <button type="button" class="btn-copy-inline" data-copy="a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54" data-i18n="copyHashBtn">Copy Hash</button>
-                            </div>
-                            <code class="dl-sha-code">a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54</code>
-                        </div>
-
-                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.iso" class="btn-download-primary">
-                            ⬇ <span data-i18n="btnHeroArmIso">Download ARM64 ISO (1.46 GiB)</span>
-                        </a>
-                    </article>
-
-                    <!-- ARM64 QCOW2 -->
-                    <article class="dl-card">
-                        <div class="dl-card-top">
-                            <div class="dl-badges">
-                                <span class="version-badge">v1.3</span>
-                                <span class="arch-badge arch-arm">ARM64 VM</span>
-                            </div>
-                            <h3 data-i18n="dlArmQcowTitle">ARM64 Ready QCOW2 Disk</h3>
-                            <p data-i18n="dlArmQcowDesc">Pre-installed disk image for Apple Silicon UTM and QEMU &mdash; zero installation wait.</p>
-                        </div>
-
-                        <ul class="dl-meta">
-                            <li><strong data-i18n="dlFileLabel">File:</strong> <code>twilight-os-v1.3-arm.qcow2</code></li>
-                            <li><strong data-i18n="dlSizeLabel">Size:</strong> <span data-i18n="dlArmQcowSize">1.75 GiB (1,880,358,912 bytes)</span></li>
-                            <li><strong data-i18n="dlBootLabel">Boot:</strong> <span data-i18n="dlArmQcowBoot">AArch64 UEFI Direct Disk (VirtIO-GPU)</span></li>
-                        </ul>
-
-                        <div class="dl-sha-box">
-                            <div class="dl-sha-head">
-                                <span>SHA-256</span>
-                                <button type="button" class="btn-copy-inline" data-copy="bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a" data-i18n="copyHashBtn">Copy Hash</button>
-                            </div>
-                            <code class="dl-sha-code">bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a</code>
-                        </div>
-
-                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.qcow2" class="btn-download-secondary">
-                            💾 <span data-i18n="btnHeroArmQcow">Download ARM64 QCOW2 (1.75 GiB)</span>
-                        </a>
-                    </article>
-                </div>
-
-                <div class="verify-banner">
-                    <div class="verify-banner-info">
-                        <h4 data-i18n-html="verifyTitle">Verify integrity with <code>SHA256SUMS.txt</code></h4>
-                        <p data-i18n="verifyDesc">Download the signed release manifest alongside any image and check your file locally before flashing or booting.</p>
-                    </div>
-                    <div class="verify-banner-actions">
-                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt" class="btn btn-secondary" data-i18n="verifyBtn">
-                            Download SHA256SUMS.txt
-                        </a>
-                        <div class="term-cmd-chip">
-                            <code>shasum -a 256 -c SHA256SUMS.txt</code>
-                            <button type="button" class="btn-copy-inline" data-copy="shasum -a 256 -c SHA256SUMS.txt" data-i18n="copyBtn">Copy</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Quick-Start USB Flashing & VM Guides -->
-        <section class="guide-section" id="install-guide">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-kicker" data-i18n="guideKicker">Quick-Start Guides</span>
-                    <h2 data-i18n="guideTitle">Flash USB Drives or Boot in a VM</h2>
-                    <p data-i18n="guideSubtitle">Choose your platform below for copy-ready commands and tested firmware settings.</p>
-                </div>
-
-                <div class="guide-tabs" role="tablist" aria-label="Deployment method">
-                    <button class="guide-tab active" type="button" data-guide="dd" data-i18n="guideTabDd">🐧 dd (Linux / macOS)</button>
-                    <button class="guide-tab" type="button" data-guide="ventoy" data-i18n="guideTabVentoy">⚡ Ventoy</button>
-                    <button class="guide-tab" type="button" data-guide="rufus" data-i18n="guideTabRufus">🪟 Rufus (Windows)</button>
-                    <button class="guide-tab" type="button" data-guide="utm" data-i18n="guideTabUtm">🍏 UTM (Apple Silicon)</button>
-                    <button class="guide-tab" type="button" data-guide="qemu" data-i18n="guideTabQemu">🧰 QEMU CLI</button>
-                </div>
-
-                <div class="guide-panel" id="guidePanel">
-                    <!-- Rendered dynamically & hydrated via script.js -->
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-left">
-                <span class="brand-icon" aria-hidden="true">🌌</span>
-                <span data-i18n-html="footerCrafted">Twilight OS v1.3 &mdash; Crafted by <a href="https://github.com/ard-tube" target="_blank" rel="noopener">Arda</a></span>
-            </div>
-            <div class="footer-links">
-                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener" data-i18n="footerRepo">Repository</a>
-                <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener" data-i18n="footerRelease">Release v1.3</a>
-                <a href="https://github.com/ard-tube/twilight-os/issues" target="_blank" rel="noopener" data-i18n="footerIssues">Issues</a>
-                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" data-i18n="footerArt">Artwork: xyproto (CC0)</a>
-                <a href="https://github.com/ard-tube/twilight-os/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
-            </div>
+          </div>
         </div>
-    </footer>
+      </div>
 
-    <div class="toast" id="copyToast" role="status" aria-live="polite">Copied to clipboard</div>
+      <!-- Interactive Live SHA-256 Checksum Verifier -->
+      <div class="reveal mt-8 rounded-2xl border border-white/10 bg-[#080B14]/85 p-5 backdrop-blur-xl sm:p-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 class="font-display text-base font-bold text-white" data-i18n="verifyTitle">Verify Checksum Integrity</h3>
+            <p class="mt-0.5 text-xs text-slate-400" data-i18n-html="verifySubtitle">
+              Paste your local <code class="font-mono text-sky-300">sha256sum</code> / <code class="font-mono text-sky-300">shasum</code> digest below or grab <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt" class="text-sky-300 underline hover:text-sky-200">SHA256SUMS.txt</a>.
+            </p>
+          </div>
+          <div class="flex flex-1 flex-col gap-2 sm:flex-row md:max-w-xl">
+            <input
+              id="checksum-verify-input"
+              type="text"
+              placeholder="Paste SHA-256 hash here..."
+              data-i18n-placeholder="verifyPlaceholder"
+              class="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-2.5 font-mono text-xs text-white placeholder-slate-500 focus:border-sky-400/60 focus:outline-none"
+            />
+            <div id="checksum-verify-status" class="flex shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-slate-400">
+              Awaiting Hash
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script src="translations.js"></script>
-    <script src="script.js"></script>
+    <!-- ======================================================================
+         9. QUICK-START FLASHING & VM DEPLOYMENT GUIDES
+         ====================================================================== -->
+    <section id="guides" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="guideKicker">Quick-Start Deployment</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="guideTitle">Flash USB Drives or Boot in a VM</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n="guideSubtitle">
+          Pick your tool below for copy-ready flashing commands and tested hypervisor parameters.
+        </p>
+      </div>
+
+      <div class="reveal mt-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Deployment guides">
+        <button type="button" class="guide-tab" data-guide="dd" data-i18n="guideTabDd">🐧 dd (Linux / macOS)</button>
+        <button type="button" class="guide-tab" data-guide="ventoy" data-i18n="guideTabVentoy">⚡ Ventoy</button>
+        <button type="button" class="guide-tab" data-guide="rufus" data-i18n="guideTabRufus">🪟 Rufus (Windows)</button>
+        <button type="button" class="guide-tab" data-guide="utm" data-i18n="guideTabUtm">🍏 UTM (Apple Silicon)</button>
+        <button type="button" class="guide-tab" data-guide="qemu" data-i18n="guideTabQemu">🧰 QEMU CLI</button>
+      </div>
+
+      <div id="guidePanel" class="reveal spotlight-card mt-6 p-6 sm:p-8"></div>
+    </section>
+
+    <!-- ======================================================================
+         10. CONTRIBUTORS & MADE WITH LOVE BY ARDA BORULU
+         ====================================================================== -->
+    <section id="contributors" class="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 lg:px-8">
+      <div class="reveal text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400" data-i18n="contribKicker">Contributors &amp; Makers</span>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="contribTitle">Built Together With Love</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" data-i18n="contribSubtitle">
+          Human craft meets agentic systems engineering and generative design.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <!-- Arda Borulu -->
+        <article class="reveal beam-card">
+          <div class="beam-card-inner flex h-full flex-col justify-between p-6">
+            <div>
+              <span class="inline-flex items-center rounded-lg border border-sky-400/35 bg-sky-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-sky-300" data-i18n="contribArdaRole">CREATOR &amp; MAINTAINER</span>
+              <h3 class="mt-4 font-display text-2xl font-bold text-white" data-i18n="contribArdaName">Arda Borulu</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300" data-i18n="contribArdaDesc">
+                Conceived Twilight OS, shaped the user experience, directed hardware/VM priorities, and oversees every release.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 font-mono text-xs font-semibold text-rose-200">
+              <span data-i18n="contribArdaBadge">Made with ❤️ by Arda Borulu</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Antigravity -->
+        <article class="reveal spotlight-card p-6">
+          <div class="spotlight-content flex h-full flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center rounded-lg border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-300" data-i18n="contribAntiRole">AUTONOMOUS ENGINEER</span>
+              <h3 class="mt-4 font-display text-xl font-bold text-white" data-i18n="contribAntiName">Antigravity</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="contribAntiDesc">
+                Resolved boot, GRUB, preset, and installer issues, ran QEMU UEFI/HVF verifications, published v1.3, and localized the site.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-indigo-200" data-i18n="contribAntiBadge">
+              Systems, QEMU QA &amp; Release
+            </div>
+          </div>
+        </article>
+
+        <!-- Gemini -->
+        <article class="reveal spotlight-card p-6">
+          <div class="spotlight-content flex h-full flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300" data-i18n="contribGeminiRole">AI DESIGN PARTNER</span>
+              <h3 class="mt-4 font-display text-xl font-bold text-white" data-i18n="contribGeminiName">Gemini</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="contribGeminiDesc">
+                Co-designed the OLED Obsidian UI showcase concept, animated Aurora canvas visuals, and interactive Bento card aesthetics.
+              </p>
+            </div>
+            <div class="mt-5 inline-flex items-center rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-emerald-200" data-i18n="contribGeminiBadge">
+              UI Concept &amp; Visual Polish
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       11. FOOTER
+       ======================================================================== -->
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#030408]/90 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="font-display text-lg font-bold tracking-wider text-white">TWILIGHT OS</span>
+            <span class="rounded-full border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] text-sky-300">v1.3</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-400" data-i18n-html="footerSub">Arch Linux &amp; KDE Plasma 6 Wayland — Made with ❤️ by <strong class="text-white">Arda Borulu</strong>.</p>
+          <div class="mt-3 flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+            <span class="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5">x86_64</span>
+            <span class="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5">ARM64 / HVF</span>
+            <span class="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5">Btrfs / ext4</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-sm text-slate-400">
+          <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" data-i18n="footerRepo">GitHub Repo</a>
+          <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" data-i18n="footerReleases">Release v1.3</a>
+          <a href="https://github.com/ard-tube/twilight-os/actions" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" data-i18n="footerActions">Actions CI</a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" data-i18n="footerArt">Artwork: xyproto (CC0)</a>
+          <a href="https://github.com/ard-tube/twilight-os/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" data-i18n="footerLicense">GPL-3.0</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
