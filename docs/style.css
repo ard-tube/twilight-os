@@ -128,14 +128,15 @@ code {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 18px;
 }
 
 .nav-links a {
     text-decoration: none;
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
+    white-space: nowrap;
     transition: color 0.18s ease;
     display: inline-flex;
     align-items: center;
@@ -149,7 +150,7 @@ code {
 .btn-nav {
     background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
     color: #0b0d14 !important;
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 10px;
     font-weight: 700 !important;
     transition: transform 0.18s ease, opacity 0.18s ease;
@@ -158,6 +159,53 @@ code {
 .btn-nav:hover {
     transform: translateY(-1px);
     opacity: 0.94;
+}
+
+.nav-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(16, 18, 28, 0.92);
+    border: 1px solid var(--border-subtle);
+}
+
+.lang-globe {
+    font-size: 13px;
+    padding: 0 5px 0 4px;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-btn.active {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+    color: #090b12;
 }
 
 .mobile-menu-btn {
@@ -1237,7 +1285,7 @@ code {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
     .showcase-grid {
         grid-template-columns: 1fr;
     }
@@ -1282,6 +1330,23 @@ code {
 
     .btn-nav {
         justify-content: center !important;
+    }
+}
+
+@media (max-width: 540px) {
+    .nav-version,
+    .lang-globe {
+        display: none;
+    }
+
+    .brand {
+        font-size: 16px;
+        gap: 7px;
+    }
+
+    .lang-btn {
+        padding: 5px 6px;
+        font-size: 11px;
     }
 }
 

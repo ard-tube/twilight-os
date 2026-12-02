@@ -59,24 +59,34 @@
                 <span class="nav-version">v1.3</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-
             <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-                <a href="#features" class="nav-item">Highlights</a>
-                <a href="#applications" class="nav-item">50 Apps</a>
-                <a href="#requirements" class="nav-item">Specs</a>
-                <a href="#downloads" class="nav-item">Checksums</a>
-                <a href="#install-guide" class="nav-item">Install Guide</a>
+                <a href="#features" class="nav-item" data-i18n="navHighlights">Highlights</a>
+                <a href="#applications" class="nav-item" data-i18n="navApps">50 Apps</a>
+                <a href="#requirements" class="nav-item" data-i18n="navSpecs">Specs</a>
+                <a href="#downloads" class="nav-item" data-i18n="navChecksums">Checksums</a>
+                <a href="#install-guide" class="nav-item" data-i18n="navGuide">Install Guide</a>
                 <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener" class="nav-item github-link">
                     <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
                     <span>GitHub</span>
                 </a>
-                <a href="#downloads" class="btn-nav nav-item">Download v1.3</a>
+                <a href="#downloads" class="btn-nav nav-item" data-i18n="navDownload">Download v1.3</a>
             </nav>
+
+            <div class="nav-right-controls">
+                <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language selector">
+                    <span class="lang-globe" aria-hidden="true">🌐</span>
+                    <button type="button" class="lang-btn active" data-lang="en" title="English" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="tr" title="Türkçe" aria-pressed="false">TR</button>
+                    <button type="button" class="lang-btn" data-lang="de" title="Deutsch" aria-pressed="false">DE</button>
+                    <button type="button" class="lang-btn" data-lang="fr" title="Français" aria-pressed="false">FR</button>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -88,15 +98,15 @@
             <div class="container hero-inner">
                 <div class="hero-eyebrow">
                     <span class="pulse-dot" aria-hidden="true"></span>
-                    <span>Release v1.3 Verified &bull; Arch Rolling Core &bull; KDE Plasma 6 Wayland</span>
+                    <span data-i18n="heroEyebrow">Release v1.3 Verified &bull; Arch Rolling Core &bull; KDE Plasma 6 Wayland</span>
                 </div>
 
                 <h1 class="hero-title">
-                    Pure Arch Speed.<br>
-                    <span class="gradient-text">Built for Modern Hardware.</span>
+                    <span data-i18n="heroTitleLine1">Pure Arch Speed.</span><br>
+                    <span class="gradient-text" data-i18n="heroTitleLine2">Built for Modern Hardware.</span>
                 </h1>
 
-                <p class="hero-subtitle">
+                <p class="hero-subtitle" data-i18n-html="heroSubtitle">
                     A focused rolling-release Linux distribution powered by KDE Plasma 6 on Wayland, unified Qt6 GUI &amp; terminal TUI installers, ZRAM compression, Btrfs/ext4 provisioning, and full <code>x86_64</code> &amp; <code>ARM64</code> parity under 2&nbsp;GiB.
                 </p>
 
@@ -106,15 +116,15 @@
                         <button class="arch-tab active" type="button" role="tab" aria-selected="true" data-arch="x86_64">
                             <span class="arch-tab-icon" aria-hidden="true">🖥️</span>
                             <span class="arch-tab-label">
-                                <strong>x86_64 PC &amp; VM</strong>
-                                <small>Intel / AMD &bull; UEFI &amp; Legacy BIOS</small>
+                                <strong data-i18n="archX86Title">x86_64 PC &amp; VM</strong>
+                                <small data-i18n="archX86Sub">Intel / AMD &bull; UEFI &amp; Legacy BIOS</small>
                             </span>
                         </button>
                         <button class="arch-tab" type="button" role="tab" aria-selected="false" data-arch="arm64">
                             <span class="arch-tab-icon" aria-hidden="true">🍏</span>
                             <span class="arch-tab-label">
-                                <strong>ARM64 / Apple Silicon</strong>
-                                <small>M1–M4 UTM / QEMU &bull; AArch64 UEFI</small>
+                                <strong data-i18n="archArmTitle">ARM64 / Apple Silicon</strong>
+                                <small data-i18n="archArmSub">M1–M4 UTM / QEMU &bull; AArch64 UEFI</small>
                             </span>
                         </button>
                     </div>
@@ -138,7 +148,7 @@
                             <div class="hash-copy-row">
                                 <span class="hash-tag">SHA-256</span>
                                 <code class="hash-value" id="heroShaValue">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</code>
-                                <button type="button" class="btn-copy-inline" id="heroCopyShaBtn" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d">
+                                <button type="button" class="btn-copy-inline" id="heroCopyShaBtn" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d" data-i18n="copyBtn">
                                     Copy
                                 </button>
                             </div>
@@ -150,23 +160,23 @@
                 <div class="status-ribbon" id="status">
                     <div class="status-item">
                         <span class="status-dot online" aria-hidden="true"></span>
-                        <span class="status-label">Release</span>
+                        <span class="status-label" data-i18n="statReleaseLabel">Release</span>
                         <span class="status-val status-success" id="releaseTag">v1.3 (Verified)</span>
                     </div>
                     <div class="status-divider" aria-hidden="true"></div>
                     <div class="status-item">
-                        <span class="status-label">CI Builds</span>
-                        <span class="status-val status-success" id="ciStatus">✓ x86_64 &amp; ARM64 Passing</span>
+                        <span class="status-label" data-i18n="statCiLabel">CI Builds</span>
+                        <span class="status-val status-success" id="ciStatus" data-i18n="statCiPassing">✓ x86_64 &amp; ARM64 Passing</span>
                     </div>
                     <div class="status-divider" aria-hidden="true"></div>
                     <div class="status-item">
-                        <span class="status-label">Single File</span>
-                        <span class="status-val" id="isoSize">All Assets &lt; 2 GiB</span>
+                        <span class="status-label" data-i18n="statSingleLabel">Single File</span>
+                        <span class="status-val" id="isoSize" data-i18n="statSingleVal">All Assets &lt; 2 GiB</span>
                     </div>
                     <div class="status-divider" aria-hidden="true"></div>
                     <div class="status-item">
-                        <span class="status-label">Installers</span>
-                        <span class="status-val">Qt6 GUI + TUI CLI</span>
+                        <span class="status-label" data-i18n="statInstallersLabel">Installers</span>
+                        <span class="status-val" data-i18n="statInstallersVal">Qt6 GUI + TUI CLI</span>
                     </div>
                 </div>
             </div>
@@ -178,9 +188,9 @@
                 <div class="showcase-media-card">
                     <img src="assets/wallpaper.png" alt="Twilight OS Night Horizon 5K Wallpaper" class="showcase-img" loading="eager">
                     <div class="showcase-caption">
-                        <span class="showcase-badge">5K Artwork &bull; CC0 Public Domain</span>
-                        <h3>Twilight Horizon Desktop &amp; Greeter Theme</h3>
-                        <p>
+                        <span class="showcase-badge" data-i18n="showcaseBadge">5K Artwork &bull; CC0 Public Domain</span>
+                        <h3 data-i18n="showcaseTitle">Twilight Horizon Desktop &amp; Greeter Theme</h3>
+                        <p data-i18n-html="showcaseDesc">
                             Unified look across KDE Plasma 6 Wayland, lock screen, SDDM login greeter, and terminal banners.
                             Artwork base by <strong>xyproto</strong> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>).
                         </p>
@@ -204,10 +214,10 @@
 <span class="t-cyan">        ~~~~~~~~~~~~~~~~~~~~~~</span>            <span class="t-key">Network</span>  NetworkManager
 <span class="t-purple">             TWILIGHT OS</span>                  <span class="t-key">Install</span>  twilight-installer-gui | -cli</code></pre>
                     <div class="terminal-footer">
-                        <span>Need terminal setup over serial or SSH?</span>
+                        <span data-i18n="termPrompt">Need terminal setup over serial or SSH?</span>
                         <div class="term-cmd-chip">
                             <code>sudo twilight-installer-cli</code>
-                            <button type="button" class="btn-copy-inline" data-copy="sudo twilight-installer-cli">Copy</button>
+                            <button type="button" class="btn-copy-inline" data-copy="sudo twilight-installer-cli" data-i18n="copyBtn">Copy</button>
                         </div>
                     </div>
                 </div>
@@ -218,46 +228,46 @@
         <section class="features-section" id="features">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-kicker">Architecture &amp; Engineering</span>
-                    <h2>Technical Highlights</h2>
-                    <p>Every layer from bootloader to desktop session is tuned for predictable booting, clean hardware bring-up, and reliable disk installs.</p>
+                    <span class="section-kicker" data-i18n="featuresKicker">Architecture &amp; Engineering</span>
+                    <h2 data-i18n="featuresTitle">Technical Highlights</h2>
+                    <p data-i18n="featuresSubtitle">Every layer from bootloader to desktop session is tuned for predictable booting, clean hardware bring-up, and reliable disk installs.</p>
                 </div>
 
                 <div class="features-grid">
                     <article class="feature-card">
                         <div class="feature-icon">⚡</div>
-                        <h3>Arch Linux Rolling Core</h3>
-                        <p>Built on upstream Arch Linux (<code>x86_64</code>) and Arch Linux ARM (<code>aarch64</code>) with <code>ParallelDownloads = 4</code>, Pacman official repos, and Flatpak support.</p>
+                        <h3 data-i18n="f1Title">Arch Linux Rolling Core</h3>
+                        <p data-i18n-html="f1Desc">Built on upstream Arch Linux (<code>x86_64</code>) and Arch Linux ARM (<code>aarch64</code>) with <code>ParallelDownloads = 4</code>, Pacman official repos, and Flatpak support.</p>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">🚀</div>
-                        <h3>KDE Plasma 6 on Wayland</h3>
-                        <p>KWin Wayland session with SDDM greeter, PipeWire/WirePlumber low-latency audio, fractional scaling, and Twilight Horizon visual defaults.</p>
+                        <h3 data-i18n="f2Title">KDE Plasma 6 on Wayland</h3>
+                        <p data-i18n="f2Desc">KWin Wayland session with SDDM greeter, PipeWire/WirePlumber low-latency audio, fractional scaling, and Twilight Horizon visual defaults.</p>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">🛠️</div>
-                        <h3>Unified GUI &amp; CLI Installer</h3>
-                        <p>Both the Qt6 wizard (<code>twilight-installer-gui</code>) and terminal setup assistant (<code>twilight-installer-cli</code>) share the verified <code>installer_core</code> engine with retry handling.</p>
+                        <h3 data-i18n="f3Title">Unified GUI &amp; CLI Installer</h3>
+                        <p data-i18n-html="f3Desc">Both the Qt6 wizard (<code>twilight-installer-gui</code>) and terminal setup assistant (<code>twilight-installer-cli</code>) share the verified <code>installer_core</code> engine with retry handling.</p>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">💾</div>
-                        <h3>ZRAM + Btrfs or ext4</h3>
-                        <p>Guided target partitioning supporting Btrfs subvolumes (<code>@</code>, <code>@home</code>, <code>@var_log</code>) or <code>ext4</code>, paired with automatic ZRAM swap (<code>zstd</code> / <code>lzo-rle</code>).</p>
+                        <h3 data-i18n="f4Title">ZRAM + Btrfs or ext4</h3>
+                        <p data-i18n-html="f4Desc">Guided target partitioning supporting Btrfs subvolumes (<code>@</code>, <code>@home</code>, <code>@var_log</code>) or <code>ext4</code>, paired with automatic ZRAM swap (<code>zstd</code> / <code>lzo-rle</code>).</p>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">🛡️</div>
-                        <h3>UEFI &amp; Legacy BIOS Support</h3>
-                        <p>Boots cleanly on modern GPT UEFI hardware (<code>systemd-boot</code> / <code>GRUB2</code>), Legacy MBR BIOS PCs (<code>Syslinux</code> + <code>GRUB2</code>), and includes Safe Graphics (<code>nomodeset</code>).</p>
+                        <h3 data-i18n="f5Title">UEFI &amp; Legacy BIOS Support</h3>
+                        <p data-i18n-html="f5Desc">Boots cleanly on modern GPT UEFI hardware (<code>systemd-boot</code> / <code>GRUB2</code>), Legacy MBR BIOS PCs (<code>Syslinux</code> + <code>GRUB2</code>), and includes Safe Graphics (<code>nomodeset</code>).</p>
                     </article>
 
                     <article class="feature-card">
                         <div class="feature-icon">🧬</div>
-                        <h3>x86_64 &amp; ARM64 Parity</h3>
-                        <p>Unified systemd service presets (<code>NetworkManager</code> active, no dual network daemon conflicts), Mesa &amp; <code>nvidia-open</code> (x86_64), plus native ARM64 Live ISO &amp; QCOW2.</p>
+                        <h3 data-i18n="f6Title">x86_64 &amp; ARM64 Parity</h3>
+                        <p data-i18n-html="f6Desc">Unified systemd service presets (<code>NetworkManager</code> active, no dual network daemon conflicts), Mesa &amp; <code>nvidia-open</code> (x86_64), plus native ARM64 Live ISO &amp; QCOW2.</p>
                     </article>
                 </div>
             </div>
@@ -267,21 +277,21 @@
         <section class="apps-section" id="applications">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-kicker">Optional Software Packs</span>
-                    <h2>50 Curated Applications</h2>
-                    <p>Select entire productivity, creative, gaming, web, or utility suites inside the installer. Cross-architecture package availability is pre-checked before installation.</p>
+                    <span class="section-kicker" data-i18n="appsKicker">Optional Software Packs</span>
+                    <h2 data-i18n="appsTitle">50 Curated Applications</h2>
+                    <p data-i18n="appsSubtitle">Select entire productivity, creative, gaming, web, or utility suites inside the installer. Cross-architecture package availability is pre-checked before installation.</p>
                 </div>
 
                 <div class="apps-controls">
                     <div class="apps-tabs" role="tablist" aria-label="Application categories">
-                        <button class="app-tab active" type="button" data-category="office">📝 Office &amp; Dev</button>
-                        <button class="app-tab" type="button" data-category="media">🎨 Media &amp; Creative</button>
-                        <button class="app-tab" type="button" data-category="gaming">🎮 Gaming</button>
-                        <button class="app-tab" type="button" data-category="web">🌐 Web &amp; Chat</button>
-                        <button class="app-tab" type="button" data-category="utilities">🛠️ Utilities</button>
+                        <button class="app-tab active" type="button" data-category="office" data-i18n="tabOffice">📝 Office &amp; Dev</button>
+                        <button class="app-tab" type="button" data-category="media" data-i18n="tabMedia">🎨 Media &amp; Creative</button>
+                        <button class="app-tab" type="button" data-category="gaming" data-i18n="tabGaming">🎮 Gaming</button>
+                        <button class="app-tab" type="button" data-category="web" data-i18n="tabWeb">🌐 Web &amp; Chat</button>
+                        <button class="app-tab" type="button" data-category="utilities" data-i18n="tabUtilities">🛠️ Utilities</button>
                     </div>
                     <div class="apps-search-wrap">
-                        <input type="search" id="appSearchInput" class="apps-search-input" placeholder="Filter 50 curated apps..." aria-label="Filter curated applications">
+                        <input type="search" id="appSearchInput" class="apps-search-input" placeholder="Filter 50 curated apps..." data-i18n-placeholder="appsSearchPlaceholder" aria-label="Filter curated applications">
                     </div>
                 </div>
 
@@ -295,39 +305,39 @@
         <section class="specs-section" id="requirements">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-kicker">Hardware &amp; Virtualization</span>
-                    <h2>System Requirements</h2>
-                    <p>Lightweight enough for modest VMs and laptops, yet ready for modern workstations and Apple Silicon hypervisors.</p>
+                    <span class="section-kicker" data-i18n="specsKicker">Hardware &amp; Virtualization</span>
+                    <h2 data-i18n="specsTitle">System Requirements</h2>
+                    <p data-i18n="specsSubtitle">Lightweight enough for modest VMs and laptops, yet ready for modern workstations and Apple Silicon hypervisors.</p>
                 </div>
 
                 <div class="specs-grid">
                     <div class="spec-card">
                         <div class="spec-header">
-                            <span class="spec-badge">Minimum Baseline</span>
-                            <h3>Live Session &amp; Light Usage</h3>
+                            <span class="spec-badge" data-i18n="specMinBadge">Minimum Baseline</span>
+                            <h3 data-i18n="specMinTitle">Live Session &amp; Light Usage</h3>
                         </div>
                         <ul class="spec-list">
-                            <li><span>Architecture</span><strong>64-bit x86_64 or ARM64 (aarch64)</strong></li>
-                            <li><span>CPU</span><strong>2 cores (2.0 GHz+)</strong></li>
-                            <li><span>Memory</span><strong>4 GiB RAM (plus ZRAM swap)</strong></li>
-                            <li><span>Storage</span><strong>20 GiB disk (4 GiB USB for live ISO)</strong></li>
-                            <li><span>Firmware</span><strong>UEFI 64-bit or x86_64 Legacy BIOS</strong></li>
-                            <li><span>Network</span><strong>Ethernet or Wi-Fi (needed for Pacstrap install)</strong></li>
+                            <li><span data-i18n="specArchLabel">Architecture</span><strong data-i18n="specMinArchVal">64-bit x86_64 or ARM64 (aarch64)</strong></li>
+                            <li><span data-i18n="specCpuLabel">CPU</span><strong data-i18n="specMinCpuVal">2 cores (2.0 GHz+)</strong></li>
+                            <li><span data-i18n="specMemLabel">Memory</span><strong data-i18n="specMinMemVal">4 GiB RAM (plus ZRAM swap)</strong></li>
+                            <li><span data-i18n="specDiskLabel">Storage</span><strong data-i18n="specMinDiskVal">20 GiB disk (4 GiB USB for live ISO)</strong></li>
+                            <li><span data-i18n="specFirmwareLabel">Firmware</span><strong data-i18n="specMinFirmwareVal">UEFI 64-bit or x86_64 Legacy BIOS</strong></li>
+                            <li><span data-i18n="specNetLabel">Network</span><strong data-i18n="specMinNetVal">Ethernet or Wi-Fi (needed for Pacstrap install)</strong></li>
                         </ul>
                     </div>
 
                     <div class="spec-card spec-card-accent">
                         <div class="spec-header">
-                            <span class="spec-badge badge-recommended">Recommended</span>
-                            <h3>Daily Desktop &amp; Full Suites</h3>
+                            <span class="spec-badge badge-recommended" data-i18n="specRecBadge">Recommended</span>
+                            <h3 data-i18n="specRecTitle">Daily Desktop &amp; Full Suites</h3>
                         </div>
                         <ul class="spec-list">
-                            <li><span>Architecture</span><strong>x86_64 PC / Laptop or Apple Silicon VM</strong></li>
-                            <li><span>CPU</span><strong>4+ cores / vCPUs</strong></li>
-                            <li><span>Memory</span><strong>8 GiB+ RAM</strong></li>
-                            <li><span>Storage</span><strong>40 GiB+ NVMe / SSD (Btrfs or ext4)</strong></li>
-                            <li><span>Graphics</span><strong>AMD / Intel Mesa, NVIDIA (open kernel), or VirtIO-GPU</strong></li>
-                            <li><span>VM Display</span><strong>VirtIO-GPU or VMSVGA (3D acceleration on)</strong></li>
+                            <li><span data-i18n="specArchLabel">Architecture</span><strong data-i18n="specRecArchVal">x86_64 PC / Laptop or Apple Silicon VM</strong></li>
+                            <li><span data-i18n="specCpuLabel">CPU</span><strong data-i18n="specRecCpuVal">4+ cores / vCPUs</strong></li>
+                            <li><span data-i18n="specMemLabel">Memory</span><strong data-i18n="specRecMemVal">8 GiB+ RAM</strong></li>
+                            <li><span data-i18n="specDiskLabel">Storage</span><strong data-i18n="specRecDiskVal">40 GiB+ NVMe / SSD (Btrfs or ext4)</strong></li>
+                            <li><span data-i18n="specGpuLabel">Graphics</span><strong data-i18n="specRecGpuVal">AMD / Intel Mesa, NVIDIA (open kernel), or VirtIO-GPU</strong></li>
+                            <li><span data-i18n="specVmDispLabel">VM Display</span><strong data-i18n="specRecVmDispVal">VirtIO-GPU or VMSVGA (3D acceleration on)</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -338,9 +348,9 @@
         <section class="download-section" id="downloads">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-kicker">GitHub Release v1.3</span>
-                    <h2>Download &amp; Verify Images</h2>
-                    <p>Every asset is a single file strictly under 2&nbsp;GiB and verified by SHA-256 digest directly against the published GitHub Release.</p>
+                    <span class="section-kicker" data-i18n="dlKicker">GitHub Release v1.3</span>
+                    <h2 data-i18n="dlTitle">Download &amp; Verify Images</h2>
+                    <p data-i18n-html="dlSubtitle">Every asset is a single file strictly under 2&nbsp;GiB and verified by SHA-256 digest directly against the published GitHub Release.</p>
                 </div>
 
                 <div class="download-matrix">
@@ -351,26 +361,26 @@
                                 <span class="version-badge">v1.3</span>
                                 <span class="arch-badge">x86_64</span>
                             </div>
-                            <h3>PC Edition Live ISO</h3>
-                            <p>For Intel &amp; AMD PCs, laptops, VirtualBox, VMware, and x86_64 QEMU/KVM.</p>
+                            <h3 data-i18n="dlX86Title">PC Edition Live ISO</h3>
+                            <p data-i18n="dlX86Desc">For Intel &amp; AMD PCs, laptops, VirtualBox, VMware, and x86_64 QEMU/KVM.</p>
                         </div>
 
                         <ul class="dl-meta">
-                            <li><strong>File:</strong> <code>twilight-os-v1.3-x86.iso</code></li>
-                            <li><strong>Size:</strong> 1.69 GiB (1,818,918,912 bytes)</li>
-                            <li><strong>Boot:</strong> UEFI (systemd-boot) &amp; Legacy BIOS (Syslinux)</li>
+                            <li><strong data-i18n="dlFileLabel">File:</strong> <code>twilight-os-v1.3-x86.iso</code></li>
+                            <li><strong data-i18n="dlSizeLabel">Size:</strong> <span data-i18n="dlX86Size">1.69 GiB (1,818,918,912 bytes)</span></li>
+                            <li><strong data-i18n="dlBootLabel">Boot:</strong> <span data-i18n="dlX86Boot">UEFI (systemd-boot) &amp; Legacy BIOS (Syslinux)</span></li>
                         </ul>
 
                         <div class="dl-sha-box">
                             <div class="dl-sha-head">
                                 <span>SHA-256</span>
-                                <button type="button" class="btn-copy-inline" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d">Copy Hash</button>
+                                <button type="button" class="btn-copy-inline" data-copy="f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d" data-i18n="copyHashBtn">Copy Hash</button>
                             </div>
                             <code class="dl-sha-code">f3a7b07979ed03e4342a29f484610630131b8b23bc868abea672af9d0d0da62d</code>
                         </div>
 
                         <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-x86.iso" class="btn-download-primary">
-                            ⬇ Download x86_64 ISO (1.69 GiB)
+                            ⬇ <span data-i18n="btnHeroX86">Download x86_64 ISO (1.69 GiB)</span>
                         </a>
                     </article>
 
@@ -381,26 +391,26 @@
                                 <span class="version-badge">v1.3</span>
                                 <span class="arch-badge arch-arm">ARM64 ISO</span>
                             </div>
-                            <h3>ARM64 Bootable Live ISO</h3>
-                            <p>Bootable AArch64 UEFI SquashFS live image with full KDE Plasma 6 and installers.</p>
+                            <h3 data-i18n="dlArmIsoTitle">ARM64 Bootable Live ISO</h3>
+                            <p data-i18n="dlArmIsoDesc">Bootable AArch64 UEFI SquashFS live image with full KDE Plasma 6 and installers.</p>
                         </div>
 
                         <ul class="dl-meta">
-                            <li><strong>File:</strong> <code>twilight-os-v1.3-arm.iso</code></li>
-                            <li><strong>Size:</strong> 1.46 GiB (1,570,199,552 bytes)</li>
-                            <li><strong>Boot:</strong> AArch64 UEFI GRUB2 (UTM, QEMU, Fusion)</li>
+                            <li><strong data-i18n="dlFileLabel">File:</strong> <code>twilight-os-v1.3-arm.iso</code></li>
+                            <li><strong data-i18n="dlSizeLabel">Size:</strong> <span data-i18n="dlArmIsoSize">1.46 GiB (1,570,199,552 bytes)</span></li>
+                            <li><strong data-i18n="dlBootLabel">Boot:</strong> <span data-i18n="dlArmIsoBoot">AArch64 UEFI GRUB2 (UTM, QEMU, Fusion)</span></li>
                         </ul>
 
                         <div class="dl-sha-box">
                             <div class="dl-sha-head">
                                 <span>SHA-256</span>
-                                <button type="button" class="btn-copy-inline" data-copy="a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54">Copy Hash</button>
+                                <button type="button" class="btn-copy-inline" data-copy="a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54" data-i18n="copyHashBtn">Copy Hash</button>
                             </div>
                             <code class="dl-sha-code">a6dc5dde85c681f64cdaee383a6bf4ca7415fdfa609c24f350f3034aaf54fd54</code>
                         </div>
 
                         <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.iso" class="btn-download-primary">
-                            ⬇ Download ARM64 ISO (1.46 GiB)
+                            ⬇ <span data-i18n="btnHeroArmIso">Download ARM64 ISO (1.46 GiB)</span>
                         </a>
                     </article>
 
@@ -411,42 +421,42 @@
                                 <span class="version-badge">v1.3</span>
                                 <span class="arch-badge arch-arm">ARM64 VM</span>
                             </div>
-                            <h3>ARM64 Ready QCOW2 Disk</h3>
-                            <p>Pre-installed disk image for Apple Silicon UTM and QEMU &mdash; zero installation wait.</p>
+                            <h3 data-i18n="dlArmQcowTitle">ARM64 Ready QCOW2 Disk</h3>
+                            <p data-i18n="dlArmQcowDesc">Pre-installed disk image for Apple Silicon UTM and QEMU &mdash; zero installation wait.</p>
                         </div>
 
                         <ul class="dl-meta">
-                            <li><strong>File:</strong> <code>twilight-os-v1.3-arm.qcow2</code></li>
-                            <li><strong>Size:</strong> 1.75 GiB (1,880,358,912 bytes)</li>
-                            <li><strong>Boot:</strong> AArch64 UEFI Direct Disk (VirtIO-GPU)</li>
+                            <li><strong data-i18n="dlFileLabel">File:</strong> <code>twilight-os-v1.3-arm.qcow2</code></li>
+                            <li><strong data-i18n="dlSizeLabel">Size:</strong> <span data-i18n="dlArmQcowSize">1.75 GiB (1,880,358,912 bytes)</span></li>
+                            <li><strong data-i18n="dlBootLabel">Boot:</strong> <span data-i18n="dlArmQcowBoot">AArch64 UEFI Direct Disk (VirtIO-GPU)</span></li>
                         </ul>
 
                         <div class="dl-sha-box">
                             <div class="dl-sha-head">
                                 <span>SHA-256</span>
-                                <button type="button" class="btn-copy-inline" data-copy="bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a">Copy Hash</button>
+                                <button type="button" class="btn-copy-inline" data-copy="bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a" data-i18n="copyHashBtn">Copy Hash</button>
                             </div>
                             <code class="dl-sha-code">bf1745904747db2ec499826bd60f88f4635ad43533da3ca327b1a26947a1679a</code>
                         </div>
 
                         <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/twilight-os-v1.3-arm.qcow2" class="btn-download-secondary">
-                            💾 Download ARM64 QCOW2 (1.75 GiB)
+                            💾 <span data-i18n="btnHeroArmQcow">Download ARM64 QCOW2 (1.75 GiB)</span>
                         </a>
                     </article>
                 </div>
 
                 <div class="verify-banner">
                     <div class="verify-banner-info">
-                        <h4>Verify integrity with <code>SHA256SUMS.txt</code></h4>
-                        <p>Download the signed release manifest alongside any image and check your file locally before flashing or booting.</p>
+                        <h4 data-i18n-html="verifyTitle">Verify integrity with <code>SHA256SUMS.txt</code></h4>
+                        <p data-i18n="verifyDesc">Download the signed release manifest alongside any image and check your file locally before flashing or booting.</p>
                     </div>
                     <div class="verify-banner-actions">
-                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt" class="btn btn-secondary">
+                        <a href="https://github.com/ard-tube/twilight-os/releases/download/v1.3/SHA256SUMS.txt" class="btn btn-secondary" data-i18n="verifyBtn">
                             Download SHA256SUMS.txt
                         </a>
                         <div class="term-cmd-chip">
                             <code>shasum -a 256 -c SHA256SUMS.txt</code>
-                            <button type="button" class="btn-copy-inline" data-copy="shasum -a 256 -c SHA256SUMS.txt">Copy</button>
+                            <button type="button" class="btn-copy-inline" data-copy="shasum -a 256 -c SHA256SUMS.txt" data-i18n="copyBtn">Copy</button>
                         </div>
                     </div>
                 </div>
@@ -457,17 +467,17 @@
         <section class="guide-section" id="install-guide">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-kicker">Quick-Start Guides</span>
-                    <h2>Flash USB Drives or Boot in a VM</h2>
-                    <p>Choose your platform below for copy-ready commands and tested firmware settings.</p>
+                    <span class="section-kicker" data-i18n="guideKicker">Quick-Start Guides</span>
+                    <h2 data-i18n="guideTitle">Flash USB Drives or Boot in a VM</h2>
+                    <p data-i18n="guideSubtitle">Choose your platform below for copy-ready commands and tested firmware settings.</p>
                 </div>
 
                 <div class="guide-tabs" role="tablist" aria-label="Deployment method">
-                    <button class="guide-tab active" type="button" data-guide="dd">🐧 dd (Linux / macOS)</button>
-                    <button class="guide-tab" type="button" data-guide="ventoy">⚡ Ventoy</button>
-                    <button class="guide-tab" type="button" data-guide="rufus">🪟 Rufus (Windows)</button>
-                    <button class="guide-tab" type="button" data-guide="utm">🍏 UTM (Apple Silicon)</button>
-                    <button class="guide-tab" type="button" data-guide="qemu">🧰 QEMU CLI</button>
+                    <button class="guide-tab active" type="button" data-guide="dd" data-i18n="guideTabDd">🐧 dd (Linux / macOS)</button>
+                    <button class="guide-tab" type="button" data-guide="ventoy" data-i18n="guideTabVentoy">⚡ Ventoy</button>
+                    <button class="guide-tab" type="button" data-guide="rufus" data-i18n="guideTabRufus">🪟 Rufus (Windows)</button>
+                    <button class="guide-tab" type="button" data-guide="utm" data-i18n="guideTabUtm">🍏 UTM (Apple Silicon)</button>
+                    <button class="guide-tab" type="button" data-guide="qemu" data-i18n="guideTabQemu">🧰 QEMU CLI</button>
                 </div>
 
                 <div class="guide-panel" id="guidePanel">
@@ -481,13 +491,13 @@
         <div class="container footer-content">
             <div class="footer-left">
                 <span class="brand-icon" aria-hidden="true">🌌</span>
-                <span>Twilight OS v1.3 &mdash; Crafted by <a href="https://github.com/ard-tube" target="_blank" rel="noopener">Arda</a></span>
+                <span data-i18n-html="footerCrafted">Twilight OS v1.3 &mdash; Crafted by <a href="https://github.com/ard-tube" target="_blank" rel="noopener">Arda</a></span>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener">Repository</a>
-                <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener">Release v1.3</a>
-                <a href="https://github.com/ard-tube/twilight-os/issues" target="_blank" rel="noopener">Issues</a>
-                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Artwork: xyproto (CC0)</a>
+                <a href="https://github.com/ard-tube/twilight-os" target="_blank" rel="noopener" data-i18n="footerRepo">Repository</a>
+                <a href="https://github.com/ard-tube/twilight-os/releases/tag/v1.3" target="_blank" rel="noopener" data-i18n="footerRelease">Release v1.3</a>
+                <a href="https://github.com/ard-tube/twilight-os/issues" target="_blank" rel="noopener" data-i18n="footerIssues">Issues</a>
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" data-i18n="footerArt">Artwork: xyproto (CC0)</a>
                 <a href="https://github.com/ard-tube/twilight-os/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
             </div>
         </div>
@@ -495,6 +505,7 @@
 
     <div class="toast" id="copyToast" role="status" aria-live="polite">Copied to clipboard</div>
 
+    <script src="translations.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
